@@ -1,0 +1,52 @@
+/* Job and salary: from gross to net through the year, raises, bonuses, days off, and each payslip beside the bank. Uses shared.js and look.js and a tab of your own.
+   In pages of settings.js: { id: 'my-work', name: '…', icon: '<path d="M4 8h16v11.5H4z"></path><path d="M9 8V5h6v3M4 13h16"></path>', glow: '61,214,140' }
+   Changes no total: Arnak counts pay from the Income tab alone. */
+(function () {
+  const PAGE = 'my-work', TAB = 'My payslips', DAYS = 3;          // DAYS: how far a deposit may be from the pay date
+  const C = { date: 'Pay date', who: 'Employer', gross: 'Gross', tax: 'Tax', ded: 'Other deductions', net: 'Net', emp: 'Employer contributions', off: 'Days off left' };
+  const W = My.words({
+    en: { who: 'Employer', net: 'Net this year', gross: 'Gross', tax: 'Tax', ded: 'Other deductions', emp: 'Employer contributions', off: 'Days off left', takes: 'Net', of: (n, all) => n + ' of ' + all + ' payslips', slip: 'Payslip', slips: 'Payslips', year: 'Gross to net by month', raise: 'Raise', bonus: 'Bonus', deposit: 'Deposit', pay: 'Pay and days off', noSlip: 'no payslip', perSlip: 'a payslip', check: 'To check', fine: 'Everything matches',
+      sums: 'Gross less tax and deductions isn’t the net', written: 'written', gap: 'Missing', unread: 'Can’t be read', twice: 'Written twice', twiceIncome: 'Twice in Income', noIncome: 'Not in Income', ok: 'In the bank', differs: 'Bank differs', absent: 'Not in the bank', date: 'Date', bank: 'Bank', row: 'row', none: 'No tab named ' + TAB, columns: 'Columns missing' },
+    he: { who: 'מעסיק', net: 'נטו מתחילת השנה', gross: 'ברוטו', tax: 'מס הכנסה', ded: 'ניכויים נוספים', emp: 'הפרשות מעסיק', off: 'יתרת ימי חופשה', takes: 'נטו', of: (n, all) => n + ' מתוך ' + all + ' תלושים', slip: 'תלוש', slips: 'תלושים', year: 'מברוטו לנטו לפי חודש', raise: 'העלאת שכר', bonus: 'בונוס', deposit: 'הפקדה', pay: 'שכר וימי חופשה', noSlip: 'ללא תלוש', perSlip: 'לתלוש', check: 'לבדיקה', fine: 'הכול תואם',
+      sums: 'הנטו אינו תואם לחישוב', written: 'בתלוש', gap: 'חסר', unread: 'לא ניתן לקרוא', twice: 'התלוש רשום פעמיים', twiceIncome: 'המשכורת רשומה פעמיים בהכנסות', noIncome: 'המשכורת לא רשומה בהכנסות', ok: 'נכנס לבנק', differs: 'הסכום בבנק שונה', absent: 'לא נמצא בבנק', date: 'תאריך', bank: 'בנק', row: 'שורה', none: 'עדיין לא נוספו תלושים', columns: 'חסרות עמודות' },
+  });
+  const NAME = { date: W.date, who: W.who, gross: W.gross, tax: W.tax, ded: W.ded, net: W.takes, emp: W.emp, off: W.off }, tab = My.tab(TAB, { [C.date]: 'date', [C.who]: 'text', [C.gross]: 'amount', [C.tax]: 'amount', [C.ded]: 'amount', [C.net]: 'amount', [C.emp]: 'amount', [C.off]: 'number' });
+  const cent = (v) => Math.round(v * 100), near = (a, b) => Math.abs(Date.parse(a.slice(0, 10)) - Date.parse(b.slice(0, 10))) <= DAYS * 864e5, SUMS = ['gross', 'tax', 'ded', 'net', 'emp'];
+  function work(rows, bank, income, today) {
+    const seen = new Set(), used = new Set(), year = today.slice(0, 4);
+    const all = rows.map((r) => { const s = { row: r.row, bad: r.bad }; for (const k in C) s[k] = r[C[k]]; s.calc = [s.gross, s.tax, s.ded].includes(null) ? null : My.cents(s.gross - s.tax - s.ded); s.wrong = s.calc != null && s.net != null && cent(s.calc) !== cent(s.net); const key = [s.date, s.who, s.gross, s.net].join('|'); s.twice = !!s.date && seen.has(key); seen.add(key); return s; });
+    const paid = bank.filter((b) => b.dir === 'In' && b.amount != null), mine = (s, b) => !used.has(b.row) && My.same(b.what, s.who || '') && near(b.date, s.date), good = all.filter((s) => s.date && !s.twice), take = (s, b, state) => { used.add(b.row); s.bank = b; s.state = state; };
+    for (const s of good) { const b = s.net != null && paid.find((x) => mine(s, x) && cent(x.amount) === cent(s.net)); if (b) take(s, b, 'ok'); }
+    for (const s of good.filter((x) => !x.bank)) { const l = paid.filter((x) => mine(s, x)), b = l.find((x) => s.calc != null && cent(x.amount) === cent(s.calc)) || l[0]; if (b) take(s, b, 'differs'); else s.state = 'absent'; if (s.net == null) s.state = 'gap'; }
+    for (const s of good) { const a = s.bank ? s.bank.amount : s.net; s.counted = a == null ? null : income.filter((i) => My.same(i.from, s.who || '') && near(i.date, s.date) && cent(i.amount) === cent(a)).length; }          // the same pay in Income: once is right
+    /* a payslip that doesn't add up: if the bank agrees with gross less tax and deductions, only its net is in doubt. Otherwise any of the four can be wrong */
+    const doubt = (s, k) => s.wrong && k !== 'emp' && (k === 'net' || !s.bank || cent(s.bank.amount) !== cent(s.calc)), now = all.filter((s) => !s.twice && (!s.date || (s.date.slice(0, 4) === year && s.date <= today))), ytd = {}, sure = (l, k) => l.filter((s) => s[k] != null && !doubt(s, k));
+    for (const k of SUMS) { const l = sure(now.filter((s) => s.date), k); ytd[k] = { sum: l.length ? My.cents(l.reduce((t, s) => t + s[k], 0)) : null, n: l.length, all: now.length }; }
+    /* by month: net, tax and deductions make the gross. Where the written net is in doubt, the calculated one is drawn if the bank agrees */
+    const months = Array.from({ length: Number(today.slice(5, 7)) }, (_, i) => year + '-' + String(i + 1).padStart(2, '0')).map((m) => { const l = now.filter((s) => (s.date || '').startsWith(m)), v = l.map((s) => (s.wrong ? (doubt(s, 'gross') ? null : [s.calc, s.tax, s.ded]) : [s.net, s.tax, s.ded].includes(null) ? null : [s.net, s.tax, s.ded])); return { month: m, values: v.length && !v.includes(null) ? [0, 1, 2].map((k) => My.cents(v.reduce((t, x) => t + x[k], 0))) : [null, null, null] }; });
+    /* money from an employer that no payslip explains */
+    const who = [...new Set(good.map((s) => (s.who || '').trim().toLowerCase()).filter(Boolean))], extra = paid.filter((b) => !used.has(b.row) && b.date.slice(0, 4) === year && b.date <= today && who.includes(b.what.trim().toLowerCase())).map((b) => ({ date: b.date, amount: b.amount, bonus: income.some((i) => i.type === 'Bonus' && near(i.date, b.date) && cent(i.amount) === cent(b.amount)) || /bonus|בונוס/i.test(b.note) }));
+    /* the last raise that held: no later payslip went back to the pay before it */
+    const byDate = good.slice().sort((a, b) => a.date.localeCompare(b.date)); let raise = null;
+    for (const w of who) { const l = byDate.filter((s) => (s.who || '').trim().toLowerCase() === w && s.gross > 0 && !doubt(s, 'gross')); for (let i = 1; i < l.length; i++) if (l[i].gross > l[i - 1].gross && l.slice(i).every((s) => s.gross > l[i - 1].gross) && (!raise || l[i].date > raise.date)) raise = { date: l[i].date, before: l[i - 1].gross, after: l[i].gross }; }
+    return { list: byDate.slice().reverse(), all, ytd, months, extra, raise, off: byDate.filter((s) => s.off != null).pop() || null };
+  }
+  Arnak.page(PAGE, (box, M, data) => {
+    const t = tab(), d = [data('bank'), data('income')]; if (t.status === 'loading' || d.some((x) => x.status === 'loading')) return; const P = My.page(box);
+    if (t.status !== 'ok') { My.empty(P.card(W.slips, 6), t.missing.length ? W.columns + ': ' + t.missing.join(', ') : t.status === 'none' ? W.none : W.unread); return; } if (!My.ready(...d)) { My.empty(P.card(W.slips, 6), '—'); return; }
+    const today = $today(), r = work(t.rows, d[0].data, d[1].data, today), money = (v) => M.ils(v, true), day = (x) => (x.slice(0, 4) === today.slice(0, 4) ? M.dayShort(x) : M.dayHe(x)), Y = r.ytd, part = (k) => (Y[k].n < Y[k].all ? { text: W.of(Y[k].n, Y[k].all), tone: 'warn' } : null), of = (k) => (Y.gross.sum && Y[k].sum != null && Y[k].n === Y.gross.n ? Math.round((Y[k].sum / Y.gross.sum) * 100) + '%' : '');
+    P.figures([{ label: W.net, value: M.ils(Y.net.sum), chip: part('net'), note: part('net') ? '' : W.of(Y.net.n, Y.net.all) }, { label: W.gross, value: M.ils(Y.gross.sum), chip: part('gross'), note: part('gross') ? '' : W.of(Y.gross.n, Y.gross.all) }, { label: W.tax, value: M.ils(Y.tax.sum), chip: part('tax'), note: of('tax') }, { label: W.ded, value: M.ils(Y.ded.sum), chip: part('ded'), note: of('ded') }]);
+
+    My.stack(P.card(W.year, 4), [{ name: W.takes, color: '#3DD68C' }, { name: W.tax, color: '#EE5F1E' }, { name: W.ded, color: '#AE3EF6' }], r.months.map((m) => ({ label: M.monShort(m.month), values: m.values })), { every: 1, now: r.months.length - 1 });
+    const up = r.raise; My.rows(P.card(W.pay, 2), [...(up ? [{ name: W.raise, icon: 'up', sub: day(up.date), value: M.P1((up.after - up.before) / up.before), tone: 'good', note: M.ils(up.after) + ' ' + W.perSlip }] : []), ...r.extra.map((x) => ({ name: x.bonus ? W.bonus : W.deposit, icon: x.bonus ? 'gift' : 'coin', sub: [day(x.date), W.noSlip], value: M.ils(x.amount) })), { name: W.off, icon: 'calendar', sub: r.off ? day(r.off.date) : '', value: r.off ? String(r.off.off) : '—' }, { name: W.emp, icon: 'work', sub: part('emp') ? part('emp').text : '', value: M.ils(Y.emp.sum) }]);
+
+    const todo = []; for (const s of r.all) {
+      const name = W.slip + ' ' + (s.date ? day(s.date) : W.row + ' ' + s.row), add = (sub, value, note) => todo.push({ name, icon: 'warn', sub, value, note }), empty = Object.keys(C).filter((k) => s[k] == null && !s.bad.includes(C[k])).map((k) => NAME[k]), bad = s.bad.map((h) => NAME[Object.keys(C).find((k) => C[k] === h)]);
+      if (s.twice) { add(W.twice, money(s.net)); continue; } if (s.wrong) add(W.sums, money(s.calc), W.written + ' ' + money(s.net)); if (empty.length) add([W.gap, ...empty], '—'); if (bad.length) add([W.unread, ...bad], '—');
+      if (s.date && s.counted > 1) add(W.twiceIncome, money(s.bank ? s.bank.amount : s.net)); if (s.date && s.bank && s.counted === 0) add(W.noIncome, money(s.bank.amount));
+    }
+    const tone = { ok: 'good', absent: 'warn', differs: 'warn', gap: 'warn' }, word = (s) => W[s.state] || W.gap, table = P.card(W.slips, 4);
+    My.table(table, [{ name: W.date }, ...['gross', 'tax', 'ded', 'net'].map((k) => ({ name: NAME[k], num: true })), { name: W.bank, num: true }], r.list.map((s) => ({ cells: [day(s.date), ...['gross', 'tax', 'ded'].map((k) => money(s[k])), { text: money(s.net), tone: s.wrong ? 'warn' : '' }, { text: word(s), tone: tone[s.state] }], row: { name: day(s.date), sub: W.gross + ' ' + M.ils(s.gross), value: money(s.net), tone: s.wrong ? 'warn' : '', note: word(s), noteTone: tone[s.state] } })), 6);
+    const c = P.card(W.check, 2), n = My.unread(c, 'Bank', 'Income'); My.rows(c, todo.length || n ? todo : [{ name: W.fine, icon: 'check', value: '' }]);
+  });
+})();

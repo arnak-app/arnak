@@ -1,0 +1,1535 @@
+{
+ "cash": {
+  "status": "ok",
+  "data": [
+   {
+    "month": "2026-01",
+    "label": "ינואר 2026",
+    "income": 7200,
+    "expense": 2746.42,
+    "saving": null,
+    "known": false
+   },
+   {
+    "month": "2026-02",
+    "label": "פברואר 2026",
+    "income": 7200,
+    "expense": 2523.71,
+    "saving": 4676.29,
+    "known": true
+   },
+   {
+    "month": "2026-03",
+    "label": "מרץ 2026",
+    "income": 7200,
+    "expense": 2558.42,
+    "saving": 4641.58,
+    "known": true
+   },
+   {
+    "month": "2026-04",
+    "label": "אפריל 2026",
+    "income": 7200,
+    "expense": 2423.78,
+    "saving": 4776.22,
+    "known": true
+   },
+   {
+    "month": "2026-05",
+    "label": "מאי 2026",
+    "income": 7200,
+    "expense": 2473.61,
+    "saving": 4726.39,
+    "known": true
+   },
+   {
+    "month": "2026-06",
+    "label": "יוני 2026",
+    "income": 7200,
+    "expense": 2445.9,
+    "saving": 4754.1,
+    "known": true
+   },
+   {
+    "month": "2026-07",
+    "label": "יולי 2026",
+    "income": 7200,
+    "expense": 2373.48,
+    "saving": 4826.52,
+    "known": true
+   },
+   {
+    "month": "2026-08",
+    "label": "אוגוסט 2026",
+    "income": 7200,
+    "expense": 3839.4,
+    "saving": 3360.6,
+    "known": true
+   },
+   {
+    "month": "2026-09",
+    "label": "ספטמבר 2026",
+    "income": 8380,
+    "expense": 2733.84,
+    "saving": 5646.16,
+    "known": true
+   },
+   {
+    "month": "2026-10",
+    "label": "אוקטובר 2026",
+    "income": 7200,
+    "expense": 2504.72,
+    "saving": 4695.28,
+    "known": true
+   },
+   {
+    "month": "2026-11",
+    "label": "נובמבר 2026",
+    "income": 7200,
+    "expense": 2655.45,
+    "saving": 4544.55,
+    "known": true
+   },
+   {
+    "month": "2026-12",
+    "label": "דצמבר 2026",
+    "income": 7200,
+    "expense": 3482.13,
+    "saving": 3717.87,
+    "known": true
+   }
+  ]
+ },
+ "cash_sum": {
+  "status": "ok",
+  "data": [
+   {
+    "income": 87580,
+    "expense": 32760.86,
+    "saving": 50365.56,
+    "months": 11
+   }
+  ]
+ },
+ "spend_now": {
+  "status": "ok",
+  "data": [
+   {
+    "month": "2026-12",
+    "spent": 3482.13,
+    "prev": 2655.45,
+    "change": 0.311314
+   }
+  ]
+ },
+ "spend_cats": {
+  "status": "ok",
+  "data": [
+   {
+    "category": "אוכל ושתייה",
+    "amount": 2122.27,
+    "share": 0.645434
+   },
+   {
+    "category": "תחבורה",
+    "amount": 425.1,
+    "share": 0.129283
+   },
+   {
+    "category": "השאר",
+    "amount": 740.76,
+    "share": 0.225283
+   }
+  ]
+ },
+ "earn_now": {
+  "status": "ok",
+  "data": [
+   {
+    "total": 7200,
+    "count": 1
+   }
+  ]
+ },
+ "income_now": {
+  "status": "ok",
+  "data": [
+   {
+    "row": 13,
+    "date": "2026-12-10",
+    "from": "Demo Startup Ltd",
+    "amount": 7200,
+    "type": "Salary",
+    "note": "משכורת"
+   }
+  ]
+ },
+ "earn_days": {
+  "status": "ok",
+  "data": [
+   {
+    "day": 1,
+    "cum": 0,
+    "amount": 0,
+    "from": ""
+   },
+   {
+    "day": 10,
+    "cum": 7200,
+    "amount": 7200,
+    "from": "Demo Startup Ltd"
+   }
+  ]
+ },
+ "bills": {
+  "status": "ok",
+  "data": [
+   {
+    "service": "Spotify",
+    "price": 23.9,
+    "billing": "Monthly",
+    "next_renewal": "2026-12-28",
+    "per_month": 23.9,
+    "status": "Active"
+   },
+   {
+    "service": "Netflix",
+    "price": 64.9,
+    "billing": "Monthly",
+    "next_renewal": "2027-01-03",
+    "per_month": 64.9,
+    "status": "Active"
+   },
+   {
+    "service": "Photo editor",
+    "price": 420,
+    "billing": "Yearly",
+    "next_renewal": "2027-05-02",
+    "per_month": 35,
+    "status": "Active"
+   }
+  ]
+ },
+ "recent": {
+  "status": "ok",
+  "data": [
+   {
+    "row": 330,
+    "date": "2026-12-20",
+    "merchant": "Aroma",
+    "what": "Cafe",
+    "amount": 51.41,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 329,
+    "date": "2026-12-20",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 76.76,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 328,
+    "date": "2026-12-19",
+    "merchant": "Bit",
+    "what": "Transfer",
+    "amount": 122.73,
+    "category": "Other",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 327,
+    "date": "2026-12-19",
+    "merchant": "Yes Planet",
+    "what": "Cinema",
+    "amount": 86.27,
+    "category": "Going out",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 326,
+    "date": "2026-12-19",
+    "merchant": "Paz Yellow",
+    "what": "Fuel",
+    "amount": 160.45,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 325,
+    "date": "2026-12-19",
+    "merchant": "AliExpress",
+    "what": "Online order",
+    "amount": 40.28,
+    "category": "Shopping",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 324,
+    "date": "2026-12-19",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 83.04,
+    "category": "Food & Drinks",
+    "card": "1111",
+    "flag": ""
+   }
+  ]
+ },
+ "bank_now": {
+  "status": "ok",
+  "data": [
+   {
+    "balance": 12480,
+    "at": "2026-12-19 11:42",
+    "note": "hapoalim ✓ · isracard ✓"
+   }
+  ]
+ },
+ "bank_moves": {
+  "status": "ok",
+  "data": [
+   {
+    "row": 6,
+    "date": "2026-12-15",
+    "time": "",
+    "what": "הוראת קבע – ביטוח רכב",
+    "amount": 182,
+    "dir": "Out",
+    "balance": null,
+    "source": "Hapoalim (bank check)",
+    "note": "standing order"
+   },
+   {
+    "row": 11,
+    "date": "2026-12-11",
+    "time": "",
+    "what": "fee",
+    "amount": 12,
+    "dir": "Out",
+    "balance": null,
+    "source": "Hapoalim (bank check)",
+    "note": ""
+   },
+   {
+    "row": 5,
+    "date": "2026-12-10",
+    "time": "",
+    "what": "משכורת",
+    "amount": 7200,
+    "dir": "In",
+    "balance": null,
+    "source": "Hapoalim (bank check)",
+    "note": ""
+   },
+   {
+    "row": 9,
+    "date": "2026-12-10",
+    "time": "",
+    "what": "transfer out",
+    "amount": 20000,
+    "dir": "Out",
+    "balance": null,
+    "source": "Hapoalim (bank check)",
+    "note": ""
+   },
+   {
+    "row": 10,
+    "date": "2026-12-10",
+    "time": "",
+    "what": "transfer out",
+    "amount": 10000,
+    "dir": "Out",
+    "balance": null,
+    "source": "Hapoalim (bank check)",
+    "note": "לאקסלנס"
+   },
+   {
+    "row": 4,
+    "date": "2026-12-02",
+    "time": "",
+    "what": "ישראכרט – חיוב כרטיס",
+    "amount": 3912.4,
+    "dir": "Out",
+    "balance": null,
+    "source": "Hapoalim (bank check)",
+    "note": "card bill"
+   },
+   {
+    "row": 8,
+    "date": "2026-11-15",
+    "time": "",
+    "what": "הוראת קבע – ביטוח רכב",
+    "amount": 182,
+    "dir": "Out",
+    "balance": null,
+    "source": "Hapoalim (bank check)",
+    "note": "standing order"
+   },
+   {
+    "row": 7,
+    "date": "2026-11-03",
+    "time": "",
+    "what": "שכר לימוד – tuition",
+    "amount": 9000,
+    "dir": "Out",
+    "balance": null,
+    "source": "Hapoalim (bank check)",
+    "note": "tuition"
+   }
+  ]
+ },
+ "portfolio": {
+  "status": "ok",
+  "data": [
+   {
+    "open": [
+     {
+      "key": "acme",
+      "symbol": "ACME",
+      "code": "8000001",
+      "name": "ACME",
+      "company": "",
+      "sub": "מניה",
+      "type": "מניה",
+      "price": 110,
+      "cur": "$",
+      "currency": "USD",
+      "priceFrom": "close",
+      "priceAt": "2026-12-18",
+      "proxy": "",
+      "google": "ACME",
+      "day": null,
+      "units": 100,
+      "value": 38500,
+      "cost": 35000,
+      "pl": 3500,
+      "pl_pct": 0.1,
+      "native": 10000,
+      "avg": 100,
+      "stop": null,
+      "realized": 0,
+      "realizedIls": 0,
+      "dividends": 0,
+      "fees": 0,
+      "converted": false,
+      "hist": true,
+      "first": "2026-09-02",
+      "open": true,
+      "sure": true,
+      "color": "#EE5F1E",
+      "excellence": true,
+      "yearly": null
+     },
+     {
+      "key": "cash",
+      "name": "CASH",
+      "sub": "",
+      "type": "מזומן בתיק",
+      "price": null,
+      "cur": "",
+      "day": null,
+      "value": 95000,
+      "cost": 95000,
+      "pl": 0,
+      "pl_pct": 0,
+      "cash": true,
+      "open": true,
+      "color": "#4A4B50",
+      "excellence": true,
+      "yearly": null
+     }
+    ],
+    "closed": [],
+    "dust": [],
+    "issues": [],
+    "missing": [],
+    "rates": {
+     "ILS": 1,
+     "USD": 3.3
+    },
+    "statement": "2026-11-30"
+   }
+  ]
+ },
+ "holdings": {
+  "status": "ok",
+  "data": [
+   {
+    "key": "acme",
+    "name": "ACME",
+    "sub": "מניה",
+    "type": "מניה",
+    "price": 110,
+    "cur": "$",
+    "day": null,
+    "value": 38500,
+    "cost": 35000,
+    "pl": 3500,
+    "pl_pct": 0.1,
+    "yearly": null,
+    "excellence": true,
+    "kind": "main",
+    "cash": false,
+    "color": "#EE5F1E",
+    "symbol": "ACME",
+    "at": "2026-12-18",
+    "weight": 0.186459
+   },
+   {
+    "key": "cash",
+    "name": "CASH",
+    "sub": "",
+    "type": "מזומן בתיק",
+    "price": null,
+    "cur": "",
+    "day": null,
+    "value": 95000,
+    "cost": 95000,
+    "pl": 0,
+    "pl_pct": 0,
+    "yearly": null,
+    "excellence": true,
+    "kind": "main",
+    "cash": true,
+    "color": "#4A4B50",
+    "symbol": "",
+    "at": null,
+    "weight": 0.460093
+   },
+   {
+    "key": "harel",
+    "name": "הראל",
+    "sub": "פנסיה מקיפה",
+    "type": "פנסיה",
+    "kind": "pension",
+    "price": null,
+    "cur": "",
+    "day": null,
+    "value": 50000,
+    "cost": null,
+    "pl": null,
+    "pl_pct": null,
+    "yearly": 0.0831,
+    "excellence": false,
+    "weight": 0.242154
+   },
+   {
+    "key": "menora",
+    "name": "מנורה",
+    "sub": "קופת גמל",
+    "type": "קופת גמל",
+    "kind": "pension",
+    "price": null,
+    "cur": "",
+    "day": null,
+    "value": 1500,
+    "cost": null,
+    "pl": null,
+    "pl_pct": null,
+    "yearly": 0.1046,
+    "excellence": false,
+    "weight": 0.007265
+   },
+   {
+    "key": "Study fund · demo",
+    "name": "Study fund · demo",
+    "sub": "Demo fund",
+    "type": "Keren hishtalmut",
+    "kind": "pension",
+    "price": null,
+    "cur": "",
+    "day": null,
+    "value": 9000,
+    "cost": null,
+    "pl": null,
+    "pl_pct": null,
+    "yearly": 0.0867,
+    "excellence": false,
+    "weight": 0.043588
+   },
+   {
+    "key": "bank",
+    "name": "עו״ש",
+    "sub": "בנק הפועלים",
+    "type": "חשבון עובר ושב",
+    "kind": "bank",
+    "price": null,
+    "cur": "",
+    "day": null,
+    "value": 12480,
+    "cost": null,
+    "pl": null,
+    "pl_pct": null,
+    "yearly": null,
+    "excellence": false,
+    "weight": 0.060442
+   }
+  ]
+ },
+ "worth": {
+  "status": "ok",
+  "data": [
+   {
+    "total": 206480,
+    "complete": true,
+    "missing": [],
+    "missing_inv": [],
+    "excellence": 133500,
+    "last_report": 100000,
+    "last_date": "2026-11-30",
+    "change": 0.030247
+   }
+  ]
+ },
+ "pf_line": {
+  "status": "ok",
+  "data": [
+   {
+    "date": "2025-01-31",
+    "value": 50000,
+    "now": false
+   },
+   {
+    "date": "2026-08-31",
+    "value": 50000,
+    "now": false
+   },
+   {
+    "date": "2026-09-01",
+    "value": 51666.666667,
+    "vj": 100000,
+    "now": false,
+    "daily": false
+   },
+   {
+    "date": "2026-09-30",
+    "value": 100000,
+    "now": false
+   },
+   {
+    "date": "2026-10-01",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-02",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-05",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-06",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-07",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-08",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-09",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-12",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-13",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-14",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-15",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-16",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-19",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-20",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-21",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-22",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-23",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-26",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-27",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-28",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-29",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-30",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-31",
+    "value": 100000,
+    "now": false
+   },
+   {
+    "date": "2026-11-02",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-11-03",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-11-04",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-11-05",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-11-06",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-11-09",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-11-10",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-11-11",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-11-12",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-11-13",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-11-16",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-11-17",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-11-18",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-11-19",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-11-20",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-11-23",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-11-24",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-11-25",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-11-26",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-11-27",
+    "value": 100000,
+    "vj": 100000,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-11-30",
+    "value": 100000,
+    "now": false
+   },
+   {
+    "date": "2026-12-01",
+    "value": 104928.571429,
+    "vj": 103500,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-12-02",
+    "value": 106357.142857,
+    "vj": 103500,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-12-03",
+    "value": 107785.714286,
+    "vj": 103500,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-12-04",
+    "value": 109214.285714,
+    "vj": 103500,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-12-07",
+    "value": 113500,
+    "vj": 103500,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-12-08",
+    "value": 114928.571429,
+    "vj": 103500,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-12-09",
+    "value": 116357.142857,
+    "vj": 103500,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-12-10",
+    "value": 117785.714286,
+    "vj": 133500,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-12-11",
+    "value": 119214.285714,
+    "vj": 133500,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-12-14",
+    "value": 123500,
+    "vj": 133500,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-12-15",
+    "value": 124928.571429,
+    "vj": 133500,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-12-16",
+    "value": 126357.142857,
+    "vj": 133500,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-12-17",
+    "value": 127785.714286,
+    "vj": 133500,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-12-18",
+    "value": 129214.285714,
+    "vj": 133500,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-12-21",
+    "value": 133500,
+    "now": true
+   }
+  ]
+ },
+ "unusual": {
+  "status": "ok",
+  "data": [
+   {
+    "row": 322,
+    "date": "2026-12-17",
+    "merchant": "Wolt",
+    "amount": 412,
+    "kind": "big",
+    "reason": "פי 4 מקנייה רגילה בקטגוריה (בד״כ ₪100)"
+   },
+   {
+    "row": 309,
+    "date": "2026-12-10",
+    "merchant": "Steam",
+    "amount": 64,
+    "kind": "double",
+    "reason": "אולי חויב פעמיים: אותו סכום גם ב-9.12"
+   },
+   {
+    "row": 299,
+    "date": "2026-12-03",
+    "merchant": "Netflix",
+    "amount": 54.9,
+    "kind": "price",
+    "reason": "המחיר השתנה: ₪65 ← ₪55"
+   },
+   {
+    "row": 273,
+    "date": "2026-11-03",
+    "merchant": "Netflix",
+    "amount": 64.9,
+    "kind": "price",
+    "reason": "המחיר השתנה: ₪55 ← ₪65"
+   }
+  ]
+ },
+ "alerts": {
+  "status": "ok",
+  "data": [
+   {
+    "key": "x273",
+    "kind": "warn",
+    "title": "Netflix",
+    "sub": "המחיר השתנה: ₪55 ← ₪65 · 2026-11-03",
+    "amount": 64.9,
+    "date": "2026-11-03"
+   },
+   {
+    "key": "x299",
+    "kind": "warn",
+    "title": "Netflix",
+    "sub": "המחיר השתנה: ₪65 ← ₪55 · 2026-12-03",
+    "amount": 54.9,
+    "date": "2026-12-03"
+   },
+   {
+    "key": "x309",
+    "kind": "warn",
+    "title": "Steam",
+    "sub": "אולי חויב פעמיים: אותו סכום גם ב-9.12 · 2026-12-10",
+    "amount": 64,
+    "date": "2026-12-10"
+   },
+   {
+    "key": "x322",
+    "kind": "warn",
+    "title": "Wolt",
+    "sub": "פי 4 מקנייה רגילה בקטגוריה (בד״כ ₪100) · 2026-12-17",
+    "amount": 412,
+    "date": "2026-12-17"
+   },
+   {
+    "key": "sSpotify",
+    "kind": "info",
+    "title": "חידוש מנוי: Spotify",
+    "sub": "ב-2026-12-28",
+    "amount": 23.9,
+    "date": "2026-12-28"
+   },
+   {
+    "key": "u2",
+    "kind": "info",
+    "title": "חידוש ביטוח רכב",
+    "sub": "עד 2026-12-30",
+    "amount": 2350,
+    "date": "2026-12-30"
+   }
+  ]
+ },
+ "buy_months": {
+  "status": "ok",
+  "data": [
+   {
+    "month": "2026-12",
+    "count": 32,
+    "total": 3288.13
+   },
+   {
+    "month": "2026-11",
+    "count": 27,
+    "total": 2473.45
+   },
+   {
+    "month": "2026-10",
+    "count": 26,
+    "total": 2504.72
+   },
+   {
+    "month": "2026-09",
+    "count": 27,
+    "total": 2733.84
+   },
+   {
+    "month": "2026-08",
+    "count": 28,
+    "total": 3839.4
+   },
+   {
+    "month": "2026-07",
+    "count": 26,
+    "total": 2373.48
+   },
+   {
+    "month": "2026-06",
+    "count": 26,
+    "total": 2445.9
+   },
+   {
+    "month": "2026-05",
+    "count": 27,
+    "total": 2473.61
+   },
+   {
+    "month": "2026-04",
+    "count": 27,
+    "total": 2423.78
+   },
+   {
+    "month": "2026-03",
+    "count": 27,
+    "total": 2558.42
+   },
+   {
+    "month": "2026-02",
+    "count": 27,
+    "total": 2523.71
+   },
+   {
+    "month": "2026-01",
+    "count": 27,
+    "total": 2746.42
+   }
+  ]
+ },
+ "year_months": {
+  "status": "ok",
+  "data": [
+   {
+    "month": "2026-01"
+   },
+   {
+    "month": "2026-02"
+   },
+   {
+    "month": "2026-03"
+   },
+   {
+    "month": "2026-04"
+   },
+   {
+    "month": "2026-05"
+   },
+   {
+    "month": "2026-06"
+   },
+   {
+    "month": "2026-07"
+   },
+   {
+    "month": "2026-08"
+   },
+   {
+    "month": "2026-09"
+   },
+   {
+    "month": "2026-10"
+   },
+   {
+    "month": "2026-11"
+   },
+   {
+    "month": "2026-12"
+   }
+  ]
+ },
+ "year_cats": {
+  "status": "ok",
+  "data": [
+   {
+    "category": "Food & Drinks",
+    "total": 15916.72
+   },
+   {
+    "category": "Transport",
+    "total": 4695.37
+   },
+   {
+    "category": "Shopping",
+    "total": 4148.76
+   },
+   {
+    "category": "Other",
+    "total": 1295.47
+   },
+   {
+    "category": "Travel",
+    "total": 1215.4
+   },
+   {
+    "category": "Health",
+    "total": 1148.2
+   },
+   {
+    "category": "Bills",
+    "total": 1068
+   },
+   {
+    "category": "Subscriptions",
+    "total": 1010.5
+   },
+   {
+    "category": "Hobbies",
+    "total": 967.88
+   },
+   {
+    "category": "Going out",
+    "total": 918.56
+   }
+  ]
+ },
+ "year_summary": {
+  "status": "ok",
+  "data": [
+   {
+    "total": 32384.86,
+    "travel": 1215.4,
+    "hobbies": 967.88,
+    "travel_share": 0.03753,
+    "avg_everyday": 2449.966364
+   }
+  ]
+ },
+ "top_merchants": {
+  "status": "ok",
+  "data": [
+   {
+    "merchant": "Shufersal",
+    "total": 7909.16,
+    "count": 49,
+    "category": "Food & Drinks"
+   },
+   {
+    "merchant": "Wolt",
+    "total": 6571,
+    "count": 61,
+    "category": "Food & Drinks"
+   },
+   {
+    "merchant": "Paz Yellow",
+    "total": 3891.78,
+    "count": 24,
+    "category": "Transport"
+   },
+   {
+    "merchant": "AliExpress",
+    "total": 2788.96,
+    "count": 24,
+    "category": "Shopping"
+   },
+   {
+    "merchant": "Aroma",
+    "total": 1436.56,
+    "count": 36,
+    "category": "Food & Drinks"
+   },
+   {
+    "merchant": "Zara",
+    "total": 1359.8,
+    "count": 9,
+    "category": "Shopping"
+   },
+   {
+    "merchant": "Bit",
+    "total": 1295.47,
+    "count": 12,
+    "category": "Other"
+   },
+   {
+    "merchant": "Hotel Plaka",
+    "total": 1215.4,
+    "count": 1,
+    "category": "Travel"
+   },
+   {
+    "merchant": "Super-Pharm",
+    "total": 1148.2,
+    "count": 12,
+    "category": "Health"
+   },
+   {
+    "merchant": "Partner",
+    "total": 1068,
+    "count": 12,
+    "category": "Bills"
+   },
+   {
+    "merchant": "Steam",
+    "total": 967.88,
+    "count": 14,
+    "category": "Hobbies"
+   },
+   {
+    "merchant": "Yes Planet",
+    "total": 918.56,
+    "count": 12,
+    "category": "Going out"
+   },
+   {
+    "merchant": "Pango",
+    "total": 803.59,
+    "count": 36,
+    "category": "Transport"
+   },
+   {
+    "merchant": "Netflix",
+    "total": 723.7,
+    "count": 13,
+    "category": "Subscriptions"
+   },
+   {
+    "merchant": "Spotify",
+    "total": 286.8,
+    "count": 12,
+    "category": "Subscriptions"
+   }
+  ]
+ },
+ "subs_summary": {
+  "status": "ok",
+  "data": [
+   {
+    "per_month": 123.8,
+    "per_year": 1485.6,
+    "active": 3
+   }
+  ]
+ },
+ "ins_summary": {
+  "status": "ok",
+  "data": [
+   {
+    "per_month": 230,
+    "per_year": 2760,
+    "policies": 2
+   }
+  ]
+ },
+ "pension_rows": {
+  "status": "ok",
+  "data": [
+   {
+    "account": "Pension · Harel comprehensive",
+    "key": "harel",
+    "name": "הראל · פנסיה מקיפה",
+    "type": "Pension fund",
+    "value": 50000,
+    "updated": "2026-12-01",
+    "fee": 0.005,
+    "yearly": 0.0831,
+    "lower": false,
+    "inactive": false
+   },
+   {
+    "account": "Provident fund · Menora",
+    "key": "menora",
+    "name": "מנורה · קופת גמל",
+    "type": "Kupat gemel (inactive)",
+    "value": 1500,
+    "updated": "2026-09-01",
+    "fee": 0.0023,
+    "yearly": 0.1046,
+    "lower": false,
+    "inactive": true
+   },
+   {
+    "account": "Study fund · demo",
+    "key": "Study fund · demo",
+    "name": "Study fund · demo",
+    "type": "Keren hishtalmut",
+    "value": 9000,
+    "updated": "2026-12-01",
+    "fee": 0.0018,
+    "yearly": 0.0867,
+    "lower": false,
+    "inactive": false
+   }
+  ]
+ },
+ "pension_sum": {
+  "status": "ok",
+  "data": [
+   {
+    "total": 60500,
+    "updated": "2026-12-01"
+   }
+  ]
+ },
+ "trades_all": {
+  "status": "ok",
+  "data": [
+   {
+    "date": "2026-09-02",
+    "id": "8000001",
+    "key": "acme",
+    "symbol": "ACME",
+    "kind": "buy",
+    "units": 100,
+    "price": 100,
+    "currency": "USD",
+    "total": 10000,
+    "sure": true,
+    "name": "ACME"
+   }
+  ]
+ },
+ "trades": {
+  "status": "ok",
+  "data": [
+   {
+    "date": "2026-09-02",
+    "id": "8000001",
+    "key": "acme",
+    "symbol": "ACME",
+    "kind": "buy",
+    "units": 100,
+    "price": 100,
+    "currency": "USD",
+    "total": 10000,
+    "sure": true,
+    "name": "ACME"
+   }
+  ]
+ },
+ "health_status": {
+  "status": "ok",
+  "data": [
+   {
+    "key": "quick_log",
+    "name": "Quick money log",
+    "attempt": "2026-12-21 09:23",
+    "finished": "2026-12-21 09:24",
+    "success": "2026-12-21 09:24",
+    "status": "ok",
+    "error": "",
+    "every": 14,
+    "note": "3x a day",
+    "state": "ok"
+   },
+   {
+    "key": "daily_review",
+    "name": "Daily money review",
+    "attempt": "2026-12-20 23:37",
+    "finished": "2026-12-20 23:39",
+    "success": "2026-12-20 23:39",
+    "status": "no-change",
+    "error": "",
+    "every": 26,
+    "note": "nightly",
+    "state": "ok"
+   },
+   {
+    "key": "nw_snapshot",
+    "name": "Net worth snapshot",
+    "attempt": "2026-12-20 23:30",
+    "finished": "2026-12-20 23:30",
+    "success": "2026-12-20 23:30",
+    "status": "ok",
+    "error": "",
+    "every": 26,
+    "note": "daily",
+    "state": "ok"
+   },
+   {
+    "key": "bank_check",
+    "name": "Bank check",
+    "attempt": "2026-12-19 11:42",
+    "finished": "2026-12-19 11:42",
+    "success": "2026-12-19 11:42",
+    "status": "ok",
+    "error": "",
+    "every": 168,
+    "note": "weekly, from the Bank tab",
+    "state": "ok"
+   }
+  ]
+ }
+}

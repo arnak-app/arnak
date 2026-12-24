@@ -1,0 +1,2156 @@
+{
+ "cash": {
+  "status": "ok",
+  "data": [
+   {
+    "month": "2026-01",
+    "label": "ינואר 2026",
+    "income": 7200,
+    "expense": 2746.42,
+    "saving": null,
+    "known": false
+   },
+   {
+    "month": "2026-02",
+    "label": "פברואר 2026",
+    "income": 7200,
+    "expense": 2523.71,
+    "saving": 4676.29,
+    "known": true
+   },
+   {
+    "month": "2026-03",
+    "label": "מרץ 2026",
+    "income": 7200,
+    "expense": 2558.42,
+    "saving": 4641.58,
+    "known": true
+   },
+   {
+    "month": "2026-04",
+    "label": "אפריל 2026",
+    "income": 7200,
+    "expense": 2423.78,
+    "saving": 4776.22,
+    "known": true
+   },
+   {
+    "month": "2026-05",
+    "label": "מאי 2026",
+    "income": 7200,
+    "expense": 2473.61,
+    "saving": 4726.39,
+    "known": true
+   },
+   {
+    "month": "2026-06",
+    "label": "יוני 2026",
+    "income": 7200,
+    "expense": 2445.9,
+    "saving": 4754.1,
+    "known": true
+   },
+   {
+    "month": "2026-07",
+    "label": "יולי 2026",
+    "income": 7200,
+    "expense": 2373.48,
+    "saving": 4826.52,
+    "known": true
+   },
+   {
+    "month": "2026-08",
+    "label": "אוגוסט 2026",
+    "income": 7200,
+    "expense": 3839.4,
+    "saving": 3360.6,
+    "known": true
+   },
+   {
+    "month": "2026-09",
+    "label": "ספטמבר 2026",
+    "income": 8380,
+    "expense": 2733.84,
+    "saving": 5646.16,
+    "known": true
+   },
+   {
+    "month": "2026-10",
+    "label": "אוקטובר 2026",
+    "income": 7200,
+    "expense": 2504.72,
+    "saving": 4695.28,
+    "known": true
+   },
+   {
+    "month": "2026-11",
+    "label": "נובמבר 2026",
+    "income": 7200,
+    "expense": 2655.45,
+    "saving": 4544.55,
+    "known": true
+   },
+   {
+    "month": "2026-12",
+    "label": "דצמבר 2026",
+    "income": 7200,
+    "expense": 3470.13,
+    "saving": 3729.87,
+    "known": true
+   }
+  ]
+ },
+ "cash_sum": {
+  "status": "ok",
+  "data": [
+   {
+    "income": 87580,
+    "expense": 32748.86,
+    "saving": 50377.56,
+    "months": 11
+   }
+  ]
+ },
+ "spend_now": {
+  "status": "ok",
+  "data": [
+   {
+    "month": "2026-12",
+    "spent": 3470.13,
+    "prev": 2655.45,
+    "change": 0.306795
+   }
+  ]
+ },
+ "spend_cats": {
+  "status": "ok",
+  "data": [
+   {
+    "category": "אוכל ושתייה",
+    "amount": 2122.27,
+    "share": 0.645434
+   },
+   {
+    "category": "תחבורה",
+    "amount": 425.1,
+    "share": 0.129283
+   },
+   {
+    "category": "השאר",
+    "amount": 740.76,
+    "share": 0.225283
+   }
+  ]
+ },
+ "earn_now": {
+  "status": "ok",
+  "data": [
+   {
+    "total": 7200,
+    "count": 1
+   }
+  ]
+ },
+ "income_now": {
+  "status": "ok",
+  "data": [
+   {
+    "row": 13,
+    "date": "2026-12-10",
+    "from": "Demo Startup Ltd",
+    "amount": 7200,
+    "type": "Salary",
+    "note": "משכורת"
+   }
+  ]
+ },
+ "earn_days": {
+  "status": "ok",
+  "data": [
+   {
+    "day": 1,
+    "cum": 0,
+    "amount": 0,
+    "from": ""
+   },
+   {
+    "day": 10,
+    "cum": 7200,
+    "amount": 7200,
+    "from": "Demo Startup Ltd"
+   }
+  ]
+ },
+ "bills": {
+  "status": "ok",
+  "data": [
+   {
+    "service": "Spotify",
+    "price": 23.9,
+    "billing": "Monthly",
+    "next_renewal": "2026-12-28",
+    "per_month": 23.9,
+    "status": "Active"
+   },
+   {
+    "service": "Netflix",
+    "price": 64.9,
+    "billing": "Monthly",
+    "next_renewal": "2027-01-03",
+    "per_month": 64.9,
+    "status": "Active"
+   },
+   {
+    "service": "Photo editor",
+    "price": 420,
+    "billing": "Yearly",
+    "next_renewal": "2027-05-02",
+    "per_month": 35,
+    "status": "Active"
+   }
+  ]
+ },
+ "recent": {
+  "status": "ok",
+  "data": [
+   {
+    "row": 330,
+    "date": "2026-12-20",
+    "merchant": "Aroma",
+    "what": "Cafe",
+    "amount": 51.41,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 329,
+    "date": "2026-12-20",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 76.76,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 328,
+    "date": "2026-12-19",
+    "merchant": "Bit",
+    "what": "Transfer",
+    "amount": 122.73,
+    "category": "Other",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 327,
+    "date": "2026-12-19",
+    "merchant": "Yes Planet",
+    "what": "Cinema",
+    "amount": 86.27,
+    "category": "Going out",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 326,
+    "date": "2026-12-19",
+    "merchant": "Paz Yellow",
+    "what": "Fuel",
+    "amount": 160.45,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 325,
+    "date": "2026-12-19",
+    "merchant": "AliExpress",
+    "what": "Online order",
+    "amount": 40.28,
+    "category": "Shopping",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 324,
+    "date": "2026-12-19",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 83.04,
+    "category": "Food & Drinks",
+    "card": "1111",
+    "flag": ""
+   }
+  ]
+ },
+ "bank_now": {
+  "status": "ok",
+  "data": [
+   {
+    "balance": 12480,
+    "at": "2026-12-19 11:42",
+    "note": "hapoalim ✓ · isracard ✓"
+   }
+  ]
+ },
+ "bank_moves": {
+  "status": "ok",
+  "data": [
+   {
+    "row": 7,
+    "date": "2026-12-16",
+    "time": "",
+    "what": "העברה לאקסלנס",
+    "amount": 5000,
+    "dir": "Out",
+    "balance": null,
+    "source": "Hapoalim (bank check)",
+    "note": "funds an investment deposit"
+   },
+   {
+    "row": 6,
+    "date": "2026-12-15",
+    "time": "",
+    "what": "הוראת קבע – ביטוח רכב",
+    "amount": 182,
+    "dir": "Out",
+    "balance": null,
+    "source": "Hapoalim (bank check)",
+    "note": "standing order"
+   },
+   {
+    "row": 5,
+    "date": "2026-12-10",
+    "time": "",
+    "what": "משכורת",
+    "amount": 7200,
+    "dir": "In",
+    "balance": null,
+    "source": "Hapoalim (bank check)",
+    "note": ""
+   },
+   {
+    "row": 4,
+    "date": "2026-12-02",
+    "time": "",
+    "what": "ישראכרט – חיוב כרטיס",
+    "amount": 3912.4,
+    "dir": "Out",
+    "balance": null,
+    "source": "Hapoalim (bank check)",
+    "note": "card bill"
+   },
+   {
+    "row": 9,
+    "date": "2026-11-15",
+    "time": "",
+    "what": "הוראת קבע – ביטוח רכב",
+    "amount": 182,
+    "dir": "Out",
+    "balance": null,
+    "source": "Hapoalim (bank check)",
+    "note": "standing order"
+   },
+   {
+    "row": 8,
+    "date": "2026-11-03",
+    "time": "",
+    "what": "שכר לימוד – tuition",
+    "amount": 9000,
+    "dir": "Out",
+    "balance": null,
+    "source": "Hapoalim (bank check)",
+    "note": "tuition"
+   }
+  ]
+ },
+ "portfolio": {
+  "status": "ok",
+  "data": [
+   {
+    "open": [
+     {
+      "key": "valo",
+      "symbol": "VALO",
+      "code": "9002",
+      "name": "VALO",
+      "company": "Valo Robotics",
+      "sub": "סטופ $95.00 · Valo Robotics",
+      "type": "מניה",
+      "price": 115,
+      "cur": "$",
+      "currency": "USD",
+      "priceFrom": "live",
+      "priceAt": null,
+      "proxy": "",
+      "google": "NYSE:VALO",
+      "day": 0.028255,
+      "units": 60,
+      "value": 22770,
+      "cost": 16320,
+      "pl": 6450,
+      "pl_pct": 0.395221,
+      "native": 4800,
+      "avg": 80,
+      "stop": 95,
+      "realized": 800,
+      "realizedIls": 2720,
+      "dividends": 0,
+      "fees": -6,
+      "converted": false,
+      "hist": true,
+      "first": "2026-06-03",
+      "open": true,
+      "sure": true,
+      "color": "#EE5F1E",
+      "excellence": true,
+      "yearly": null
+     },
+     {
+      "key": "zynq",
+      "symbol": "ZYNQ",
+      "code": "9001",
+      "name": "ZYNQ",
+      "company": "",
+      "sub": "נייר ערך",
+      "type": "נייר ערך",
+      "price": 55,
+      "cur": "$",
+      "currency": "USD",
+      "priceFrom": "statement",
+      "priceAt": "2026-11-30",
+      "proxy": "",
+      "google": "ZYNQ",
+      "day": null,
+      "units": 200,
+      "value": 36300,
+      "cost": 34000,
+      "pl": 2300,
+      "pl_pct": 0.067647,
+      "native": 10000,
+      "avg": 50,
+      "stop": null,
+      "realized": 0,
+      "realizedIls": 0,
+      "dividends": 0,
+      "fees": 0,
+      "converted": false,
+      "hist": true,
+      "first": "2026-06-03",
+      "open": true,
+      "sure": true,
+      "color": "#F7A989",
+      "excellence": true,
+      "yearly": null
+     },
+     {
+      "key": "euro1",
+      "symbol": "EURO1",
+      "code": "9003",
+      "name": "EURO1",
+      "company": "Euro Index One",
+      "sub": "Euro Index One · AMS",
+      "type": "קרן סל",
+      "price": 107,
+      "cur": "€",
+      "currency": "EUR",
+      "priceFrom": "live",
+      "priceAt": null,
+      "proxy": "",
+      "google": "AMS:EURO1",
+      "day": 0.00972,
+      "units": 50,
+      "value": 20865,
+      "cost": 19000,
+      "pl": 1865,
+      "pl_pct": 0.098158,
+      "native": 5000,
+      "avg": 100,
+      "stop": null,
+      "realized": 0,
+      "realizedIls": 0,
+      "dividends": 0,
+      "fees": 0,
+      "converted": false,
+      "hist": true,
+      "first": "2026-06-10",
+      "open": true,
+      "sure": true,
+      "color": "#5B8DEF",
+      "excellence": true,
+      "yearly": null
+     },
+     {
+      "key": "fresh",
+      "symbol": "FRESH",
+      "code": "FRESH",
+      "name": "FRESH",
+      "company": "",
+      "sub": "נייר ערך",
+      "type": "נייר ערך",
+      "price": 1000,
+      "cur": "$",
+      "currency": "USD",
+      "priceFrom": "trade",
+      "priceAt": "2026-12-15",
+      "proxy": "",
+      "google": "FRESH",
+      "day": null,
+      "units": 5,
+      "value": 16500,
+      "cost": 17000,
+      "pl": -500,
+      "pl_pct": -0.029412,
+      "native": 5000,
+      "avg": 1000,
+      "stop": null,
+      "realized": 0,
+      "realizedIls": 0,
+      "dividends": 0,
+      "fees": 0,
+      "converted": false,
+      "hist": true,
+      "first": "2026-12-15",
+      "open": true,
+      "sure": false,
+      "color": "#3DBE9B",
+      "excellence": true,
+      "yearly": null
+     },
+     {
+      "key": "nvda",
+      "symbol": "NVDA",
+      "code": "9007",
+      "name": "NVDA",
+      "company": "",
+      "sub": "נייר ערך",
+      "type": "נייר ערך",
+      "price": 151,
+      "cur": "$",
+      "currency": "USD",
+      "priceFrom": "live",
+      "priceAt": null,
+      "proxy": "",
+      "google": "NVDA",
+      "day": 0.007674,
+      "units": 30,
+      "value": 14949,
+      "cost": 12240,
+      "pl": 2709,
+      "pl_pct": 0.221324,
+      "native": 3600,
+      "avg": 120,
+      "stop": null,
+      "realized": 0,
+      "realizedIls": 0,
+      "dividends": 0,
+      "fees": 0,
+      "converted": false,
+      "hist": true,
+      "first": "2026-06-15",
+      "open": true,
+      "sure": true,
+      "color": "#B983FF",
+      "excellence": true,
+      "yearly": null
+     },
+     {
+      "key": "tlv-banks",
+      "symbol": "TLV-BANKS",
+      "code": "9005",
+      "name": "TLV Banks fund",
+      "company": "TLV Banks fund",
+      "sub": "TLV-BANKS",
+      "type": "קרן סל",
+      "price": 13,
+      "cur": "₪",
+      "currency": "ILS",
+      "priceFrom": "statement",
+      "priceAt": "2026-11-30",
+      "proxy": "",
+      "google": "",
+      "day": null,
+      "units": 1000,
+      "value": 13000,
+      "cost": 12000,
+      "pl": 1000,
+      "pl_pct": 0.083333,
+      "native": 12000,
+      "avg": 12,
+      "stop": null,
+      "realized": 0,
+      "realizedIls": 0,
+      "dividends": 0,
+      "fees": 0,
+      "converted": false,
+      "hist": true,
+      "first": "2026-06-10",
+      "open": true,
+      "sure": true,
+      "color": "#F2C14E",
+      "excellence": true,
+      "yearly": null
+     },
+     {
+      "key": "x-cash",
+      "symbol": "CASH",
+      "code": "9006",
+      "name": "Cashmere Bancorp",
+      "company": "Cashmere Bancorp",
+      "sub": "CASH · NASDAQ",
+      "type": "מניה",
+      "price": 70,
+      "cur": "$",
+      "currency": "USD",
+      "priceFrom": "close",
+      "priceAt": "2026-12-18",
+      "proxy": "",
+      "google": "NASDAQ:CASH",
+      "day": null,
+      "units": 20,
+      "value": 4620,
+      "cost": 4080,
+      "pl": 540,
+      "pl_pct": 0.132353,
+      "native": 1200,
+      "avg": 60,
+      "stop": null,
+      "realized": 0,
+      "realizedIls": 0,
+      "dividends": 0,
+      "fees": 0,
+      "converted": false,
+      "hist": true,
+      "first": "2026-07-01",
+      "open": true,
+      "sure": true,
+      "color": "#E5678F",
+      "excellence": true,
+      "yearly": null
+     },
+     {
+      "key": "cash",
+      "name": "CASH",
+      "sub": "Statement cash",
+      "type": "מזומן בתיק",
+      "price": null,
+      "cur": "",
+      "day": null,
+      "value": 40000,
+      "cost": 40000,
+      "pl": 0,
+      "pl_pct": 0,
+      "cash": true,
+      "open": true,
+      "color": "#4A4B50",
+      "excellence": true,
+      "yearly": null
+     }
+    ],
+    "closed": [
+     {
+      "key": "loss",
+      "symbol": "LOSS",
+      "code": "9011",
+      "name": "LOSS",
+      "company": "",
+      "sub": "",
+      "type": "נייר ערך",
+      "cur": "$",
+      "currency": "USD",
+      "proxy": "",
+      "google": "LOSS",
+      "units": 0,
+      "traded": 10,
+      "buyAvg": 300,
+      "sellAvg": 188,
+      "moved": false,
+      "converted": false,
+      "native": 3000,
+      "costIls": 10200,
+      "realized": -1120,
+      "realizedIls": -3808,
+      "dividends": 0,
+      "dividendsIls": 0,
+      "fees": 0,
+      "feesIls": 0,
+      "net": -3808,
+      "net_pct": -0.373333,
+      "first": "2026-06-08",
+      "last": "2026-10-20",
+      "open": false,
+      "sure": true,
+      "excellence": true
+     },
+     {
+      "key": "gone",
+      "symbol": "GONE",
+      "code": "9010",
+      "name": "GONE",
+      "company": "Gone Industries",
+      "sub": "Gone Industries",
+      "type": "מניה",
+      "cur": "$",
+      "currency": "USD",
+      "proxy": "",
+      "google": "GONE",
+      "units": 0,
+      "traded": 50,
+      "buyAvg": 40,
+      "sellAvg": 55,
+      "moved": false,
+      "converted": false,
+      "native": 2000,
+      "costIls": 6800,
+      "realized": 750,
+      "realizedIls": 2550,
+      "dividends": 15,
+      "dividendsIls": 51,
+      "fees": -12,
+      "feesIls": -40.8,
+      "net": 2560.2,
+      "net_pct": 0.3765,
+      "first": "2026-06-05",
+      "last": "2026-08-03",
+      "open": false,
+      "sure": true,
+      "excellence": true
+     }
+    ],
+    "dust": [
+     {
+      "symbol": "ZYNQW",
+      "code": "9012",
+      "name": "ZYNQW",
+      "company": "",
+      "sub": "נייר ערך",
+      "type": "נייר ערך",
+      "price": 0.05,
+      "cur": "$",
+      "currency": "USD",
+      "priceFrom": "statement",
+      "priceAt": "2026-11-30",
+      "proxy": "",
+      "google": "ZYNQW",
+      "day": null,
+      "units": 0.4,
+      "value": 0.07,
+      "cost": 0,
+      "pl": 0.07,
+      "pl_pct": null,
+      "native": null,
+      "avg": null,
+      "stop": null,
+      "realized": 0,
+      "realizedIls": 0,
+      "dividends": 0,
+      "fees": 0,
+      "converted": false,
+      "hist": true,
+      "first": "2026-11-01",
+      "open": true,
+      "sure": true
+     }
+    ],
+    "issues": [],
+    "missing": [],
+    "rates": {
+     "ILS": 1,
+     "USD": 3.3,
+     "EUR": 3.9
+    },
+    "statement": "2026-11-30"
+   }
+  ]
+ },
+ "holdings": {
+  "status": "ok",
+  "data": [
+   {
+    "key": "valo",
+    "name": "VALO",
+    "sub": "סטופ $95.00 · Valo Robotics",
+    "type": "מניה",
+    "price": 115,
+    "cur": "$",
+    "day": 0.028255,
+    "value": 22770,
+    "cost": 16320,
+    "pl": 6450,
+    "pl_pct": 0.395221,
+    "yearly": null,
+    "excellence": true,
+    "kind": "main",
+    "cash": false,
+    "color": "#EE5F1E",
+    "symbol": "VALO",
+    "at": null,
+    "weight": 0.094097
+   },
+   {
+    "key": "zynq",
+    "name": "ZYNQ",
+    "sub": "נייר ערך",
+    "type": "נייר ערך",
+    "price": 55,
+    "cur": "$",
+    "day": null,
+    "value": 36300,
+    "cost": 34000,
+    "pl": 2300,
+    "pl_pct": 0.067647,
+    "yearly": null,
+    "excellence": true,
+    "kind": "main",
+    "cash": false,
+    "color": "#F7A989",
+    "symbol": "ZYNQ",
+    "at": "2026-11-30",
+    "weight": 0.15001
+   },
+   {
+    "key": "euro1",
+    "name": "EURO1",
+    "sub": "Euro Index One · AMS",
+    "type": "קרן סל",
+    "price": 107,
+    "cur": "€",
+    "day": 0.00972,
+    "value": 20865,
+    "cost": 19000,
+    "pl": 1865,
+    "pl_pct": 0.098158,
+    "yearly": null,
+    "excellence": true,
+    "kind": "main",
+    "cash": false,
+    "color": "#5B8DEF",
+    "symbol": "EURO1",
+    "at": null,
+    "weight": 0.086225
+   },
+   {
+    "key": "fresh",
+    "name": "FRESH",
+    "sub": "נייר ערך",
+    "type": "נייר ערך",
+    "price": 1000,
+    "cur": "$",
+    "day": null,
+    "value": 16500,
+    "cost": 17000,
+    "pl": -500,
+    "pl_pct": -0.029412,
+    "yearly": null,
+    "excellence": true,
+    "kind": "main",
+    "cash": false,
+    "color": "#3DBE9B",
+    "symbol": "FRESH",
+    "at": "2026-12-15",
+    "weight": 0.068186
+   },
+   {
+    "key": "nvda",
+    "name": "NVDA",
+    "sub": "נייר ערך",
+    "type": "נייר ערך",
+    "price": 151,
+    "cur": "$",
+    "day": 0.007674,
+    "value": 14949,
+    "cost": 12240,
+    "pl": 2709,
+    "pl_pct": 0.221324,
+    "yearly": null,
+    "excellence": true,
+    "kind": "main",
+    "cash": false,
+    "color": "#B983FF",
+    "symbol": "NVDA",
+    "at": null,
+    "weight": 0.061777
+   },
+   {
+    "key": "tlv-banks",
+    "name": "TLV Banks fund",
+    "sub": "TLV-BANKS",
+    "type": "קרן סל",
+    "price": 13,
+    "cur": "₪",
+    "day": null,
+    "value": 13000,
+    "cost": 12000,
+    "pl": 1000,
+    "pl_pct": 0.083333,
+    "yearly": null,
+    "excellence": true,
+    "kind": "main",
+    "cash": false,
+    "color": "#F2C14E",
+    "symbol": "TLV-BANKS",
+    "at": "2026-11-30",
+    "weight": 0.053723
+   },
+   {
+    "key": "x-cash",
+    "name": "Cashmere Bancorp",
+    "sub": "CASH · NASDAQ",
+    "type": "מניה",
+    "price": 70,
+    "cur": "$",
+    "day": null,
+    "value": 4620,
+    "cost": 4080,
+    "pl": 540,
+    "pl_pct": 0.132353,
+    "yearly": null,
+    "excellence": true,
+    "kind": "main",
+    "cash": false,
+    "color": "#E5678F",
+    "symbol": "CASH",
+    "at": "2026-12-18",
+    "weight": 0.019092
+   },
+   {
+    "key": "cash",
+    "name": "CASH",
+    "sub": "Statement cash",
+    "type": "מזומן בתיק",
+    "price": null,
+    "cur": "",
+    "day": null,
+    "value": 40000,
+    "cost": 40000,
+    "pl": 0,
+    "pl_pct": 0,
+    "yearly": null,
+    "excellence": true,
+    "kind": "main",
+    "cash": true,
+    "color": "#4A4B50",
+    "symbol": "",
+    "at": null,
+    "weight": 0.1653
+   },
+   {
+    "key": "harel",
+    "name": "הראל",
+    "sub": "פנסיה מקיפה",
+    "type": "פנסיה",
+    "kind": "pension",
+    "price": null,
+    "cur": "",
+    "day": null,
+    "value": 50000,
+    "cost": null,
+    "pl": null,
+    "pl_pct": null,
+    "yearly": 0.0831,
+    "excellence": false,
+    "weight": 0.206625
+   },
+   {
+    "key": "menora",
+    "name": "מנורה",
+    "sub": "קופת גמל",
+    "type": "קופת גמל",
+    "kind": "pension",
+    "price": null,
+    "cur": "",
+    "day": null,
+    "value": 1500,
+    "cost": null,
+    "pl": null,
+    "pl_pct": null,
+    "yearly": 0.1046,
+    "excellence": false,
+    "weight": 0.006199
+   },
+   {
+    "key": "Study fund · demo",
+    "name": "Study fund · demo",
+    "sub": "Demo fund",
+    "type": "Keren hishtalmut",
+    "kind": "pension",
+    "price": null,
+    "cur": "",
+    "day": null,
+    "value": 9000,
+    "cost": null,
+    "pl": null,
+    "pl_pct": null,
+    "yearly": 0.0867,
+    "excellence": false,
+    "weight": 0.037193
+   },
+   {
+    "key": "bank",
+    "name": "עו״ש",
+    "sub": "בנק הפועלים",
+    "type": "חשבון עובר ושב",
+    "kind": "bank",
+    "price": null,
+    "cur": "",
+    "day": null,
+    "value": 12480,
+    "cost": null,
+    "pl": null,
+    "pl_pct": null,
+    "yearly": null,
+    "excellence": false,
+    "weight": 0.051574
+   }
+  ]
+ },
+ "worth": {
+  "status": "ok",
+  "data": [
+   {
+    "total": 241984,
+    "complete": true,
+    "missing": [],
+    "missing_inv": [],
+    "excellence": 169004,
+    "last_report": 165400,
+    "last_date": "2026-11-30",
+    "change": -0.00838
+   }
+  ]
+ },
+ "pf_line": {
+  "status": "ok",
+  "data": [
+   {
+    "date": "2026-09-30",
+    "value": 158200,
+    "now": false
+   },
+   {
+    "date": "2026-10-01",
+    "value": 155092.205373,
+    "vj": 155092.205373,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-02",
+    "value": 155384.412246,
+    "vj": 155384.412246,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-05",
+    "value": 157702.105864,
+    "vj": 157702.105864,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-06",
+    "value": 157994.482737,
+    "vj": 157994.482737,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-07",
+    "value": 158286.86111,
+    "vj": 158286.86111,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-08",
+    "value": 158579.240982,
+    "vj": 158579.240982,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-09",
+    "value": 157429.902355,
+    "vj": 157429.902355,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-12",
+    "value": 158306.563474,
+    "vj": 158306.563474,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-13",
+    "value": 158598.786846,
+    "vj": 158598.786846,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-14",
+    "value": 160333.551719,
+    "vj": 160333.551719,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-15",
+    "value": 160625.942092,
+    "vj": 160625.942092,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-16",
+    "value": 160918.333965,
+    "vj": 160918.333965,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-19",
+    "value": 160352.158583,
+    "vj": 160352.158583,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-20",
+    "value": 160236.392456,
+    "vj": 160236.392456,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-21",
+    "value": 160528.627829,
+    "vj": 160528.627829,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-22",
+    "value": 160820.864702,
+    "vj": 160820.864702,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-23",
+    "value": 162557.119074,
+    "vj": 162557.119074,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-26",
+    "value": 163434.335193,
+    "vj": 163434.335193,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-27",
+    "value": 162282.071565,
+    "vj": 162282.071565,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-28",
+    "value": 162574.317438,
+    "vj": 162574.317438,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-29",
+    "value": 163366.564811,
+    "vj": 163366.564811,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-30",
+    "value": 163667.516877,
+    "vj": 163667.516877,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-10-31",
+    "value": 163900,
+    "now": false
+   },
+   {
+    "date": "2026-11-02",
+    "value": 165620.247796,
+    "vj": 165620.247796,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-11-03",
+    "value": 165612.372666,
+    "vj": 165612.372666,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-11-04",
+    "value": 165604.498214,
+    "vj": 165604.498214,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-11-05",
+    "value": 163928.323363,
+    "vj": 163928.323363,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-11-06",
+    "value": 163920.296143,
+    "vj": 163920.296143,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-11-09",
+    "value": 163896.218541,
+    "vj": 163896.218541,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-11-10",
+    "value": 165557.26571,
+    "vj": 165557.26571,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-11-11",
+    "value": 165549.395995,
+    "vj": 165549.395995,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-11-12",
+    "value": 165541.526956,
+    "vj": 165541.526956,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-11-13",
+    "value": 165533.658595,
+    "vj": 165533.658595,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-11-16",
+    "value": 163840.061158,
+    "vj": 163840.061158,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-11-17",
+    "value": 163832.041382,
+    "vj": 163832.041382,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-11-18",
+    "value": 163824.022283,
+    "vj": 163824.022283,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-11-19",
+    "value": 165486.462638,
+    "vj": 165486.462638,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-11-20",
+    "value": 165478.599014,
+    "vj": 165478.599014,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-11-23",
+    "value": 163783.936939,
+    "vj": 163783.936939,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-11-24",
+    "value": 163775.921901,
+    "vj": 163775.921901,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-11-25",
+    "value": 163767.907539,
+    "vj": 163767.907539,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-11-26",
+    "value": 163759.893854,
+    "vj": 163759.893854,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-11-27",
+    "value": 163751.880846,
+    "vj": 163751.880846,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-11-30",
+    "value": 165400,
+    "now": false
+   },
+   {
+    "date": "2026-12-01",
+    "value": 165649.376369,
+    "vj": 165411.281131,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-12-02",
+    "value": 164448.178238,
+    "vj": 163971.987762,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-12-03",
+    "value": 164697.393607,
+    "vj": 163983.107893,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-12-04",
+    "value": 164946.610476,
+    "vj": 163994.229524,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-12-07",
+    "value": 167145.666083,
+    "vj": 165478.999417,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-12-08",
+    "value": 167395.052952,
+    "vj": 165490.291048,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-12-09",
+    "value": 167644.441321,
+    "vj": 165501.584179,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-12-10",
+    "value": 167893.83119,
+    "vj": 165512.87881,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-12-11",
+    "value": 166691.17056,
+    "vj": 164072.12294,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-12-14",
+    "value": 167438.861667,
+    "vj": 164105.528333,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-12-15",
+    "value": 167688.095036,
+    "vj": 164116.666464,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-12-16",
+    "value": 167937.329905,
+    "vj": 169127.806095,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-12-17",
+    "value": 168186.566274,
+    "vj": 169138.947226,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-12-18",
+    "value": 168435.804143,
+    "vj": 169150.089857,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-12-21",
+    "value": 169004,
+    "now": true
+   }
+  ]
+ },
+ "unusual": {
+  "status": "ok",
+  "data": [
+   {
+    "row": 322,
+    "date": "2026-12-17",
+    "merchant": "Wolt",
+    "amount": 412,
+    "kind": "big",
+    "reason": "פי 4 מקנייה רגילה בקטגוריה (בד״כ ₪100)"
+   },
+   {
+    "row": 309,
+    "date": "2026-12-10",
+    "merchant": "Steam",
+    "amount": 64,
+    "kind": "double",
+    "reason": "אולי חויב פעמיים: אותו סכום גם ב-9.12"
+   },
+   {
+    "row": 299,
+    "date": "2026-12-03",
+    "merchant": "Netflix",
+    "amount": 54.9,
+    "kind": "price",
+    "reason": "המחיר השתנה: ₪65 ← ₪55"
+   },
+   {
+    "row": 273,
+    "date": "2026-11-03",
+    "merchant": "Netflix",
+    "amount": 64.9,
+    "kind": "price",
+    "reason": "המחיר השתנה: ₪55 ← ₪65"
+   }
+  ]
+ },
+ "alerts": {
+  "status": "ok",
+  "data": [
+   {
+    "key": "x273",
+    "kind": "warn",
+    "title": "Netflix",
+    "sub": "המחיר השתנה: ₪55 ← ₪65 · 2026-11-03",
+    "amount": 64.9,
+    "date": "2026-11-03"
+   },
+   {
+    "key": "x299",
+    "kind": "warn",
+    "title": "Netflix",
+    "sub": "המחיר השתנה: ₪65 ← ₪55 · 2026-12-03",
+    "amount": 54.9,
+    "date": "2026-12-03"
+   },
+   {
+    "key": "x309",
+    "kind": "warn",
+    "title": "Steam",
+    "sub": "אולי חויב פעמיים: אותו סכום גם ב-9.12 · 2026-12-10",
+    "amount": 64,
+    "date": "2026-12-10"
+   },
+   {
+    "key": "x322",
+    "kind": "warn",
+    "title": "Wolt",
+    "sub": "פי 4 מקנייה רגילה בקטגוריה (בד״כ ₪100) · 2026-12-17",
+    "amount": 412,
+    "date": "2026-12-17"
+   },
+   {
+    "key": "sSpotify",
+    "kind": "info",
+    "title": "חידוש מנוי: Spotify",
+    "sub": "ב-2026-12-28",
+    "amount": 23.9,
+    "date": "2026-12-28"
+   },
+   {
+    "key": "u2",
+    "kind": "info",
+    "title": "חידוש ביטוח רכב",
+    "sub": "עד 2026-12-30",
+    "amount": 2350,
+    "date": "2026-12-30"
+   }
+  ]
+ },
+ "buy_months": {
+  "status": "ok",
+  "data": [
+   {
+    "month": "2026-12",
+    "count": 32,
+    "total": 3288.13
+   },
+   {
+    "month": "2026-11",
+    "count": 27,
+    "total": 2473.45
+   },
+   {
+    "month": "2026-10",
+    "count": 26,
+    "total": 2504.72
+   },
+   {
+    "month": "2026-09",
+    "count": 27,
+    "total": 2733.84
+   },
+   {
+    "month": "2026-08",
+    "count": 28,
+    "total": 3839.4
+   },
+   {
+    "month": "2026-07",
+    "count": 26,
+    "total": 2373.48
+   },
+   {
+    "month": "2026-06",
+    "count": 26,
+    "total": 2445.9
+   },
+   {
+    "month": "2026-05",
+    "count": 27,
+    "total": 2473.61
+   },
+   {
+    "month": "2026-04",
+    "count": 27,
+    "total": 2423.78
+   },
+   {
+    "month": "2026-03",
+    "count": 27,
+    "total": 2558.42
+   },
+   {
+    "month": "2026-02",
+    "count": 27,
+    "total": 2523.71
+   },
+   {
+    "month": "2026-01",
+    "count": 27,
+    "total": 2746.42
+   }
+  ]
+ },
+ "year_months": {
+  "status": "ok",
+  "data": [
+   {
+    "month": "2026-01"
+   },
+   {
+    "month": "2026-02"
+   },
+   {
+    "month": "2026-03"
+   },
+   {
+    "month": "2026-04"
+   },
+   {
+    "month": "2026-05"
+   },
+   {
+    "month": "2026-06"
+   },
+   {
+    "month": "2026-07"
+   },
+   {
+    "month": "2026-08"
+   },
+   {
+    "month": "2026-09"
+   },
+   {
+    "month": "2026-10"
+   },
+   {
+    "month": "2026-11"
+   },
+   {
+    "month": "2026-12"
+   }
+  ]
+ },
+ "year_cats": {
+  "status": "ok",
+  "data": [
+   {
+    "category": "Food & Drinks",
+    "total": 15916.72
+   },
+   {
+    "category": "Transport",
+    "total": 4695.37
+   },
+   {
+    "category": "Shopping",
+    "total": 4148.76
+   },
+   {
+    "category": "Other",
+    "total": 1295.47
+   },
+   {
+    "category": "Travel",
+    "total": 1215.4
+   },
+   {
+    "category": "Health",
+    "total": 1148.2
+   },
+   {
+    "category": "Bills",
+    "total": 1068
+   },
+   {
+    "category": "Subscriptions",
+    "total": 1010.5
+   },
+   {
+    "category": "Hobbies",
+    "total": 967.88
+   },
+   {
+    "category": "Going out",
+    "total": 918.56
+   }
+  ]
+ },
+ "year_summary": {
+  "status": "ok",
+  "data": [
+   {
+    "total": 32384.86,
+    "travel": 1215.4,
+    "hobbies": 967.88,
+    "travel_share": 0.03753,
+    "avg_everyday": 2449.966364
+   }
+  ]
+ },
+ "top_merchants": {
+  "status": "ok",
+  "data": [
+   {
+    "merchant": "Shufersal",
+    "total": 7909.16,
+    "count": 49,
+    "category": "Food & Drinks"
+   },
+   {
+    "merchant": "Wolt",
+    "total": 6571,
+    "count": 61,
+    "category": "Food & Drinks"
+   },
+   {
+    "merchant": "Paz Yellow",
+    "total": 3891.78,
+    "count": 24,
+    "category": "Transport"
+   },
+   {
+    "merchant": "AliExpress",
+    "total": 2788.96,
+    "count": 24,
+    "category": "Shopping"
+   },
+   {
+    "merchant": "Aroma",
+    "total": 1436.56,
+    "count": 36,
+    "category": "Food & Drinks"
+   },
+   {
+    "merchant": "Zara",
+    "total": 1359.8,
+    "count": 9,
+    "category": "Shopping"
+   },
+   {
+    "merchant": "Bit",
+    "total": 1295.47,
+    "count": 12,
+    "category": "Other"
+   },
+   {
+    "merchant": "Hotel Plaka",
+    "total": 1215.4,
+    "count": 1,
+    "category": "Travel"
+   },
+   {
+    "merchant": "Super-Pharm",
+    "total": 1148.2,
+    "count": 12,
+    "category": "Health"
+   },
+   {
+    "merchant": "Partner",
+    "total": 1068,
+    "count": 12,
+    "category": "Bills"
+   },
+   {
+    "merchant": "Steam",
+    "total": 967.88,
+    "count": 14,
+    "category": "Hobbies"
+   },
+   {
+    "merchant": "Yes Planet",
+    "total": 918.56,
+    "count": 12,
+    "category": "Going out"
+   },
+   {
+    "merchant": "Pango",
+    "total": 803.59,
+    "count": 36,
+    "category": "Transport"
+   },
+   {
+    "merchant": "Netflix",
+    "total": 723.7,
+    "count": 13,
+    "category": "Subscriptions"
+   },
+   {
+    "merchant": "Spotify",
+    "total": 286.8,
+    "count": 12,
+    "category": "Subscriptions"
+   }
+  ]
+ },
+ "subs_summary": {
+  "status": "ok",
+  "data": [
+   {
+    "per_month": 123.8,
+    "per_year": 1485.6,
+    "active": 3
+   }
+  ]
+ },
+ "ins_summary": {
+  "status": "ok",
+  "data": [
+   {
+    "per_month": 230,
+    "per_year": 2760,
+    "policies": 2
+   }
+  ]
+ },
+ "pension_rows": {
+  "status": "ok",
+  "data": [
+   {
+    "account": "Pension · Harel comprehensive",
+    "key": "harel",
+    "name": "הראל · פנסיה מקיפה",
+    "type": "Pension fund",
+    "value": 50000,
+    "updated": "2026-12-01",
+    "fee": 0.005,
+    "yearly": 0.0831,
+    "lower": false,
+    "inactive": false
+   },
+   {
+    "account": "Provident fund · Menora",
+    "key": "menora",
+    "name": "מנורה · קופת גמל",
+    "type": "Kupat gemel (inactive)",
+    "value": 1500,
+    "updated": "2026-09-01",
+    "fee": 0.0023,
+    "yearly": 0.1046,
+    "lower": false,
+    "inactive": true
+   },
+   {
+    "account": "Study fund · demo",
+    "key": "Study fund · demo",
+    "name": "Study fund · demo",
+    "type": "Keren hishtalmut",
+    "value": 9000,
+    "updated": "2026-12-01",
+    "fee": 0.0018,
+    "yearly": 0.0867,
+    "lower": false,
+    "inactive": false
+   }
+  ]
+ },
+ "pension_sum": {
+  "status": "ok",
+  "data": [
+   {
+    "total": 60500,
+    "updated": "2026-12-01"
+   }
+  ]
+ },
+ "trades_all": {
+  "status": "ok",
+  "data": [
+   {
+    "date": "2026-06-03",
+    "id": "9001",
+    "key": "zynq",
+    "symbol": "ZYNQ",
+    "kind": "buy",
+    "units": 200,
+    "price": 50,
+    "currency": "USD",
+    "total": 10000,
+    "sure": true,
+    "name": "ZYNQ"
+   },
+   {
+    "date": "2026-06-03",
+    "id": "9002",
+    "key": "valo",
+    "symbol": "VALO",
+    "kind": "buy",
+    "units": 100,
+    "price": 80,
+    "currency": "USD",
+    "total": 8000,
+    "sure": true,
+    "name": "VALO"
+   },
+   {
+    "date": "2026-06-05",
+    "id": "9010",
+    "key": "gone",
+    "symbol": "GONE",
+    "kind": "buy",
+    "units": 50,
+    "price": 40,
+    "currency": "USD",
+    "total": 2000,
+    "sure": true,
+    "name": "GONE"
+   },
+   {
+    "date": "2026-06-08",
+    "id": "9011",
+    "key": "loss",
+    "symbol": "LOSS",
+    "kind": "buy",
+    "units": 10,
+    "price": 300,
+    "currency": "USD",
+    "total": 3000,
+    "sure": true,
+    "name": "LOSS"
+   },
+   {
+    "date": "2026-06-10",
+    "id": "9003",
+    "key": "euro1",
+    "symbol": "EURO1",
+    "kind": "buy",
+    "units": 50,
+    "price": 100,
+    "currency": "EUR",
+    "total": 5000,
+    "sure": true,
+    "name": "EURO1"
+   },
+   {
+    "date": "2026-06-10",
+    "id": "9005",
+    "key": "tlv-banks",
+    "symbol": "TLV-BANKS",
+    "kind": "buy",
+    "units": 1000,
+    "price": 12,
+    "currency": "ILS",
+    "total": 12000,
+    "sure": true,
+    "name": "TLV Banks fund"
+   },
+   {
+    "date": "2026-06-15",
+    "id": "9007",
+    "key": "nvda",
+    "symbol": "NVDA",
+    "kind": "buy",
+    "units": 30,
+    "price": 120,
+    "currency": "USD",
+    "total": 3600,
+    "sure": true,
+    "name": "NVDA"
+   },
+   {
+    "date": "2026-07-01",
+    "id": "9006",
+    "key": "x-cash",
+    "symbol": "CASH",
+    "kind": "buy",
+    "units": 20,
+    "price": 60,
+    "currency": "USD",
+    "total": 1200,
+    "sure": true,
+    "name": "Cashmere Bancorp"
+   },
+   {
+    "date": "2026-08-03",
+    "id": "9010",
+    "key": "gone",
+    "symbol": "GONE",
+    "kind": "sell",
+    "units": 50,
+    "price": 55,
+    "currency": "USD",
+    "total": 2750,
+    "sure": true,
+    "name": "GONE"
+   },
+   {
+    "date": "2026-09-10",
+    "id": "9002",
+    "key": "valo",
+    "symbol": "VALO",
+    "kind": "sell",
+    "units": 40,
+    "price": 100,
+    "currency": "USD",
+    "total": 4000,
+    "sure": true,
+    "name": "VALO"
+   },
+   {
+    "date": "2026-10-01",
+    "id": "9011",
+    "key": "loss",
+    "symbol": "LOSS",
+    "kind": "sell",
+    "units": 4,
+    "price": 200,
+    "currency": "USD",
+    "total": 800,
+    "sure": true,
+    "name": "LOSS"
+   },
+   {
+    "date": "2026-10-20",
+    "id": "9011",
+    "key": "loss",
+    "symbol": "LOSS",
+    "kind": "sell",
+    "units": 6,
+    "price": 180,
+    "currency": "USD",
+    "total": 1080,
+    "sure": true,
+    "name": "LOSS"
+   },
+   {
+    "date": "2026-11-01",
+    "id": "9012",
+    "key": null,
+    "symbol": "ZYNQW",
+    "kind": "rights",
+    "units": 0.4,
+    "price": 0,
+    "currency": "USD",
+    "total": null,
+    "sure": true,
+    "name": "ZYNQW"
+   },
+   {
+    "date": "2026-12-15",
+    "id": "FRESH",
+    "key": "fresh",
+    "symbol": "FRESH",
+    "kind": "buy",
+    "units": 5,
+    "price": 1000,
+    "currency": "USD",
+    "total": 5000,
+    "sure": false,
+    "name": "FRESH"
+   }
+  ]
+ },
+ "trades": {
+  "status": "ok",
+  "data": [
+   {
+    "date": "2026-12-15",
+    "id": "FRESH",
+    "key": "fresh",
+    "symbol": "FRESH",
+    "kind": "buy",
+    "units": 5,
+    "price": 1000,
+    "currency": "USD",
+    "total": 5000,
+    "sure": false,
+    "name": "FRESH"
+   },
+   {
+    "date": "2026-11-01",
+    "id": "9012",
+    "key": null,
+    "symbol": "ZYNQW",
+    "kind": "rights",
+    "units": 0.4,
+    "price": 0,
+    "currency": "USD",
+    "total": null,
+    "sure": true,
+    "name": "ZYNQW"
+   },
+   {
+    "date": "2026-10-20",
+    "id": "9011",
+    "key": "loss",
+    "symbol": "LOSS",
+    "kind": "sell",
+    "units": 6,
+    "price": 180,
+    "currency": "USD",
+    "total": 1080,
+    "sure": true,
+    "name": "LOSS"
+   },
+   {
+    "date": "2026-10-01",
+    "id": "9011",
+    "key": "loss",
+    "symbol": "LOSS",
+    "kind": "sell",
+    "units": 4,
+    "price": 200,
+    "currency": "USD",
+    "total": 800,
+    "sure": true,
+    "name": "LOSS"
+   }
+  ]
+ },
+ "health_status": {
+  "status": "ok",
+  "data": [
+   {
+    "key": "quick_log",
+    "name": "Quick money log",
+    "attempt": "2026-12-21 09:23",
+    "finished": "2026-12-21 09:24",
+    "success": "2026-12-21 09:24",
+    "status": "ok",
+    "error": "",
+    "every": 14,
+    "note": "3x a day",
+    "state": "ok"
+   },
+   {
+    "key": "daily_review",
+    "name": "Daily money review",
+    "attempt": "2026-12-20 23:37",
+    "finished": "2026-12-20 23:39",
+    "success": "2026-12-20 23:39",
+    "status": "no-change",
+    "error": "",
+    "every": 26,
+    "note": "nightly",
+    "state": "ok"
+   },
+   {
+    "key": "nw_snapshot",
+    "name": "Net worth snapshot",
+    "attempt": "2026-12-20 23:30",
+    "finished": "2026-12-20 23:30",
+    "success": "2026-12-20 23:30",
+    "status": "ok",
+    "error": "",
+    "every": 26,
+    "note": "daily",
+    "state": "ok"
+   },
+   {
+    "key": "bank_check",
+    "name": "Bank check",
+    "attempt": "2026-12-19 11:42",
+    "finished": "2026-12-19 11:42",
+    "success": "2026-12-19 11:42",
+    "status": "ok",
+    "error": "",
+    "every": 168,
+    "note": "weekly, from the Bank tab",
+    "state": "ok"
+   }
+  ]
+ }
+}

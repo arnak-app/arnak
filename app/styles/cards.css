@@ -1,0 +1,86 @@
+/* ---------- other pages (desktop): movable cards, same look as the investments grid ---------- */
+.pg-gs{margin:0 -8px;direction:ltr}
+.pg-gs .grid-stack-item-content{direction:var(--dir);overflow:visible}
+.pg-gs .grid-stack-item-content>*{height:100% !important;max-height:none !important;margin:0 !important;min-height:0 !important;box-sizing:border-box;grid-column:auto;grid-row:auto}
+.pg-gs .grid-stack-item-content>.mn-card{display:flex;flex-direction:column;overflow:hidden}
+.pg-gs .grid-stack-item-content>.mn-kpi{justify-content:center}
+.pg-gs #s-flow>.mn-bars,.pg-gs #ycats>.mn-pie,.pg-gs #pen-hist>.ph-chart{flex:1 1 0;min-height:0;height:auto}
+.pg-gs #s-rec>.sv-list,.pg-gs #s-bills>[data-draw],.pg-gs #bank-cats>.bk-cats,.pg-gs #subs-list>[data-draw],.pg-gs #cards>.cc,
+.pg-gs #purchases>.mn-tbox,.pg-gs #ycattx>.mn-tbox,.pg-gs #ytop>.mn-tbox,.pg-gs #ins-list>.mn-tbox{flex:1 1 0;min-height:0 !important;max-height:none;overflow:auto;scrollbar-width:none}
+.pg-gs #balance{overflow:auto;scrollbar-width:none}
+.pg-gs .pf-slot{height:100%}
+.pg-gs .pf-slot>.mn-card{height:100%;box-sizing:border-box;margin:0;overflow:auto;scrollbar-width:none}
+.pg-gs-wrap.editing .pf-slot>.mn-card{outline:1px dashed rgba(238,95,30,.55);outline-offset:-1px;cursor:grab}
+.pg-gs #purchases th,.pg-gs #ycattx th,.pg-gs #ytop th,.pg-gs #ins-list th{position:sticky;top:0;z-index:1}
+.pg-gs-wrap.editing .grid-stack-item-content>*{outline:1px dashed rgba(238,95,30,.55);outline-offset:-1px;cursor:grab}
+.pg-gs-wrap.editing .grid-stack-item.ui-draggable-dragging .grid-stack-item-content>*{cursor:grabbing;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.pg-gs .grid-stack-placeholder>.placeholder-content{background:rgba(238,95,30,.07);border:1px dashed rgba(238,95,30,.7);border-radius:20px}
+.pg-gs .ui-resizable-handle{opacity:0;transition:opacity .15s ease}
+.pg-gs-wrap.editing .ui-resizable-handle{opacity:.9}
+.mn.fit #summary:not([hidden]):has(>.pg-gs-wrap),.mn.fit #year:not([hidden]):has(>.pg-gs-wrap){display:block}
+@media (min-width:861px){html.ui-sc .pg-gs .grid-stack-placeholder>.placeholder-content{border-radius:12px}}
+.pf-slot .row{display:flex;justify-content:space-between;font-size:13px;padding:8px 0;border-top:1px solid var(--line);color:var(--mut)}
+.pf-slot .row b{color:var(--fg);font-weight:500}
+.pf-slot .mn-px{text-align:var(--start);margin-top:10px}
+/* one-line names. When one is too long for its card, every card gets the room of two lines, so the figures still line up (cards-pages.js, names) */
+.pf-slot .mn-th>div{min-width:0}
+.pf-slot .mn-th .mn-lg{flex:none}
+.pf-slot .mn-t1,.pf-slot .mn-t2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;unicode-bidi:plaintext;text-align:var(--start)}
+.pg-gs.two .pf-slot .mn-th{min-height:57px}.pg-gs.two .pf-slot .row{padding:4px 0}.pg-gs.two .pf-slot .mn-px{margin-top:7px}.pg-gs.two .pf-slot .mn-t1{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:19px;overflow-wrap:anywhere}
+
+/* automation health (health.js): a dot on the gear only when a data source needs attention */
+.mn-hdot{position:absolute;top:7px;inset-inline-start:7px;width:7px;height:7px;border-radius:50%;background:#F6A04D;box-shadow:0 0 0 2px #17181C;pointer-events:none}
+.mn-hdot.l2{background:#FF6B6B}.mn-hdot.off{display:none}
+
+/* total worth with a missing part (2026-12-21) */
+.mn-part{color:#F5B83D!important}
+/* a month whose loss is its spending alone, because no income was recorded: a small ring at the bar, and what it means beside the chart, or beside the month's own figure */
+.mn-since{font-size:12px;line-height:1.5;color:var(--mut);margin-top:8px;text-align:start}.mn-since:empty{display:none}.mn-dot,.sv-sub.no-inc::before,.m3-barl .no-inc::after{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#F5B83D;margin-inline-end:6px;vertical-align:middle}.sv-sub.no-inc{color:#F5B83D}
+.m3-barl .no-inc::after{display:block;width:5px;height:5px;margin:3px auto 0}
+.mn-part::after{content:var(--partial);font-size:11px;font-weight:600;margin-inline-start:8px;padding:2px 7px;border-radius:99px;background:rgba(245,184,61,.14);color:#F5B83D;vertical-align:middle}
+.mn-miss{color:#F5B83D;font-size:12px;font-weight:600;margin-inline-end:8px}
+.mn-iss{flex:none;color:var(--mut);font-size:12px;line-height:1.5;padding-top:8px}
+
+/* sold holdings, folded under the holdings table */
+.mn-t .mn-clh td{padding:0;border-bottom:0}
+.mn-clb{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:12px 10px;cursor:pointer;color:var(--mut);font-weight:500}
+.mn-clb::after{content:"";width:7px;height:7px;margin-inline-start:auto;border:solid var(--mut);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.mn-clb[aria-expanded="true"]::after{transform:rotate(-135deg)}
+@media (hover:hover) and (pointer:fine){.mn-clb:hover{color:var(--fg)}}
+.mn-clb:focus-visible{outline:2px solid var(--fg);outline-offset:-2px;border-radius:8px}
+.mn-cl .mn-lg{opacity:.75}
+.inv-gs .tk-slot .mn-th>div{min-width:0}
+.inv-gs .tk-slot .mn-t1,.inv-gs .tk-slot .mn-t2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;unicode-bidi:plaintext;text-align:var(--start)}
+.inv-gs .tk-slot .long .mn-t1{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:13px;line-height:17px;overflow-wrap:anywhere}.inv-gs .tk-slot .long .mn-t2{display:none}
+
+/* long lists open in parts */
+.mn-moreb{display:block;width:100%;min-height:44px;margin:8px 0 2px;border:1px solid var(--line2);border-radius:12px;background:transparent;color:var(--fg);font:500 14px/1 inherit;font-family:inherit;cursor:pointer;transition:background-color .15s ease,transform .16s ease-out}
+.mn-moreb:active{transform:scale(.985)}
+@media (hover:hover) and (pointer:fine){.mn-moreb:hover{background:var(--card2)}}
+/* other bank accounts, under the balance */
+.bk-oth{margin-top:10px;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.bk-oth:empty{display:none}
+.bk-oth button{border:0;background:none;color:inherit;font:inherit;padding:0;text-align:inherit;cursor:pointer;border-radius:6px}
+.bk-oth div,.bk-oth button{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.bk-oth span{color:var(--fg2);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bk-oth b{flex:none;font-weight:600;color:var(--fg)}
+/* price cards: a label that has no room drops out whole instead of being cut in the middle */
+.tk-slot .mn-pxr{flex-wrap:wrap;row-gap:0;max-height:32px;padding-inline-end:8px;margin-inline-end:-8px}
+/* narrow windows: the amount is worth more than the kind of purchase */
+@media (min-width:641px){
+  #purchases>.mn-tbox{container-type:inline-size}
+  @container (max-width:540px){#purchases .mn-t{min-width:0}#purchases .mn-t :is(th,td):nth-child(3){display:none}}
+}
+@media (min-width:861px) and (max-width:1180px){#bank-cats .mn-ct{flex-wrap:wrap}#bank .bk-cat{flex-shrink:0}}
+/* tablets: the settings and the eye are within reach here too */
+@media (min-width:641px) and (max-width:860px){.mn-hd .mn-gear-wrap.d-only{display:block!important}.mn-hd .mn-eye.d-only{display:grid!important}}
+.mn-av.no-ph{display:grid;place-items:center;background:#2A2B30;color:var(--fg);font-weight:600}.mn-av.no-ph::after{content:attr(data-l)}
+/* the owner's own cards and pages (core/extend.js) */
+.my-card .my-body{margin-top:8px;min-width:0}
+.my-page{padding-bottom:16px}
+.m3 .my-card{margin:14px 0;padding:16px;border-radius:18px}
+@media (max-width:640px){.mn-page>.my-page{display:none}}
+/* hidden amounts on them, on every screen size (core/extend.js marks data-amount). What can't be looked into is hidden whole; a field shows while it is typed in */
+.mn-privacy :is([data-amount],:is(.my-page,.my-card,[id^="my-"],[class^="my-"],[class*=" my-"]) :is(.n,.mn-v,.mn-tip,canvas,iframe,select,textarea,input:not([type=checkbox],[type=radio],[type=button],[type=submit])):not(.my-open)){filter:blur(8px)}
+.mn-privacy :is(input,select,textarea):focus{filter:none}
+@media (min-width:861px) and (hover:hover){.mn-privacy [data-amount]:hover{filter:none}}

@@ -1,0 +1,180 @@
+{
+"tabs": {
+"Transactions": [
+[
+"Date",
+"Merchant",
+"What",
+"Amount (₪)",
+"Category",
+"Source",
+"Card",
+"Flag"
+]
+],
+"Income": [
+[
+"Date",
+"From",
+"Amount (₪)",
+"Type",
+"Note"
+]
+],
+"Bank": [
+[
+"Date",
+"Time",
+"What",
+"Amount (₪)",
+"In/Out",
+"Balance after (₪)",
+"Source",
+"Note"
+]
+],
+"Upcoming": [
+[
+"Date",
+"What",
+"Amount (₪)",
+"In/Out",
+"Source",
+"Status",
+"Note"
+]
+],
+"Subscriptions": [
+[
+"Service",
+"Price (₪)",
+"Billing",
+"Next renewal",
+"Per month (₪)",
+"Status",
+"Note"
+]
+],
+"Insurance": [
+[
+"Policy",
+"Per month (₪)",
+"Source",
+"Updated",
+"Note"
+]
+],
+"Investments": [
+[
+"Account",
+"Type",
+"Holding",
+"Value (₪)",
+"Updated",
+"Note",
+"Cost (₪)"
+]
+],
+"Live prices": [
+[
+"Holding",
+"Ticker",
+"Units",
+"Price at last report",
+"Price now",
+"Currency",
+"₪ at report",
+"₪ now",
+"Change"
+]
+],
+"Lots": [
+[
+"Date",
+"Holding",
+"Action",
+"Units",
+"Price per unit",
+"Currency",
+"Total (₪)",
+"Total ($)"
+]
+],
+"Portfolio history": [
+[
+"Date",
+"Excellence account value (₪)"
+]
+],
+"Price history": [
+[
+"Date",
+"Close",
+"",
+"Date",
+"Close"
+]
+],
+"Pension history": [
+[
+"Date",
+"v",
+"d",
+"s"
+]
+],
+"Watchlist": [
+[
+"List",
+"Section",
+"Google symbol",
+"Label",
+"Name",
+"Price",
+"Change",
+"Change %",
+"52w low",
+"52w high",
+"Volume",
+"Market cap",
+"Currency",
+"Last 3 months (date:close)",
+"SMA 150",
+"vs SMA 150 %",
+"ATR 14",
+"SMA 150 (a month ago)",
+"Prev close",
+"Last trade",
+"Avg volume",
+"P/E",
+"Open",
+"Day high",
+"Day low",
+"EPS",
+"Beta"
+]
+],
+"Alert settings": [
+[
+"Setting",
+"Value"
+]
+],
+"Health": [
+[
+"Key",
+"Name",
+"Last attempt",
+"Last finished",
+"Last success",
+"Status",
+"Error",
+"Expected every (hours)",
+"Note"
+]
+]
+},
+"deposits": [],
+"failTabs": [],
+"now": "2026-12-21T10:00:00+02:00"
+}

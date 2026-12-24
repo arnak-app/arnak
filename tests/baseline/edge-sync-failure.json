@@ -1,0 +1,473 @@
+{
+ "cash": {
+  "status": "error",
+  "data": null
+ },
+ "cash_sum": {
+  "status": "error",
+  "data": null
+ },
+ "spend_now": {
+  "status": "error",
+  "data": null
+ },
+ "spend_cats": {
+  "status": "error",
+  "data": null
+ },
+ "earn_now": {
+  "status": "ok",
+  "data": [
+   {
+    "total": 7200,
+    "count": 1
+   }
+  ]
+ },
+ "income_now": {
+  "status": "ok",
+  "data": [
+   {
+    "row": 13,
+    "date": "2026-12-10",
+    "from": "Demo Startup Ltd",
+    "amount": 7200,
+    "type": "Salary",
+    "note": "משכורת"
+   }
+  ]
+ },
+ "earn_days": {
+  "status": "ok",
+  "data": [
+   {
+    "day": 1,
+    "cum": 0,
+    "amount": 0,
+    "from": ""
+   },
+   {
+    "day": 10,
+    "cum": 7200,
+    "amount": 7200,
+    "from": "Demo Startup Ltd"
+   }
+  ]
+ },
+ "bills": {
+  "status": "ok",
+  "data": [
+   {
+    "service": "Spotify",
+    "price": 23.9,
+    "billing": "Monthly",
+    "next_renewal": "2026-12-28",
+    "per_month": 23.9,
+    "status": "Active"
+   },
+   {
+    "service": "Netflix",
+    "price": 64.9,
+    "billing": "Monthly",
+    "next_renewal": "2027-01-03",
+    "per_month": 64.9,
+    "status": "Active"
+   },
+   {
+    "service": "Photo editor",
+    "price": 420,
+    "billing": "Yearly",
+    "next_renewal": "2027-05-02",
+    "per_month": 35,
+    "status": "Active"
+   }
+  ]
+ },
+ "recent": {
+  "status": "error",
+  "data": null
+ },
+ "bank_now": {
+  "status": "error",
+  "data": null
+ },
+ "bank_moves": {
+  "status": "error",
+  "data": null
+ },
+ "portfolio": {
+  "status": "ok",
+  "data": [
+   {
+    "open": [
+     {
+      "key": "lmgn",
+      "symbol": "LMGN",
+      "code": "",
+      "name": "LMGN",
+      "company": "Lumigen",
+      "sub": "Lumigen · NASDAQ",
+      "type": "מניה",
+      "price": 4,
+      "cur": "$",
+      "currency": "USD",
+      "priceFrom": "live",
+      "priceAt": null,
+      "proxy": "",
+      "google": "NASDAQ:LMGN",
+      "day": 0.01,
+      "units": 1000,
+      "value": 13200,
+      "cost": 16000,
+      "pl": -2800,
+      "pl_pct": -0.175,
+      "native": 4850,
+      "avg": 4.85,
+      "stop": null,
+      "realized": 0,
+      "realizedIls": 0,
+      "dividends": 0,
+      "fees": 0,
+      "converted": false,
+      "hist": true,
+      "first": "2026-07-20",
+      "open": true,
+      "sure": true,
+      "color": "#EE5F1E",
+      "excellence": true,
+      "yearly": null
+     },
+     {
+      "key": "tlx",
+      "symbol": "TLX",
+      "code": "",
+      "name": "TLX S&P 500",
+      "company": "TLX S&P 500",
+      "sub": "עוקב אחרי SPY",
+      "type": "קרן סל",
+      "price": 3.4,
+      "cur": "₪",
+      "currency": "ILS",
+      "priceFrom": "live",
+      "priceAt": null,
+      "proxy": "SPY",
+      "google": "",
+      "day": 0.005,
+      "units": 20000,
+      "value": 68000,
+      "cost": 60000,
+      "pl": 8000,
+      "pl_pct": 0.133333,
+      "native": 60000,
+      "avg": 3,
+      "stop": null,
+      "realized": 0,
+      "realizedIls": 0,
+      "dividends": 0,
+      "fees": 0,
+      "converted": false,
+      "hist": true,
+      "first": "2024-03-10",
+      "open": true,
+      "sure": true,
+      "color": "#F7A989",
+      "excellence": true,
+      "yearly": null
+     },
+     {
+      "key": "zcbr",
+      "symbol": "ZCBR",
+      "code": "",
+      "name": "ZCBR",
+      "company": "Brightwall Cybersecurity",
+      "sub": "סטופ $54.00 · Brightwall Cybersecurity",
+      "type": "קרן סל",
+      "price": 57,
+      "cur": "$",
+      "currency": "USD",
+      "priceFrom": "live",
+      "priceAt": null,
+      "proxy": "",
+      "google": "ZCBR",
+      "day": 0.02,
+      "units": 30,
+      "value": 5643,
+      "cost": 5600,
+      "pl": 43,
+      "pl_pct": 0.007679,
+      "native": 1695,
+      "avg": 56.5,
+      "stop": 54,
+      "realized": 0,
+      "realizedIls": 0,
+      "dividends": 0,
+      "fees": 0,
+      "converted": false,
+      "hist": true,
+      "first": "2026-12-18",
+      "open": true,
+      "sure": true,
+      "color": "#5B8DEF",
+      "excellence": true,
+      "yearly": null
+     },
+     {
+      "key": "cash",
+      "name": "CASH",
+      "sub": "₪2,000.00 (estimate)",
+      "type": "מזומן בתיק",
+      "price": null,
+      "cur": "",
+      "day": null,
+      "value": 2000,
+      "cost": 2000,
+      "pl": 0,
+      "pl_pct": 0,
+      "cash": true,
+      "open": true,
+      "color": "#4A4B50",
+      "excellence": true,
+      "yearly": null
+     }
+    ],
+    "closed": [],
+    "dust": [],
+    "issues": [],
+    "missing": [],
+    "rates": {
+     "ILS": 1,
+     "USD": 3.3
+    },
+    "statement": null
+   }
+  ]
+ },
+ "holdings": {
+  "status": "error",
+  "data": null
+ },
+ "worth": {
+  "status": "error",
+  "data": null
+ },
+ "pf_line": {
+  "status": "error",
+  "data": null
+ },
+ "unusual": {
+  "status": "error",
+  "data": null
+ },
+ "alerts": {
+  "status": "error",
+  "data": null
+ },
+ "buy_months": {
+  "status": "error",
+  "data": null
+ },
+ "year_months": {
+  "status": "error",
+  "data": null
+ },
+ "year_cats": {
+  "status": "error",
+  "data": null
+ },
+ "year_summary": {
+  "status": "error",
+  "data": null
+ },
+ "top_merchants": {
+  "status": "error",
+  "data": null
+ },
+ "subs_summary": {
+  "status": "ok",
+  "data": [
+   {
+    "per_month": 123.8,
+    "per_year": 1485.6,
+    "active": 3
+   }
+  ]
+ },
+ "ins_summary": {
+  "status": "ok",
+  "data": [
+   {
+    "per_month": 230,
+    "per_year": 2760,
+    "policies": 2
+   }
+  ]
+ },
+ "pension_rows": {
+  "status": "ok",
+  "data": [
+   {
+    "account": "Pension · Harel comprehensive",
+    "key": "harel",
+    "name": "הראל · פנסיה מקיפה",
+    "type": "Pension fund",
+    "value": 50000,
+    "updated": "2026-12-01",
+    "fee": 0.005,
+    "yearly": 0.0831,
+    "lower": false,
+    "inactive": false
+   },
+   {
+    "account": "Provident fund · Menora",
+    "key": "menora",
+    "name": "מנורה · קופת גמל",
+    "type": "Kupat gemel (inactive)",
+    "value": 1500,
+    "updated": "2026-09-01",
+    "fee": 0.0023,
+    "yearly": 0.1046,
+    "lower": false,
+    "inactive": true
+   },
+   {
+    "account": "Study fund · demo",
+    "key": "Study fund · demo",
+    "name": "Study fund · demo",
+    "type": "Keren hishtalmut",
+    "value": 9000,
+    "updated": "2026-12-01",
+    "fee": 0.0018,
+    "yearly": 0.0867,
+    "lower": false,
+    "inactive": false
+   }
+  ]
+ },
+ "pension_sum": {
+  "status": "ok",
+  "data": [
+   {
+    "total": 60500,
+    "updated": "2026-12-01"
+   }
+  ]
+ },
+ "trades_all": {
+  "status": "ok",
+  "data": [
+   {
+    "date": "2024-03-10",
+    "id": "TLX",
+    "key": "tlx",
+    "symbol": "TLX",
+    "kind": "buy",
+    "units": 12000,
+    "price": 2.7,
+    "currency": "ILS",
+    "total": 32400,
+    "sure": true,
+    "name": "TLX S&P 500"
+   },
+   {
+    "date": "2025-02-10",
+    "id": "TLX",
+    "key": "tlx",
+    "symbol": "TLX",
+    "kind": "buy",
+    "units": 8000,
+    "price": 3.45,
+    "currency": "ILS",
+    "total": 27600,
+    "sure": true,
+    "name": "TLX S&P 500"
+   },
+   {
+    "date": "2026-07-20",
+    "id": "LMGN",
+    "key": "lmgn",
+    "symbol": "LMGN",
+    "kind": "buy",
+    "units": 1000,
+    "price": 4.85,
+    "currency": "USD",
+    "total": 4850,
+    "sure": true,
+    "name": "LMGN"
+   },
+   {
+    "date": "2026-12-18",
+    "id": "ZCBR",
+    "key": "zcbr",
+    "symbol": "ZCBR",
+    "kind": "buy",
+    "units": 30,
+    "price": 56.5,
+    "currency": "USD",
+    "total": 1695,
+    "sure": true,
+    "name": "ZCBR"
+   }
+  ]
+ },
+ "trades": {
+  "status": "ok",
+  "data": [
+   {
+    "date": "2026-12-18",
+    "id": "ZCBR",
+    "key": "zcbr",
+    "symbol": "ZCBR",
+    "kind": "buy",
+    "units": 30,
+    "price": 56.5,
+    "currency": "USD",
+    "total": 1695,
+    "sure": true,
+    "name": "ZCBR"
+   },
+   {
+    "date": "2026-07-20",
+    "id": "LMGN",
+    "key": "lmgn",
+    "symbol": "LMGN",
+    "kind": "buy",
+    "units": 1000,
+    "price": 4.85,
+    "currency": "USD",
+    "total": 4850,
+    "sure": true,
+    "name": "LMGN"
+   },
+   {
+    "date": "2025-02-10",
+    "id": "TLX",
+    "key": "tlx",
+    "symbol": "TLX",
+    "kind": "buy",
+    "units": 8000,
+    "price": 3.45,
+    "currency": "ILS",
+    "total": 27600,
+    "sure": true,
+    "name": "TLX S&P 500"
+   },
+   {
+    "date": "2024-03-10",
+    "id": "TLX",
+    "key": "tlx",
+    "symbol": "TLX",
+    "kind": "buy",
+    "units": 12000,
+    "price": 2.7,
+    "currency": "ILS",
+    "total": 32400,
+    "sure": true,
+    "name": "TLX S&P 500"
+   }
+  ]
+ },
+ "health_status": {
+  "status": "error",
+  "data": null
+ }
+}

@@ -1,0 +1,117 @@
+{
+  "manifest_version": "0.3",
+  "name": "arnak-bank",
+  "display_name": "Arnak Bank",
+  "version": "1.2.0",
+  "description": "Read-only Bank Hapoalim, Isracard and American Express transactions for Claude.",
+  "long_description": "Logs in to Bank Hapoalim, Isracard and American Express in a hidden Google Chrome window on this computer and reads transactions and the bank balance. Read-only: it cannot move money or change settings. Logins stay in the Claude app's extension settings and never enter the chat. Based on israeli-bank-mcp by Motti Bechhofer and the open-source israeli-bank-scrapers library. Automated logins are not officially supported by the bank or Isracard and may stop working when their sites change.",
+  "author": {
+    "name": "Arnak (built with Claude)"
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.js"
+      ],
+      "env": {
+        "HAPOALIM_USERCODE": "${user_config.hapoalim_usercode}",
+        "HAPOALIM_PASSWORD": "${user_config.hapoalim_password}",
+        "ISRACARD_ID": "${user_config.isracard_id}",
+        "ISRACARD_CARD6": "${user_config.isracard_card6}",
+        "ISRACARD_PASSWORD": "${user_config.isracard_password}",
+        "CHROME_PATH": "${user_config.chrome_path}",
+        "PUPPETEER_SKIP_DOWNLOAD": "1",
+        "AMEX_ID": "${user_config.amex_id}",
+        "AMEX_CARD6": "${user_config.amex_card6}",
+        "AMEX_PASSWORD": "${user_config.amex_password}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "list-accounts",
+      "description": "Shows which logins are filled in (never the logins themselves)."
+    },
+    {
+      "name": "fetch-transactions",
+      "description": "Reads transactions and balance from Hapoalim, Isracard or American Express since a date."
+    }
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32"
+    ],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  },
+  "user_config": {
+    "hapoalim_usercode": {
+      "type": "string",
+      "title": "Hapoalim user code",
+      "description": "The user code you use on bankhapoalim.co.il",
+      "sensitive": true,
+      "required": false
+    },
+    "hapoalim_password": {
+      "type": "string",
+      "title": "Hapoalim password",
+      "description": "Your Bank Hapoalim website password",
+      "sensitive": true,
+      "required": false
+    },
+    "isracard_id": {
+      "type": "string",
+      "title": "Isracard ID number",
+      "description": "Your ID number (teudat zehut)",
+      "sensitive": true,
+      "required": false
+    },
+    "isracard_card6": {
+      "type": "string",
+      "title": "Isracard card – 6 digits",
+      "description": "The 6 digits Isracard asks for at login",
+      "sensitive": true,
+      "required": false
+    },
+    "isracard_password": {
+      "type": "string",
+      "title": "Isracard password",
+      "description": "Your Isracard website password",
+      "sensitive": true,
+      "required": false
+    },
+    "amex_id": {
+      "type": "string",
+      "title": "American Express ID number (optional)",
+      "description": "Leave empty to use your Isracard login",
+      "sensitive": true,
+      "required": false
+    },
+    "amex_card6": {
+      "type": "string",
+      "title": "American Express card – 6 digits (optional)",
+      "description": "Leave empty to use your Isracard login. Fill in only if Amex rejects it.",
+      "sensitive": true,
+      "required": false
+    },
+    "amex_password": {
+      "type": "string",
+      "title": "American Express password (optional)",
+      "description": "Leave empty to use your Isracard password",
+      "sensitive": true,
+      "required": false
+    },
+    "chrome_path": {
+      "type": "string",
+      "title": "Google Chrome location (optional)",
+      "description": "Leave empty: Chrome is found automatically on Mac and Windows",
+      "required": false
+    }
+  }
+}

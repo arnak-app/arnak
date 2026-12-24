@@ -1,0 +1,11 @@
+account,symbol,name,type,quantity,price,currency,value,average_cost,cost,value_usd
+northway-individual,TMKT,Tidewater Total US Market ETF,ETF,112.6775,268.9,USD,30298.98,198.63,22380.57,30298.98
+northway-individual,INTX,Tidewater International Index ETF,ETF,73.9068,73.85,USD,5458.02,68.19,5040,5458.02
+northway-individual,HLIO,Helio Grid Systems,Stock,40,71.42,USD,2856.8,40.73,1629.2,2856.8
+northway-individual,LUMA,Lumavale Software,Stock,14,118.75,USD,1662.5,96.4,1349.6,1662.5
+northway-individual,ORCD,Orchard Street Foods,Stock,22,63.1,USD,1388.2,67.66,1488.52,1388.2
+northway-individual,NORD,Nordhafen Industrie,Stock,15,58.24,EUR,873.6,52.09,781.3,1020.36
+northway-roth,TMKT,Tidewater Total US Market ETF,ETF,84.5958,268.9,USD,22747.81,207.96,17592.85,22747.81
+keystone-401k,TMKT,Tidewater Total US Market ETF,ETF,198.8687,268.9,USD,53475.79,187.77,37341.53,53475.79
+keystone-401k,BNDW,Tidewater Core Bond ETF,ETF,141.7988,74.1,USD,10507.29,72.33,10256.49,10507.29
+harbourline-uk,ALBN,Albion World Equity ETF,ETF,58,99.36,GBP,5762.88,71.9,4170.2,7699.21

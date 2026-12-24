@@ -1,0 +1,6 @@
+/* Your own look. Loaded last, so it wins over the stock styles and an upgrade never touches it.
+   The colors of the whole app are variables on .mn; change only the ones you want:
+
+.mn { --acc: #3E8FE6; --card: #16181D; --main: #0C0D10; }
+
+   Names: --bg --main --card --card2 (surfaces) · --line --line2 (borders) · --fg --fg2 --mut --mut2 (text) · --acc --acc2 (accent) · --ok --bad (up, down) */

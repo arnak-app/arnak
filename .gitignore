@@ -1,0 +1,14 @@
+.DS_Store
+node_modules/
+*.log
+personal.js
+app/personal/
+.env
+.env.*
+!.env.example
+*.mcpb
+*.zip
+private/
+backups/
+arnak-*-preview.html
+arnak-upgrade-prompt.md

@@ -1,0 +1,11 @@
+/* Arnak — the same dark money app as before, now a stand-alone page that reads the Money Tracker sheet itself */
+:root{color-scheme:dark;--font-anthropic-sans:"Heebo",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:#0B0B0D;color:#EDEDEF;font-family:var(--font-anthropic-sans)}
+#dash-root{min-height:100vh}
+.dash-skeleton{color:transparent!important;background:linear-gradient(90deg,#1E1F23 0%,#2A2B30 50%,#1E1F23 100%);background-size:200% 100%;border-radius:8px;animation:dsk 1.4s linear infinite}
+@keyframes dsk{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* the direction of the language, for every style: in Hebrew lines start on the right. --x: 1 or -1, for movements and arrows */
+html{--dir:rtl;--start:right;--end:left;--x:1;--tri1:12px;--tri2:16px}
+html[data-lang="en"]{--dir:ltr;--start:left;--end:right;--x:-1;--tri1:16px;--tri2:12px}

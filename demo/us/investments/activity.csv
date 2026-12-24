@@ -1,0 +1,317 @@
+account,date,type,symbol,qty,price,currency,amount,fee,note
+northway-individual,2025-01-02,transfer_in,TMKT,62,171.3,USD,0,0,Opening position. Price is the original cost
+northway-individual,2025-01-02,transfer_in,LUMA,24,96.4,USD,0,0,Opening position. Price is the original cost
+northway-individual,2025-01-02,deposit,,,,USD,1840.55,0,Opening cash
+northway-roth,2025-01-02,transfer_in,TMKT,41,184.75,USD,0,0,Opening position. Price is the original cost
+keystone-401k,2025-01-02,transfer_in,TMKT,118,158.2,USD,0,0,Opening position. Price is the original cost
+keystone-401k,2025-01-02,transfer_in,BNDW,74,70.6,USD,0,0,Opening position. Price is the original cost
+harbourline-uk,2025-01-02,transfer_in,ALBN,58,71.9,GBP,0,0,Opening position. Price is the original cost
+harbourline-uk,2025-01-02,deposit,,,,GBP,310.2,0,Opening cash
+northway-individual,2025-01-06,deposit,,,,USD,600,0,
+northway-roth,2025-01-06,deposit,,,,USD,400,0,
+northway-individual,2025-01-08,buy,TMKT,1.9718,213,USD,-419.99,0,
+northway-individual,2025-01-08,buy,INTX,2.8549,63.05,USD,-180,0,
+northway-roth,2025-01-08,buy,TMKT,1.8779,213,USD,-399.99,0,
+keystone-401k,2025-01-15,contribution,,,,USD,612.5,0,From salary
+keystone-401k,2025-01-15,employer_match,,,,USD,306.25,0,Employer match
+keystone-401k,2025-01-15,buy,TMKT,3.4647,212.14,USD,-735,0,
+keystone-401k,2025-01-15,buy,BNDW,2.5563,71.88,USD,-183.75,0,
+northway-individual,2025-02-06,deposit,,,,USD,600,0,
+northway-roth,2025-02-06,deposit,,,,USD,400,0,
+northway-individual,2025-02-10,buy,TMKT,2.0158,208.35,USD,-419.99,0,
+northway-individual,2025-02-10,buy,INTX,3.0691,58.65,USD,-180,0,
+northway-roth,2025-02-10,buy,TMKT,1.9198,208.35,USD,-399.99,0,
+keystone-401k,2025-02-17,contribution,,,,USD,612.5,0,From salary
+keystone-401k,2025-02-17,employer_match,,,,USD,306.25,0,Employer match
+keystone-401k,2025-02-17,buy,TMKT,3.6449,201.65,USD,-734.99,0,
+keystone-401k,2025-02-17,buy,BNDW,2.5065,73.31,USD,-183.75,0,
+northway-individual,2025-02-19,deposit,,,,USD,3200,0,From savings
+northway-individual,2025-02-20,buy,HLIO,30,81.46,USD,-2443.8,0,
+northway-individual,2025-03-06,deposit,,,,USD,600,0,
+northway-roth,2025-03-06,deposit,,,,USD,400,0,
+northway-individual,2025-03-10,buy,TMKT,2.1252,197.63,USD,-420,0,
+northway-individual,2025-03-10,buy,INTX,3.0764,58.51,USD,-180,0,
+northway-roth,2025-03-10,buy,TMKT,2.024,197.63,USD,-400,0,
+keystone-401k,2025-03-17,contribution,,,,USD,612.5,0,From salary
+keystone-401k,2025-03-17,employer_match,,,,USD,306.25,0,Employer match
+keystone-401k,2025-03-17,buy,TMKT,3.755,195.74,USD,-735,0,
+keystone-401k,2025-03-17,buy,BNDW,2.5175,72.99,USD,-183.75,0,
+northway-individual,2025-03-26,dividend,TMKT,,,USD,42.5,0,
+northway-individual,2025-03-26,dividend,INTX,,,USD,3.74,0,
+northway-roth,2025-03-26,dividend,TMKT,,,USD,29.21,0,
+northway-roth,2025-03-26,reinvest,TMKT,0.1451,201.26,USD,-29.2,0,Dividend reinvested
+keystone-401k,2025-03-26,dividend,TMKT,,,USD,80.4,0,
+keystone-401k,2025-03-26,reinvest,TMKT,0.3995,201.26,USD,-80.4,0,Dividend reinvested
+keystone-401k,2025-03-26,dividend,BNDW,,,USD,56.51,0,
+keystone-401k,2025-03-26,reinvest,BNDW,0.7751,72.91,USD,-56.51,0,Dividend reinvested
+harbourline-uk,2025-03-26,dividend,ALBN,,,GBP,15.64,0,
+northway-individual,2025-04-07,deposit,,,,USD,600,0,
+northway-roth,2025-04-07,deposit,,,,USD,400,0,
+harbourline-uk,2025-04-07,fee,,,,GBP,-18,0,Yearly account fee
+northway-individual,2025-04-08,buy,TMKT,1.9766,212.49,USD,-420.01,0,
+northway-individual,2025-04-08,buy,INTX,3.0055,59.89,USD,-180,0,
+northway-roth,2025-04-08,buy,TMKT,1.8824,212.49,USD,-399.99,0,
+keystone-401k,2025-04-15,contribution,,,,USD,612.5,0,From salary
+keystone-401k,2025-04-15,employer_match,,,,USD,306.25,0,Employer match
+keystone-401k,2025-04-15,buy,TMKT,3.4476,213.19,USD,-734.99,0,
+keystone-401k,2025-04-15,buy,BNDW,2.5209,72.89,USD,-183.75,0,
+northway-individual,2025-05-06,deposit,,,,USD,600,0,
+northway-roth,2025-05-06,deposit,,,,USD,400,0,
+northway-individual,2025-05-08,buy,TMKT,1.9962,210.4,USD,-420,0,
+northway-individual,2025-05-08,buy,INTX,2.8418,63.34,USD,-180,0,
+northway-roth,2025-05-08,buy,TMKT,1.9011,210.4,USD,-399.99,0,
+northway-individual,2025-05-14,buy,ORCD,22,67.66,USD,-1488.52,0,
+keystone-401k,2025-05-15,contribution,,,,USD,612.5,0,From salary
+keystone-401k,2025-05-15,employer_match,,,,USD,306.25,0,Employer match
+keystone-401k,2025-05-15,buy,TMKT,3.5146,209.13,USD,-735.01,0,
+keystone-401k,2025-05-15,buy,BNDW,2.5171,73,USD,-183.75,0,
+northway-individual,2025-06-06,deposit,,,,USD,600,0,
+northway-roth,2025-06-06,deposit,,,,USD,400,0,
+northway-individual,2025-06-09,buy,TMKT,2.1104,199.01,USD,-419.99,0,
+northway-individual,2025-06-09,buy,INTX,2.7435,65.61,USD,-180,0,
+northway-roth,2025-06-09,buy,TMKT,2.0099,199.01,USD,-399.99,0,
+keystone-401k,2025-06-16,contribution,,,,USD,612.5,0,From salary
+keystone-401k,2025-06-16,employer_match,,,,USD,306.25,0,Employer match
+keystone-401k,2025-06-16,buy,TMKT,3.755,195.74,USD,-735,0,
+keystone-401k,2025-06-16,buy,BNDW,2.5113,73.17,USD,-183.75,0,
+northway-individual,2025-06-25,dividend,TMKT,,,USD,48.45,0,
+northway-individual,2025-06-25,dividend,INTX,,,USD,7.95,0,
+northway-individual,2025-06-25,dividend,ORCD,,,USD,4.68,0,
+northway-roth,2025-06-25,dividend,TMKT,,,USD,34.45,0,
+northway-roth,2025-06-25,reinvest,TMKT,0.1688,204.06,USD,-34.45,0,Dividend reinvested
+keystone-401k,2025-06-25,dividend,TMKT,,,USD,91.41,0,
+keystone-401k,2025-06-25,reinvest,TMKT,0.448,204.06,USD,-91.42,0,Dividend reinvested
+keystone-401k,2025-06-25,dividend,BNDW,,,USD,62.17,0,
+keystone-401k,2025-06-25,reinvest,BNDW,0.8541,72.79,USD,-62.17,0,Dividend reinvested
+harbourline-uk,2025-06-25,dividend,ALBN,,,GBP,14.65,0,
+northway-individual,2025-07-07,deposit,,,,USD,600,0,
+northway-roth,2025-07-07,deposit,,,,USD,400,0,
+northway-individual,2025-07-08,buy,TMKT,2.0399,205.89,USD,-420,0,
+northway-individual,2025-07-08,buy,INTX,2.8432,63.31,USD,-180,0,
+northway-roth,2025-07-08,buy,TMKT,1.9428,205.89,USD,-400,0,
+keystone-401k,2025-07-15,contribution,,,,USD,612.5,0,From salary
+keystone-401k,2025-07-15,employer_match,,,,USD,306.25,0,Employer match
+keystone-401k,2025-07-15,buy,TMKT,3.5725,205.74,USD,-735.01,0,
+keystone-401k,2025-07-15,buy,BNDW,2.5078,73.27,USD,-183.75,0,
+northway-individual,2025-08-06,deposit,,,,USD,600,0,
+northway-roth,2025-08-06,deposit,,,,USD,400,0,
+northway-individual,2025-08-08,buy,TMKT,1.979,212.23,USD,-420,0,
+northway-individual,2025-08-08,buy,INTX,2.7137,66.33,USD,-180,0,
+northway-roth,2025-08-08,buy,TMKT,1.8847,212.23,USD,-399.99,0,
+keystone-401k,2025-08-15,contribution,,,,USD,612.5,0,From salary
+keystone-401k,2025-08-15,employer_match,,,,USD,306.25,0,Employer match
+keystone-401k,2025-08-15,buy,TMKT,3.3386,220.15,USD,-734.99,0,
+keystone-401k,2025-08-15,buy,BNDW,2.4838,73.98,USD,-183.75,0,
+northway-individual,2025-09-08,deposit,,,,USD,600,0,
+northway-individual,2025-09-08,buy,TMKT,1.9551,214.82,USD,-419.99,0,
+northway-individual,2025-09-08,buy,INTX,2.6151,68.83,USD,-180,0,
+northway-roth,2025-09-08,deposit,,,,USD,400,0,
+northway-roth,2025-09-08,buy,TMKT,1.862,214.82,USD,-399.99,0,
+keystone-401k,2025-09-15,contribution,,,,USD,612.5,0,From salary
+keystone-401k,2025-09-15,employer_match,,,,USD,306.25,0,Employer match
+keystone-401k,2025-09-15,buy,TMKT,3.4123,215.4,USD,-735.01,0,
+keystone-401k,2025-09-15,buy,BNDW,2.4684,74.44,USD,-183.75,0,
+northway-individual,2025-09-25,dividend,TMKT,,,USD,52.3,0,
+northway-individual,2025-09-25,dividend,INTX,,,USD,12.4,0,
+northway-individual,2025-09-25,dividend,ORCD,,,USD,5.03,0,
+northway-roth,2025-09-25,dividend,TMKT,,,USD,38.24,0,
+northway-roth,2025-09-25,reinvest,TMKT,0.1817,210.43,USD,-38.24,0,Dividend reinvested
+keystone-401k,2025-09-25,dividend,TMKT,,,USD,98.34,0,
+keystone-401k,2025-09-25,reinvest,TMKT,0.4673,210.43,USD,-98.33,0,Dividend reinvested
+keystone-401k,2025-09-25,dividend,BNDW,,,USD,69.64,0,
+keystone-401k,2025-09-25,reinvest,BNDW,0.933,74.64,USD,-69.64,0,Dividend reinvested
+harbourline-uk,2025-09-25,dividend,ALBN,,,GBP,14.29,0,
+northway-individual,2025-10-06,deposit,,,,USD,600,0,
+northway-roth,2025-10-06,deposit,,,,USD,400,0,
+northway-individual,2025-10-08,buy,TMKT,2.0433,205.55,USD,-420,0,
+northway-individual,2025-10-08,buy,INTX,2.6197,68.71,USD,-180,0,
+northway-roth,2025-10-08,buy,TMKT,1.946,205.55,USD,-400,0,
+keystone-401k,2025-10-15,contribution,,,,USD,612.5,0,From salary
+keystone-401k,2025-10-15,employer_match,,,,USD,306.25,0,Employer match
+keystone-401k,2025-10-15,buy,TMKT,3.4885,210.69,USD,-734.99,0,
+keystone-401k,2025-10-15,buy,BNDW,2.4939,73.68,USD,-183.75,0,
+northway-individual,2025-11-06,deposit,,,,USD,600,0,
+northway-roth,2025-11-06,deposit,,,,USD,400,0,
+northway-individual,2025-11-10,buy,TMKT,1.8158,231.3,USD,-419.99,0,
+northway-individual,2025-11-10,buy,INTX,2.6762,67.26,USD,-180,0,
+northway-roth,2025-11-10,buy,TMKT,1.7294,231.3,USD,-400.01,0,
+northway-individual,2025-11-12,sell,LUMA,-10,151.52,USD,1515.17,0.03,Part of the position
+keystone-401k,2025-11-17,contribution,,,,USD,612.5,0,From salary
+keystone-401k,2025-11-17,employer_match,,,,USD,306.25,0,Employer match
+keystone-401k,2025-11-17,buy,TMKT,3.1983,229.81,USD,-735,0,
+keystone-401k,2025-11-17,buy,BNDW,2.4651,74.54,USD,-183.75,0,
+northway-individual,2025-12-08,deposit,,,,USD,600,0,
+northway-individual,2025-12-08,buy,TMKT,1.7891,234.75,USD,-419.99,0,
+northway-individual,2025-12-08,buy,INTX,2.7076,66.48,USD,-180,0,
+northway-roth,2025-12-08,deposit,,,,USD,400,0,
+northway-roth,2025-12-08,buy,TMKT,1.7039,234.75,USD,-399.99,0,
+keystone-401k,2025-12-15,contribution,,,,USD,612.5,0,From salary
+keystone-401k,2025-12-15,employer_match,,,,USD,306.25,0,Employer match
+keystone-401k,2025-12-15,buy,TMKT,3.0642,239.87,USD,-735.01,0,
+keystone-401k,2025-12-15,buy,BNDW,2.4993,73.52,USD,-183.75,0,
+northway-individual,2025-12-17,dividend,TMKT,,,USD,72.69,0,
+northway-individual,2025-12-17,dividend,INTX,,,USD,15.62,0,
+northway-individual,2025-12-17,dividend,ORCD,,,USD,5.66,0,
+northway-roth,2025-12-17,dividend,TMKT,,,USD,54.36,0,
+northway-roth,2025-12-17,reinvest,TMKT,0.2311,235.27,USD,-54.37,0,Dividend reinvested
+keystone-401k,2025-12-17,dividend,TMKT,,,USD,136.34,0,
+keystone-401k,2025-12-17,reinvest,TMKT,0.5795,235.27,USD,-136.34,0,Dividend reinvested
+keystone-401k,2025-12-17,dividend,BNDW,,,USD,74.32,0,
+keystone-401k,2025-12-17,reinvest,BNDW,1.0128,73.38,USD,-74.32,0,Dividend reinvested
+harbourline-uk,2025-12-17,dividend,ALBN,,,GBP,18.06,0,
+northway-individual,2026-01-06,deposit,,,,USD,800,0,
+northway-roth,2026-01-06,deposit,,,,USD,400,0,
+northway-individual,2026-01-08,buy,TMKT,2.4952,224.43,USD,-560,0,
+northway-individual,2026-01-08,buy,INTX,3.6205,66.29,USD,-240,0,
+northway-roth,2026-01-08,buy,TMKT,1.7823,224.43,USD,-400,0,
+keystone-401k,2026-01-15,contribution,,,,USD,612.5,0,From salary
+keystone-401k,2026-01-15,employer_match,,,,USD,306.25,0,Employer match
+keystone-401k,2026-01-15,buy,TMKT,3.259,225.53,USD,-735,0,
+keystone-401k,2026-01-15,buy,BNDW,2.4289,75.65,USD,-183.75,0,
+northway-individual,2026-02-06,deposit,,,,USD,800,0,
+northway-roth,2026-02-06,deposit,,,,USD,400,0,
+northway-individual,2026-02-09,buy,TMKT,2.4195,231.45,USD,-559.99,0,
+northway-individual,2026-02-09,buy,INTX,3.5477,67.65,USD,-240,0,
+northway-roth,2026-02-09,buy,TMKT,1.7282,231.45,USD,-399.99,0,
+northway-individual,2026-02-11,fx,,,1.0975,USD,-857.48,0,Dollars to euros
+northway-individual,2026-02-11,fx,,,1.0975,EUR,781.3,0,Dollars to euros
+northway-individual,2026-02-11,buy,NORD,15,51.76,EUR,-781.3,4.9,
+keystone-401k,2026-02-16,contribution,,,,USD,612.5,0,From salary
+keystone-401k,2026-02-16,employer_match,,,,USD,306.25,0,Employer match
+keystone-401k,2026-02-16,buy,TMKT,3.1486,233.44,USD,-735.01,0,
+keystone-401k,2026-02-16,buy,BNDW,2.4464,75.11,USD,-183.75,0,
+northway-individual,2026-03-06,deposit,,,,USD,800,0,
+northway-roth,2026-03-06,deposit,,,,USD,400,0,
+northway-individual,2026-03-09,buy,TMKT,2.3821,235.09,USD,-560.01,0,
+northway-individual,2026-03-09,buy,INTX,3.4315,69.94,USD,-240,0,
+northway-roth,2026-03-09,buy,TMKT,1.7015,235.09,USD,-400.01,0,
+keystone-401k,2026-03-16,contribution,,,,USD,612.5,0,From salary
+keystone-401k,2026-03-16,employer_match,,,,USD,306.25,0,Employer match
+keystone-401k,2026-03-16,buy,TMKT,3.1159,235.89,USD,-735.01,0,
+keystone-401k,2026-03-16,buy,BNDW,2.4438,75.19,USD,-183.75,0,
+northway-individual,2026-03-26,dividend,TMKT,,,USD,70.56,0,
+northway-individual,2026-03-26,dividend,INTX,,,USD,21.43,0,
+northway-individual,2026-03-26,dividend,ORCD,,,USD,5.39,0,
+northway-roth,2026-03-26,dividend,TMKT,,,USD,52.32,0,
+northway-roth,2026-03-26,reinvest,TMKT,0.214,244.44,USD,-52.31,0,Dividend reinvested
+keystone-401k,2026-03-26,dividend,TMKT,,,USD,128.5,0,
+keystone-401k,2026-03-26,reinvest,TMKT,0.5257,244.44,USD,-128.5,0,Dividend reinvested
+keystone-401k,2026-03-26,dividend,BNDW,,,USD,79.72,0,
+keystone-401k,2026-03-26,reinvest,BNDW,1.0653,74.83,USD,-79.72,0,Dividend reinvested
+harbourline-uk,2026-03-26,dividend,ALBN,,,GBP,14.31,0,
+northway-individual,2026-04-06,deposit,,,,USD,800,0,
+northway-roth,2026-04-06,deposit,,,,USD,400,0,
+harbourline-uk,2026-04-07,fee,,,,GBP,-18,0,Yearly account fee
+northway-individual,2026-04-08,buy,TMKT,2.2683,246.88,USD,-560,0,
+northway-individual,2026-04-08,buy,INTX,3.3343,71.98,USD,-240,0,
+northway-roth,2026-04-08,buy,TMKT,1.6202,246.88,USD,-399.99,0,
+keystone-401k,2026-04-15,contribution,,,,USD,612.5,0,From salary
+keystone-401k,2026-04-15,employer_match,,,,USD,306.25,0,Employer match
+keystone-401k,2026-04-15,buy,TMKT,2.9832,246.38,USD,-735,0,
+keystone-401k,2026-04-15,buy,BNDW,2.4631,74.6,USD,-183.75,0,
+northway-individual,2026-05-06,deposit,,,,USD,800,0,
+northway-roth,2026-05-06,deposit,,,,USD,400,0,
+northway-individual,2026-05-08,buy,TMKT,2.2555,248.28,USD,-560,0,
+northway-individual,2026-05-08,buy,INTX,3.2232,74.46,USD,-240,0,
+northway-roth,2026-05-08,buy,TMKT,1.6111,248.28,USD,-400,0,
+keystone-401k,2026-05-15,contribution,,,,USD,612.5,0,From salary
+keystone-401k,2026-05-15,employer_match,,,,USD,306.25,0,Employer match
+keystone-401k,2026-05-15,buy,TMKT,2.9011,253.35,USD,-734.99,0,
+keystone-401k,2026-05-15,buy,BNDW,2.4791,74.12,USD,-183.75,0,
+northway-individual,2026-05-21,dividend,NORD,,,EUR,21.75,0,
+northway-individual,2026-05-21,tax,NORD,,,EUR,-5.74,0,Foreign tax withheld
+northway-individual,2026-06-08,deposit,,,,USD,800,0,
+northway-individual,2026-06-08,buy,TMKT,2.1661,258.53,USD,-560,0,
+northway-individual,2026-06-08,buy,INTX,3.3282,72.11,USD,-240,0,
+northway-roth,2026-06-08,deposit,,,,USD,400,0,
+northway-roth,2026-06-08,buy,TMKT,1.5472,258.53,USD,-400,0,
+northway-individual,2026-06-09,split,HLIO,30,,USD,0,0,2 for 1: 30 shares became 60
+keystone-401k,2026-06-15,contribution,,,,USD,612.5,0,From salary
+keystone-401k,2026-06-15,employer_match,,,,USD,306.25,0,Employer match
+keystone-401k,2026-06-15,buy,TMKT,2.8587,257.11,USD,-735,0,
+keystone-401k,2026-06-15,buy,BNDW,2.5082,73.26,USD,-183.75,0,
+northway-individual,2026-06-25,dividend,TMKT,,,USD,82.67,0,
+northway-individual,2026-06-25,dividend,INTX,,,USD,27.43,0,
+northway-individual,2026-06-25,dividend,ORCD,,,USD,5.21,0,
+northway-roth,2026-06-25,dividend,TMKT,,,USD,61.46,0,
+northway-roth,2026-06-25,reinvest,TMKT,0.2374,258.84,USD,-61.45,0,Dividend reinvested
+keystone-401k,2026-06-25,dividend,TMKT,,,USD,148.51,0,
+keystone-401k,2026-06-25,reinvest,TMKT,0.5738,258.84,USD,-148.52,0,Dividend reinvested
+keystone-401k,2026-06-25,dividend,BNDW,,,USD,85.47,0,
+keystone-401k,2026-06-25,reinvest,BNDW,1.1544,74.04,USD,-85.47,0,Dividend reinvested
+harbourline-uk,2026-06-25,dividend,ALBN,,,GBP,15.8,0,
+northway-individual,2026-07-06,deposit,,,,USD,800,0,
+northway-roth,2026-07-06,deposit,,,,USD,400,0,
+northway-individual,2026-07-08,buy,TMKT,2.2158,252.73,USD,-560,0,
+northway-individual,2026-07-08,buy,INTX,3.387,70.86,USD,-240,0,
+northway-roth,2026-07-08,buy,TMKT,1.5827,252.73,USD,-400,0,
+keystone-401k,2026-07-15,contribution,,,,USD,612.5,0,From salary
+keystone-401k,2026-07-15,employer_match,,,,USD,306.25,0,Employer match
+keystone-401k,2026-07-15,buy,TMKT,2.7938,263.08,USD,-734.99,0,
+keystone-401k,2026-07-15,buy,BNDW,2.4569,74.79,USD,-183.75,0,
+northway-individual,2026-08-06,deposit,,,,USD,800,0,
+northway-roth,2026-08-06,deposit,,,,USD,400,0,
+northway-individual,2026-08-10,buy,TMKT,2.0833,268.81,USD,-560.01,0,
+northway-individual,2026-08-10,buy,INTX,3.285,73.06,USD,-240,0,
+northway-roth,2026-08-10,buy,TMKT,1.488,268.81,USD,-399.99,0,
+keystone-401k,2026-08-17,contribution,,,,USD,612.5,0,From salary
+keystone-401k,2026-08-17,employer_match,,,,USD,306.25,0,Employer match
+keystone-401k,2026-08-17,buy,TMKT,2.7197,270.25,USD,-735,0,
+keystone-401k,2026-08-17,buy,BNDW,2.4155,76.07,USD,-183.75,0,
+northway-individual,2026-08-19,sell,HLIO,-20,78.12,USD,1562.36,0.04,Part of the position
+northway-individual,2026-09-07,deposit,,,,USD,800,0,
+northway-roth,2026-09-07,deposit,,,,USD,400,0,
+northway-individual,2026-09-08,buy,TMKT,1.9789,282.99,USD,-560.01,0,
+northway-individual,2026-09-08,buy,INTX,3.2949,72.84,USD,-240,0,
+northway-roth,2026-09-08,buy,TMKT,1.4135,282.99,USD,-400.01,0,
+keystone-401k,2026-09-15,contribution,,,,USD,612.5,0,From salary
+keystone-401k,2026-09-15,employer_match,,,,USD,306.25,0,Employer match
+keystone-401k,2026-09-15,buy,TMKT,2.6447,277.91,USD,-734.99,0,
+keystone-401k,2026-09-15,buy,BNDW,2.4023,76.49,USD,-183.75,0,
+northway-individual,2026-09-25,dividend,TMKT,,,USD,90.48,0,
+northway-individual,2026-09-25,dividend,INTX,,,USD,33.46,0,
+northway-individual,2026-09-25,dividend,ORCD,,,USD,4.48,0,
+northway-roth,2026-09-25,dividend,TMKT,,,USD,67.47,0,
+northway-roth,2026-09-25,reinvest,TMKT,0.2452,275.14,USD,-67.46,0,Dividend reinvested
+keystone-401k,2026-09-25,dividend,TMKT,,,USD,160.77,0,
+keystone-401k,2026-09-25,reinvest,TMKT,0.5843,275.14,USD,-160.76,0,Dividend reinvested
+keystone-401k,2026-09-25,dividend,BNDW,,,USD,95.59,0,
+keystone-401k,2026-09-25,reinvest,BNDW,1.2434,76.88,USD,-95.59,0,Dividend reinvested
+harbourline-uk,2026-09-25,dividend,ALBN,,,GBP,16.68,0,
+northway-individual,2026-10-06,deposit,,,,USD,800,0,
+northway-roth,2026-10-06,deposit,,,,USD,400,0,
+northway-individual,2026-10-08,buy,TMKT,2.1565,259.68,USD,-560,0,
+northway-individual,2026-10-08,buy,INTX,3.26,73.62,USD,-240,0,
+northway-roth,2026-10-08,buy,TMKT,1.5404,259.68,USD,-400.01,0,
+keystone-401k,2026-10-15,contribution,,,,USD,612.5,0,From salary
+keystone-401k,2026-10-15,employer_match,,,,USD,306.25,0,Employer match
+keystone-401k,2026-10-15,buy,TMKT,2.8296,259.75,USD,-734.99,0,
+keystone-401k,2026-10-15,buy,BNDW,2.383,77.11,USD,-183.75,0,
+northway-individual,2026-11-06,deposit,,,,USD,800,0,
+northway-roth,2026-11-06,deposit,,,,USD,400,0,
+northway-individual,2026-11-09,buy,TMKT,2.2366,250.38,USD,-560,0,
+northway-individual,2026-11-09,buy,INTX,3.1902,75.23,USD,-240,0,
+northway-roth,2026-11-09,buy,TMKT,1.5976,250.38,USD,-400.01,0,
+keystone-401k,2026-11-16,contribution,,,,USD,612.5,0,From salary
+keystone-401k,2026-11-16,employer_match,,,,USD,306.25,0,Employer match
+keystone-401k,2026-11-16,buy,TMKT,2.9044,253.06,USD,-734.99,0,
+keystone-401k,2026-11-16,buy,BNDW,2.4764,74.2,USD,-183.75,0,
+northway-individual,2026-12-07,deposit,,,,USD,800,0,
+northway-roth,2026-12-07,deposit,,,,USD,400,0,
+northway-individual,2026-12-08,buy,TMKT,2.2015,254.37,USD,-560,0,
+northway-individual,2026-12-08,buy,INTX,3.2376,74.13,USD,-240,0,
+northway-roth,2026-12-08,buy,TMKT,1.5725,254.37,USD,-400,0,
+keystone-401k,2026-12-15,contribution,,,,USD,612.5,0,From salary
+keystone-401k,2026-12-15,employer_match,,,,USD,306.25,0,Employer match
+keystone-401k,2026-12-15,buy,TMKT,2.7623,266.08,USD,-734.99,0,
+keystone-401k,2026-12-15,buy,BNDW,2.4747,74.25,USD,-183.75,0,
+northway-individual,2026-12-17,dividend,TMKT,,,USD,107.86,0,
+northway-individual,2026-12-17,dividend,INTX,,,USD,38.27,0,
+northway-individual,2026-12-17,dividend,ORCD,,,USD,5,0,
+northway-roth,2026-12-17,dividend,TMKT,,,USD,80.69,0,
+northway-roth,2026-12-17,reinvest,TMKT,0.3034,265.91,USD,-80.68,0,Dividend reinvested
+keystone-401k,2026-12-17,dividend,TMKT,,,USD,189.69,0,
+keystone-401k,2026-12-17,reinvest,TMKT,0.7134,265.91,USD,-189.7,0,Dividend reinvested
+keystone-401k,2026-12-17,dividend,BNDW,,,USD,98.67,0,
+keystone-401k,2026-12-17,reinvest,BNDW,1.3345,73.94,USD,-98.67,0,Dividend reinvested
+harbourline-uk,2026-12-17,dividend,ALBN,,,GBP,20.66,0,

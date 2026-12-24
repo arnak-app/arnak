@@ -1,0 +1,4634 @@
+{
+"2025-06-30 EUR average": {
+"harbourline-uk": {
+"cash": {
+"GBP": 322.49
+},
+"cost": 5003.19775065,
+"deposited": 372.16247236,
+"dividends": 34.54086909,
+"fees": -20.6211918,
+"gain": 155.31333728,
+"holdings": {
+"ALBN": {
+"cost": 4170.2,
+"costBase": 5003.19775065,
+"gain": 374.1,
+"gainBase": 155.31333728,
+"gainFx": -269.35030685,
+"gainPrice": 424.66364412,
+"quantity": 58.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 4544.3,
+"valueBase": 5158.51108793
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 5524.5890847
+},
+"keystone-401k": {
+"cash": {},
+"cost": 28506.87418341,
+"deposited": 5267.14751206,
+"dividends": 273.27481847,
+"fees": 0.0,
+"gain": 5101.15203209,
+"holdings": {
+"BNDW": {
+"cost": 6445.58,
+"costBase": 6187.08335323,
+"gain": 138.97094,
+"gainBase": 58.3410421,
+"gainFx": -73.47242655,
+"gainPrice": 131.81346865,
+"quantity": 90.7588,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 6584.55094,
+"valueBase": 6245.42439533
+},
+"TMKT": {
+"cost": 23249.41,
+"costBase": 22319.79083018,
+"gain": 5598.981099,
+"gainBase": 5042.81098998,
+"gainFx": -267.80372974,
+"gainPrice": 5310.61471972,
+"quantity": 140.4293,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 28848.391099,
+"valueBase": 27362.60182017
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 33608.0262155
+},
+"northway-individual": {
+"cash": {
+"USD": 1215.57
+},
+"cost": 19661.69052766,
+"deposited": 8284.05392481,
+"dividends": 101.00332251,
+"fees": 0.0,
+"gain": 2753.13710773,
+"holdings": {
+"HLIO": {
+"cost": 2443.8,
+"costBase": 2341.02883418,
+"gain": 305.4,
+"gainBase": 266.57810882,
+"gainFx": -23.09276285,
+"gainPrice": 289.67087167,
+"quantity": 30.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 2749.2,
+"valueBase": 2607.606943
+},
+"INTX": {
+"cost": 1080.0,
+"costBase": 1031.36023079,
+"gain": 38.448496,
+"gainBase": 29.48440167,
+"gainFx": -6.98386733,
+"gainPrice": 36.46826899,
+"quantity": 17.5912,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 1118.448496,
+"valueBase": 1060.84463246
+},
+"LUMA": {
+"cost": 2313.6,
+"costBase": 2223.9738537,
+"gain": 715.92,
+"gainBase": 649.51566542,
+"gainFx": -29.53204396,
+"gainPrice": 679.04770938,
+"quantity": 24.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 3029.52,
+"valueBase": 2873.48951911
+},
+"ORCD": {
+"cost": 1488.52,
+"costBase": 1449.66887417,
+"gain": 4.18,
+"gainBase": -33.84795034,
+"gainFx": -37.81266626,
+"gainPrice": 3.96471593,
+"quantity": 22.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 1492.7,
+"valueBase": 1415.82092384
+},
+"TMKT": {
+"cost": 13140.58,
+"costBase": 12615.65873483,
+"gain": 2101.50428,
+"gainBase": 1841.40688217,
+"gainFx": -151.8628513,
+"gainPrice": 1993.26973347,
+"quantity": 74.196,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 15242.08428,
+"valueBase": 14457.065617
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 23567.79168738
+},
+"northway-roth": {
+"cash": {
+"USD": 0.06
+},
+"cost": 9633.06279786,
+"deposited": 2290.73694682,
+"dividends": 59.89527465,
+"fees": 0.0,
+"gain": 680.13503008,
+"holdings": {
+"TMKT": {
+"cost": 10038.35,
+"costBase": 9633.06279786,
+"gain": 834.85447,
+"gainBase": 680.13503008,
+"gainFx": -111.72162362,
+"gainPrice": 791.8566537,
+"quantity": 52.929,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 10873.20447,
+"valueBase": 10313.19782794
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 10313.25473774
+}
+},
+"2025-06-30 EUR fifo": {
+"harbourline-uk": {
+"cash": {
+"GBP": 322.49
+},
+"cost": 5003.19775065,
+"deposited": 372.16247236,
+"dividends": 34.54086909,
+"fees": -20.6211918,
+"gain": 155.31333728,
+"holdings": {
+"ALBN": {
+"cost": 4170.2,
+"costBase": 5003.19775065,
+"gain": 374.1,
+"gainBase": 155.31333728,
+"gainFx": -269.35030685,
+"gainPrice": 424.66364412,
+"quantity": 58.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 4544.3,
+"valueBase": 5158.51108793
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 5524.5890847
+},
+"keystone-401k": {
+"cash": {},
+"cost": 28506.87418341,
+"deposited": 5267.14751206,
+"dividends": 273.27481847,
+"fees": 0.0,
+"gain": 5101.15203209,
+"holdings": {
+"BNDW": {
+"cost": 6445.58,
+"costBase": 6187.08335323,
+"gain": 138.97094,
+"gainBase": 58.3410421,
+"gainFx": -73.47242655,
+"gainPrice": 131.81346865,
+"quantity": 90.7588,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 6584.55094,
+"valueBase": 6245.42439533
+},
+"TMKT": {
+"cost": 23249.41,
+"costBase": 22319.79083018,
+"gain": 5598.981099,
+"gainBase": 5042.81098998,
+"gainFx": -267.80372974,
+"gainPrice": 5310.61471972,
+"quantity": 140.4293,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 28848.391099,
+"valueBase": 27362.60182017
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 33608.0262155
+},
+"northway-individual": {
+"cash": {
+"USD": 1215.57
+},
+"cost": 19661.69052766,
+"deposited": 8284.05392481,
+"dividends": 101.00332251,
+"fees": 0.0,
+"gain": 2753.13710773,
+"holdings": {
+"HLIO": {
+"cost": 2443.8,
+"costBase": 2341.02883418,
+"gain": 305.4,
+"gainBase": 266.57810882,
+"gainFx": -23.09276285,
+"gainPrice": 289.67087167,
+"quantity": 30.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 2749.2,
+"valueBase": 2607.606943
+},
+"INTX": {
+"cost": 1080.0,
+"costBase": 1031.36023079,
+"gain": 38.448496,
+"gainBase": 29.48440167,
+"gainFx": -6.98386733,
+"gainPrice": 36.46826899,
+"quantity": 17.5912,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 1118.448496,
+"valueBase": 1060.84463246
+},
+"LUMA": {
+"cost": 2313.6,
+"costBase": 2223.9738537,
+"gain": 715.92,
+"gainBase": 649.51566542,
+"gainFx": -29.53204396,
+"gainPrice": 679.04770938,
+"quantity": 24.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 3029.52,
+"valueBase": 2873.48951911
+},
+"ORCD": {
+"cost": 1488.52,
+"costBase": 1449.66887417,
+"gain": 4.18,
+"gainBase": -33.84795034,
+"gainFx": -37.81266626,
+"gainPrice": 3.96471593,
+"quantity": 22.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 1492.7,
+"valueBase": 1415.82092384
+},
+"TMKT": {
+"cost": 13140.58,
+"costBase": 12615.65873483,
+"gain": 2101.50428,
+"gainBase": 1841.40688217,
+"gainFx": -151.8628513,
+"gainPrice": 1993.26973347,
+"quantity": 74.196,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 15242.08428,
+"valueBase": 14457.065617
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 23567.79168738
+},
+"northway-roth": {
+"cash": {
+"USD": 0.06
+},
+"cost": 9633.06279786,
+"deposited": 2290.73694682,
+"dividends": 59.89527465,
+"fees": 0.0,
+"gain": 680.13503008,
+"holdings": {
+"TMKT": {
+"cost": 10038.35,
+"costBase": 9633.06279786,
+"gain": 834.85447,
+"gainBase": 680.13503008,
+"gainFx": -111.72162362,
+"gainPrice": 791.8566537,
+"quantity": 52.929,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 10873.20447,
+"valueBase": 10313.19782794
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 10313.25473774
+}
+},
+"2025-06-30 GBP average": {
+"harbourline-uk": {
+"cash": {
+"GBP": 322.49
+},
+"cost": 4170.2,
+"deposited": 310.2,
+"dividends": 30.29,
+"fees": -18.0,
+"gain": 374.1,
+"holdings": {
+"ALBN": {
+"cost": 4170.2,
+"costBase": 4170.2,
+"gain": 374.1,
+"gainBase": 374.1,
+"gainFx": 0.0,
+"gainPrice": 374.1,
+"quantity": 58.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 4544.3,
+"valueBase": 4544.3
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 4866.79
+},
+"keystone-401k": {
+"cash": {},
+"cost": 23908.84300127,
+"deposited": 4526.3716203,
+"dividends": 239.7741401,
+"fees": 0.0,
+"gain": 5697.55910351,
+"holdings": {
+"BNDW": {
+"cost": 6445.58,
+"costBase": 5189.10667009,
+"gain": 138.97094,
+"gainBase": 312.69057256,
+"gainFx": 196.57180585,
+"gainPrice": 116.11876671,
+"quantity": 90.7588,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 6584.55094,
+"valueBase": 5501.79724265
+},
+"TMKT": {
+"cost": 23249.41,
+"costBase": 18719.73633119,
+"gain": 5598.981099,
+"gainBase": 5384.86853095,
+"gainFx": 706.57550036,
+"gainPrice": 4678.29303058,
+"quantity": 140.4293,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 28848.391099,
+"valueBase": 24104.60486213
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 29606.40210478
+},
+"northway-individual": {
+"cash": {
+"USD": 1215.57
+},
+"cost": 16501.97382052,
+"deposited": 6954.72101767,
+"dividends": 88.66008,
+"fees": 0.0,
+"gain": 3243.97602574,
+"holdings": {
+"HLIO": {
+"cost": 2443.8,
+"costBase": 1944.61685366,
+"gain": 305.4,
+"gainBase": 352.50881478,
+"gainFx": 97.3283335,
+"gainPrice": 255.18048128,
+"quantity": 30.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 2749.2,
+"valueBase": 2297.12566845
+},
+"INTX": {
+"cost": 1080.0,
+"costBase": 887.2613726,
+"gain": 38.448496,
+"gainBase": 47.2711274,
+"gainFx": 15.14504451,
+"gainPrice": 32.12608289,
+"quantity": 17.5912,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 1118.448496,
+"valueBase": 934.5325
+},
+"LUMA": {
+"cost": 2313.6,
+"costBase": 1853.69762038,
+"gain": 715.92,
+"gainBase": 677.652647,
+"gainFx": 79.45745983,
+"gainPrice": 598.19518717,
+"quantity": 24.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 3029.52,
+"valueBase": 2531.35026738
+},
+"ORCD": {
+"cost": 1488.52,
+"costBase": 1236.72316384,
+"gain": 4.18,
+"gainBase": 10.51948322,
+"gainFx": 7.02683616,
+"gainPrice": 3.49264706,
+"quantity": 22.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 1492.7,
+"valueBase": 1247.24264706
+},
+"TMKT": {
+"cost": 13140.58,
+"costBase": 10579.67481003,
+"gain": 2101.50428,
+"gainBase": 2156.02395334,
+"gainFx": 400.0878905,
+"gainPrice": 1755.93606283,
+"quantity": 74.196,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 15242.08428,
+"valueBase": 12735.69876337
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 20761.63333556
+},
+"northway-roth": {
+"cash": {
+"USD": 0.06
+},
+"cost": 8093.22733138,
+"deposited": 1963.05514892,
+"dividends": 52.55980909,
+"fees": 0.0,
+"gain": 992.00367631,
+"holdings": {
+"TMKT": {
+"cost": 10038.35,
+"costBase": 8093.22733138,
+"gain": 834.85447,
+"gainBase": 992.00367631,
+"gainFx": 294.4314253,
+"gainPrice": 697.572251,
+"quantity": 52.929,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 10873.20447,
+"valueBase": 9085.23100769
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 9085.28114138
+}
+},
+"2025-06-30 GBP fifo": {
+"harbourline-uk": {
+"cash": {
+"GBP": 322.49
+},
+"cost": 4170.2,
+"deposited": 310.2,
+"dividends": 30.29,
+"fees": -18.0,
+"gain": 374.1,
+"holdings": {
+"ALBN": {
+"cost": 4170.2,
+"costBase": 4170.2,
+"gain": 374.1,
+"gainBase": 374.1,
+"gainFx": 0.0,
+"gainPrice": 374.1,
+"quantity": 58.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 4544.3,
+"valueBase": 4544.3
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 4866.79
+},
+"keystone-401k": {
+"cash": {},
+"cost": 23908.84300127,
+"deposited": 4526.3716203,
+"dividends": 239.7741401,
+"fees": 0.0,
+"gain": 5697.55910351,
+"holdings": {
+"BNDW": {
+"cost": 6445.58,
+"costBase": 5189.10667009,
+"gain": 138.97094,
+"gainBase": 312.69057256,
+"gainFx": 196.57180585,
+"gainPrice": 116.11876671,
+"quantity": 90.7588,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 6584.55094,
+"valueBase": 5501.79724265
+},
+"TMKT": {
+"cost": 23249.41,
+"costBase": 18719.73633119,
+"gain": 5598.981099,
+"gainBase": 5384.86853095,
+"gainFx": 706.57550036,
+"gainPrice": 4678.29303058,
+"quantity": 140.4293,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 28848.391099,
+"valueBase": 24104.60486213
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 29606.40210478
+},
+"northway-individual": {
+"cash": {
+"USD": 1215.57
+},
+"cost": 16501.97382052,
+"deposited": 6954.72101767,
+"dividends": 88.66008,
+"fees": 0.0,
+"gain": 3243.97602574,
+"holdings": {
+"HLIO": {
+"cost": 2443.8,
+"costBase": 1944.61685366,
+"gain": 305.4,
+"gainBase": 352.50881478,
+"gainFx": 97.3283335,
+"gainPrice": 255.18048128,
+"quantity": 30.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 2749.2,
+"valueBase": 2297.12566845
+},
+"INTX": {
+"cost": 1080.0,
+"costBase": 887.2613726,
+"gain": 38.448496,
+"gainBase": 47.2711274,
+"gainFx": 15.14504451,
+"gainPrice": 32.12608289,
+"quantity": 17.5912,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 1118.448496,
+"valueBase": 934.5325
+},
+"LUMA": {
+"cost": 2313.6,
+"costBase": 1853.69762038,
+"gain": 715.92,
+"gainBase": 677.652647,
+"gainFx": 79.45745983,
+"gainPrice": 598.19518717,
+"quantity": 24.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 3029.52,
+"valueBase": 2531.35026738
+},
+"ORCD": {
+"cost": 1488.52,
+"costBase": 1236.72316384,
+"gain": 4.18,
+"gainBase": 10.51948322,
+"gainFx": 7.02683616,
+"gainPrice": 3.49264706,
+"quantity": 22.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 1492.7,
+"valueBase": 1247.24264706
+},
+"TMKT": {
+"cost": 13140.58,
+"costBase": 10579.67481003,
+"gain": 2101.50428,
+"gainBase": 2156.02395334,
+"gainFx": 400.0878905,
+"gainPrice": 1755.93606283,
+"quantity": 74.196,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 15242.08428,
+"valueBase": 12735.69876337
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 20761.63333556
+},
+"northway-roth": {
+"cash": {
+"USD": 0.06
+},
+"cost": 8093.22733138,
+"deposited": 1963.05514892,
+"dividends": 52.55980909,
+"fees": 0.0,
+"gain": 992.00367631,
+"holdings": {
+"TMKT": {
+"cost": 10038.35,
+"costBase": 8093.22733138,
+"gain": 834.85447,
+"gainBase": 992.00367631,
+"gainFx": 294.4314253,
+"gainPrice": 697.572251,
+"quantity": 52.929,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 10873.20447,
+"valueBase": 9085.23100769
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 9085.28114138
+}
+},
+"2025-06-30 USD average": {
+"harbourline-uk": {
+"cash": {
+"GBP": 322.49
+},
+"cost": 5204.82662,
+"deposited": 387.16062,
+"dividends": 36.736466,
+"fees": -21.5244,
+"gain": 233.79162,
+"holdings": {
+"ALBN": {
+"cost": 4170.2,
+"costBase": 5204.82662,
+"gain": 374.1,
+"gainBase": 233.79162,
+"gainFx": -213.93126,
+"gainPrice": 447.72288,
+"quantity": 58.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 4544.3,
+"valueBase": 5438.61824
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 5824.574272
+},
+"keystone-401k": {
+"cash": {},
+"cost": 29694.99,
+"deposited": 5512.5,
+"dividends": 290.49,
+"fees": 0.0,
+"gain": 5737.952039,
+"holdings": {
+"BNDW": {
+"cost": 6445.58,
+"costBase": 6445.58,
+"gain": 138.97094,
+"gainBase": 138.97094,
+"gainFx": 0.0,
+"gainPrice": 138.97094,
+"quantity": 90.7588,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 6584.55094,
+"valueBase": 6584.55094
+},
+"TMKT": {
+"cost": 23249.41,
+"costBase": 23249.41,
+"gain": 5598.981099,
+"gainBase": 5598.981099,
+"gainFx": 0.0,
+"gainPrice": 5598.981099,
+"quantity": 140.4293,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 28848.391099,
+"valueBase": 28848.391099
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 35432.942039
+},
+"northway-individual": {
+"cash": {
+"USD": 1215.57
+},
+"cost": 20466.5,
+"deposited": 8640.55,
+"dividends": 107.32,
+"fees": 0.0,
+"gain": 3165.452776,
+"holdings": {
+"HLIO": {
+"cost": 2443.8,
+"costBase": 2443.8,
+"gain": 305.4,
+"gainBase": 305.4,
+"gainFx": 0.0,
+"gainPrice": 305.4,
+"quantity": 30.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 2749.2,
+"valueBase": 2749.2
+},
+"INTX": {
+"cost": 1080.0,
+"costBase": 1080.0,
+"gain": 38.448496,
+"gainBase": 38.448496,
+"gainFx": 0.0,
+"gainPrice": 38.448496,
+"quantity": 17.5912,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 1118.448496,
+"valueBase": 1118.448496
+},
+"LUMA": {
+"cost": 2313.6,
+"costBase": 2313.6,
+"gain": 715.92,
+"gainBase": 715.92,
+"gainFx": 0.0,
+"gainPrice": 715.92,
+"quantity": 24.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 3029.52,
+"valueBase": 3029.52
+},
+"ORCD": {
+"cost": 1488.52,
+"costBase": 1488.52,
+"gain": 4.18,
+"gainBase": 4.18,
+"gainFx": 0.0,
+"gainPrice": 4.18,
+"quantity": 22.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 1492.7,
+"valueBase": 1492.7
+},
+"TMKT": {
+"cost": 13140.58,
+"costBase": 13140.58,
+"gain": 2101.50428,
+"gainBase": 2101.50428,
+"gainFx": 0.0,
+"gainPrice": 2101.50428,
+"quantity": 74.196,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 15242.08428,
+"valueBase": 15242.08428
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 24847.522776
+},
+"northway-roth": {
+"cash": {
+"USD": 0.06
+},
+"cost": 10038.35,
+"deposited": 2400.0,
+"dividends": 63.66,
+"fees": 0.0,
+"gain": 834.85447,
+"holdings": {
+"TMKT": {
+"cost": 10038.35,
+"costBase": 10038.35,
+"gain": 834.85447,
+"gainBase": 834.85447,
+"gainFx": 0.0,
+"gainPrice": 834.85447,
+"quantity": 52.929,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 10873.20447,
+"valueBase": 10873.20447
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 10873.26447
+}
+},
+"2025-06-30 USD fifo": {
+"harbourline-uk": {
+"cash": {
+"GBP": 322.49
+},
+"cost": 5204.82662,
+"deposited": 387.16062,
+"dividends": 36.736466,
+"fees": -21.5244,
+"gain": 233.79162,
+"holdings": {
+"ALBN": {
+"cost": 4170.2,
+"costBase": 5204.82662,
+"gain": 374.1,
+"gainBase": 233.79162,
+"gainFx": -213.93126,
+"gainPrice": 447.72288,
+"quantity": 58.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 4544.3,
+"valueBase": 5438.61824
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 5824.574272
+},
+"keystone-401k": {
+"cash": {},
+"cost": 29694.99,
+"deposited": 5512.5,
+"dividends": 290.49,
+"fees": 0.0,
+"gain": 5737.952039,
+"holdings": {
+"BNDW": {
+"cost": 6445.58,
+"costBase": 6445.58,
+"gain": 138.97094,
+"gainBase": 138.97094,
+"gainFx": 0.0,
+"gainPrice": 138.97094,
+"quantity": 90.7588,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 6584.55094,
+"valueBase": 6584.55094
+},
+"TMKT": {
+"cost": 23249.41,
+"costBase": 23249.41,
+"gain": 5598.981099,
+"gainBase": 5598.981099,
+"gainFx": 0.0,
+"gainPrice": 5598.981099,
+"quantity": 140.4293,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 28848.391099,
+"valueBase": 28848.391099
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 35432.942039
+},
+"northway-individual": {
+"cash": {
+"USD": 1215.57
+},
+"cost": 20466.5,
+"deposited": 8640.55,
+"dividends": 107.32,
+"fees": 0.0,
+"gain": 3165.452776,
+"holdings": {
+"HLIO": {
+"cost": 2443.8,
+"costBase": 2443.8,
+"gain": 305.4,
+"gainBase": 305.4,
+"gainFx": 0.0,
+"gainPrice": 305.4,
+"quantity": 30.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 2749.2,
+"valueBase": 2749.2
+},
+"INTX": {
+"cost": 1080.0,
+"costBase": 1080.0,
+"gain": 38.448496,
+"gainBase": 38.448496,
+"gainFx": 0.0,
+"gainPrice": 38.448496,
+"quantity": 17.5912,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 1118.448496,
+"valueBase": 1118.448496
+},
+"LUMA": {
+"cost": 2313.6,
+"costBase": 2313.6,
+"gain": 715.92,
+"gainBase": 715.92,
+"gainFx": 0.0,
+"gainPrice": 715.92,
+"quantity": 24.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 3029.52,
+"valueBase": 3029.52
+},
+"ORCD": {
+"cost": 1488.52,
+"costBase": 1488.52,
+"gain": 4.18,
+"gainBase": 4.18,
+"gainFx": 0.0,
+"gainPrice": 4.18,
+"quantity": 22.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 1492.7,
+"valueBase": 1492.7
+},
+"TMKT": {
+"cost": 13140.58,
+"costBase": 13140.58,
+"gain": 2101.50428,
+"gainBase": 2101.50428,
+"gainFx": 0.0,
+"gainPrice": 2101.50428,
+"quantity": 74.196,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 15242.08428,
+"valueBase": 15242.08428
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 24847.522776
+},
+"northway-roth": {
+"cash": {
+"USD": 0.06
+},
+"cost": 10038.35,
+"deposited": 2400.0,
+"dividends": 63.66,
+"fees": 0.0,
+"gain": 834.85447,
+"holdings": {
+"TMKT": {
+"cost": 10038.35,
+"costBase": 10038.35,
+"gain": 834.85447,
+"gainBase": 834.85447,
+"gainFx": 0.0,
+"gainPrice": 834.85447,
+"quantity": 52.929,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 10873.20447,
+"valueBase": 10873.20447
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 10873.26447
+}
+},
+"2026-06-08 EUR average": {
+"harbourline-uk": {
+"cash": {
+"GBP": 351.15
+},
+"cost": 5003.19775065,
+"deposited": 372.16247236,
+"dividends": 85.2021588,
+"fees": -39.9379184,
+"gain": 152.30474044,
+"holdings": {
+"ALBN": {
+"cost": 4170.2,
+"costBase": 5003.19775065,
+"gain": 550.42,
+"gainBase": 152.30474044,
+"gainFx": -448.82216262,
+"gainPrice": 601.12690306,
+"quantity": 58.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 4720.62,
+"valueBase": 5155.50249109
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 5539.0018407
+},
+"keystone-401k": {
+"cash": {
+"USD": -0.01
+},
+"cost": 38309.72905056,
+"deposited": 14540.14523386,
+"dividends": 803.1229342,
+"fees": 0.0,
+"gain": 10443.21062781,
+"holdings": {
+"BNDW": {
+"cost": 8690.51,
+"costBase": 8243.72171539,
+"gain": 144.850975,
+"gainBase": -371.87480252,
+"gainFx": -500.92948446,
+"gainPrice": 129.05468193,
+"quantity": 120.9495,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 8835.360975,
+"valueBase": 7871.84691287
+},
+"TMKT": {
+"cost": 31697.6,
+"costBase": 30066.00733517,
+"gain": 14187.33852,
+"gainBase": 10815.08543033,
+"gainFx": -1825.09500445,
+"gainPrice": 12640.18043478,
+"quantity": 177.484,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 45884.93852,
+"valueBase": 40881.0927655
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 48752.93076889
+},
+"northway-individual": {
+"cash": {
+"EUR": 16.01,
+"USD": 2134.37
+},
+"cost": 27188.21253361,
+"deposited": 15957.48218973,
+"dividends": 358.20041454,
+"fees": 0.0,
+"gain": 7173.5518356,
+"holdings": {
+"HLIO": {
+"cost": 2443.8,
+"costBase": 2341.02883418,
+"gain": 1758.0,
+"gainBase": 1402.55634045,
+"gainFx": -163.73018842,
+"gainPrice": 1566.28652887,
+"quantity": 30.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 4201.8,
+"valueBase": 3743.58517463
+},
+"INTX": {
+"cost": 3600.0,
+"costBase": 3332.93203721,
+"gain": 312.118931,
+"gainBase": 152.56237743,
+"gainFx": -125.51935011,
+"gainPrice": 278.08172755,
+"quantity": 54.2521,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 3912.118931,
+"valueBase": 3485.49441465
+},
+"LUMA": {
+"cost": 1349.6,
+"costBase": 1297.31808132,
+"gain": 645.4,
+"gainBase": 480.12311611,
+"gainFx": -94.89470285,
+"gainPrice": 575.01781896,
+"quantity": 14.0,
+"realized": 551.17,
+"realizedBase": 464.55715573,
+"value": 1995.0,
+"valueBase": 1777.44119743
+},
+"NORD": {
+"cost": 781.3,
+"costBase": 781.3,
+"gain": 153.95,
+"gainBase": 153.95,
+"gainFx": 0.0,
+"gainPrice": 153.95,
+"quantity": 15.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 935.25,
+"valueBase": 935.25
+},
+"ORCD": {
+"cost": 1488.52,
+"costBase": 1449.66887417,
+"gain": 117.92,
+"gainBase": -18.41441943,
+"gainFx": -123.47500389,
+"gainPrice": 105.06058446,
+"quantity": 22.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 1606.44,
+"valueBase": 1431.25445474
+},
+"TMKT": {
+"cost": 19020.55,
+"costBase": 17985.96470672,
+"gain": 6782.010797,
+"gainBase": 5002.77442104,
+"gainFx": -1039.64432183,
+"gainPrice": 6042.41874287,
+"quantity": 99.8049,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 25802.560797,
+"valueBase": 22988.73912776
+}
+},
+"interest": 0.0,
+"realized": 464.55715573,
+"taxes": -5.74,
+"value": 36279.38698503
+},
+"northway-roth": {
+"cash": {
+"USD": 0.09
+},
+"cost": 14162.1373719,
+"deposited": 6689.28949041,
+"dividends": 190.64375395,
+"fees": 0.0,
+"gain": 3024.46437703,
+"holdings": {
+"TMKT": {
+"cost": 14983.24,
+"costBase": 14162.1373719,
+"gain": 4307.001803,
+"gainBase": 3024.46437703,
+"gainFx": -812.85013027,
+"gainPrice": 3837.31450731,
+"quantity": 74.6151,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 19290.241803,
+"valueBase": 17186.60174893
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 17186.68193425
+}
+},
+"2026-06-08 EUR fifo": {
+"harbourline-uk": {
+"cash": {
+"GBP": 351.15
+},
+"cost": 5003.19775065,
+"deposited": 372.16247236,
+"dividends": 85.2021588,
+"fees": -39.9379184,
+"gain": 152.30474044,
+"holdings": {
+"ALBN": {
+"cost": 4170.2,
+"costBase": 5003.19775065,
+"gain": 550.42,
+"gainBase": 152.30474044,
+"gainFx": -448.82216262,
+"gainPrice": 601.12690306,
+"quantity": 58.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 4720.62,
+"valueBase": 5155.50249109
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 5539.0018407
+},
+"keystone-401k": {
+"cash": {
+"USD": -0.01
+},
+"cost": 38309.72905056,
+"deposited": 14540.14523386,
+"dividends": 803.1229342,
+"fees": 0.0,
+"gain": 10443.21062781,
+"holdings": {
+"BNDW": {
+"cost": 8690.51,
+"costBase": 8243.72171539,
+"gain": 144.850975,
+"gainBase": -371.87480252,
+"gainFx": -500.92948446,
+"gainPrice": 129.05468193,
+"quantity": 120.9495,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 8835.360975,
+"valueBase": 7871.84691287
+},
+"TMKT": {
+"cost": 31697.6,
+"costBase": 30066.00733517,
+"gain": 14187.33852,
+"gainBase": 10815.08543033,
+"gainFx": -1825.09500445,
+"gainPrice": 12640.18043478,
+"quantity": 177.484,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 45884.93852,
+"valueBase": 40881.0927655
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 48752.93076889
+},
+"northway-individual": {
+"cash": {
+"EUR": 16.01,
+"USD": 2134.37
+},
+"cost": 27188.21253361,
+"deposited": 15957.48218973,
+"dividends": 358.20041454,
+"fees": 0.0,
+"gain": 7173.5518356,
+"holdings": {
+"HLIO": {
+"cost": 2443.8,
+"costBase": 2341.02883418,
+"gain": 1758.0,
+"gainBase": 1402.55634045,
+"gainFx": -163.73018842,
+"gainPrice": 1566.28652887,
+"quantity": 30.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 4201.8,
+"valueBase": 3743.58517463
+},
+"INTX": {
+"cost": 3600.0,
+"costBase": 3332.93203721,
+"gain": 312.118931,
+"gainBase": 152.56237743,
+"gainFx": -125.51935011,
+"gainPrice": 278.08172755,
+"quantity": 54.2521,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 3912.118931,
+"valueBase": 3485.49441465
+},
+"LUMA": {
+"cost": 1349.6,
+"costBase": 1297.31808132,
+"gain": 645.4,
+"gainBase": 480.12311611,
+"gainFx": -94.89470285,
+"gainPrice": 575.01781896,
+"quantity": 14.0,
+"realized": 551.17,
+"realizedBase": 464.55715573,
+"value": 1995.0,
+"valueBase": 1777.44119743
+},
+"NORD": {
+"cost": 781.3,
+"costBase": 781.3,
+"gain": 153.95,
+"gainBase": 153.95,
+"gainFx": 0.0,
+"gainPrice": 153.95,
+"quantity": 15.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 935.25,
+"valueBase": 935.25
+},
+"ORCD": {
+"cost": 1488.52,
+"costBase": 1449.66887417,
+"gain": 117.92,
+"gainBase": -18.41441943,
+"gainFx": -123.47500389,
+"gainPrice": 105.06058446,
+"quantity": 22.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 1606.44,
+"valueBase": 1431.25445474
+},
+"TMKT": {
+"cost": 19020.55,
+"costBase": 17985.96470672,
+"gain": 6782.010797,
+"gainBase": 5002.77442104,
+"gainFx": -1039.64432183,
+"gainPrice": 6042.41874287,
+"quantity": 99.8049,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 25802.560797,
+"valueBase": 22988.73912776
+}
+},
+"interest": 0.0,
+"realized": 464.55715573,
+"taxes": -5.74,
+"value": 36279.38698503
+},
+"northway-roth": {
+"cash": {
+"USD": 0.09
+},
+"cost": 14162.1373719,
+"deposited": 6689.28949041,
+"dividends": 190.64375395,
+"fees": 0.0,
+"gain": 3024.46437703,
+"holdings": {
+"TMKT": {
+"cost": 14983.24,
+"costBase": 14162.1373719,
+"gain": 4307.001803,
+"gainBase": 3024.46437703,
+"gainFx": -812.85013027,
+"gainPrice": 3837.31450731,
+"quantity": 74.6151,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 19290.241803,
+"valueBase": 17186.60174893
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 17186.68193425
+}
+},
+"2026-06-08 GBP average": {
+"harbourline-uk": {
+"cash": {
+"GBP": 351.15
+},
+"cost": 4170.2,
+"deposited": 310.2,
+"dividends": 76.95,
+"fees": -36.0,
+"gain": 550.42,
+"holdings": {
+"ALBN": {
+"cost": 4170.2,
+"costBase": 4170.2,
+"gain": 550.42,
+"gainBase": 550.42,
+"gainFx": 0.0,
+"gainPrice": 550.42,
+"quantity": 58.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 4720.62,
+"valueBase": 4720.62
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 5071.77
+},
+"keystone-401k": {
+"cash": {
+"USD": -0.01
+},
+"cost": 32806.66817912,
+"deposited": 12935.27474529,
+"dividends": 728.68774579,
+"fees": 0.0,
+"gain": 11833.81109564,
+"holdings": {
+"BNDW": {
+"cost": 8690.51,
+"costBase": 7057.25270922,
+"gain": 144.850975,
+"gainBase": 150.57970634,
+"gainFx": 32.41118374,
+"gainPrice": 118.1685226,
+"quantity": 120.9495,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 8835.360975,
+"valueBase": 7207.83241557
+},
+"TMKT": {
+"cost": 31697.6,
+"costBase": 25749.41546989,
+"gain": 14187.33852,
+"gainBase": 11683.2313893,
+"gainFx": 109.2890496,
+"gainPrice": 11573.9423397,
+"quantity": 177.484,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 45884.93852,
+"valueBase": 37432.64685919
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 44640.47111682
+},
+"northway-individual": {
+"cash": {
+"EUR": 16.01,
+"USD": 2134.37
+},
+"cost": 23420.25951888,
+"deposited": 13925.14229603,
+"dividends": 326.02835688,
+"fees": 0.0,
+"gain": 8042.98434472,
+"holdings": {
+"HLIO": {
+"cost": 2443.8,
+"costBase": 1944.61685366,
+"gain": 1758.0,
+"gainBase": 1483.18539793,
+"gainFx": 49.01995495,
+"gainPrice": 1434.16544298,
+"quantity": 30.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 4201.8,
+"valueBase": 3427.80225159
+},
+"INTX": {
+"cost": 3600.0,
+"costBase": 2978.09621798,
+"gain": 312.118931,
+"gainBase": 213.386023,
+"gainFx": -41.23865557,
+"gainPrice": 254.62467858,
+"quantity": 54.2521,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 3912.118931,
+"valueBase": 3191.48224099
+},
+"LUMA": {
+"cost": 1349.6,
+"costBase": 1081.32361189,
+"gain": 645.4,
+"gainBase": 546.18495394,
+"gainFx": 19.67165651,
+"gainPrice": 526.51329744,
+"quantity": 14.0,
+"realized": 551.17,
+"realizedBase": 479.52221558,
+"value": 1995.0,
+"valueBase": 1627.50856583
+},
+"NORD": {
+"cost": 781.3,
+"costBase": 721.23538565,
+"gain": 153.95,
+"gainBase": 135.12340045,
+"gainFx": -5.84044357,
+"gainPrice": 140.96384402,
+"quantity": 15.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 935.25,
+"valueBase": 856.3587861
+},
+"ORCD": {
+"cost": 1488.52,
+"costBase": 1236.72316384,
+"gain": 117.92,
+"gainBase": 73.80057576,
+"gainFx": -22.39782529,
+"gainPrice": 96.19840104,
+"quantity": 22.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 1606.44,
+"valueBase": 1310.5237396
+},
+"TMKT": {
+"cost": 19020.55,
+"costBase": 15458.26428585,
+"gain": 6782.010797,
+"gainBase": 5591.30399364,
+"gainFx": 58.58185544,
+"gainPrice": 5532.7221382,
+"quantity": 99.8049,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 25802.560797,
+"valueBase": 21049.56827949
+}
+},
+"interest": 0.0,
+"realized": 479.52221558,
+"taxes": -5.25422087,
+"value": 33219.10911405
+},
+"northway-roth": {
+"cash": {
+"USD": 0.09
+},
+"cost": 12200.29572168,
+"deposited": 5950.30730669,
+"dividends": 173.27585884,
+"fees": 0.0,
+"gain": 3536.5633116,
+"holdings": {
+"TMKT": {
+"cost": 14983.24,
+"costBase": 12200.29572168,
+"gain": 4307.001803,
+"gainBase": 3536.5633116,
+"gainFx": 22.93808481,
+"gainPrice": 3513.62522679,
+"quantity": 74.6151,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 19290.241803,
+"valueBase": 15736.85903328
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 15736.93245472
+}
+},
+"2026-06-08 GBP fifo": {
+"harbourline-uk": {
+"cash": {
+"GBP": 351.15
+},
+"cost": 4170.2,
+"deposited": 310.2,
+"dividends": 76.95,
+"fees": -36.0,
+"gain": 550.42,
+"holdings": {
+"ALBN": {
+"cost": 4170.2,
+"costBase": 4170.2,
+"gain": 550.42,
+"gainBase": 550.42,
+"gainFx": 0.0,
+"gainPrice": 550.42,
+"quantity": 58.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 4720.62,
+"valueBase": 4720.62
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 5071.77
+},
+"keystone-401k": {
+"cash": {
+"USD": -0.01
+},
+"cost": 32806.66817912,
+"deposited": 12935.27474529,
+"dividends": 728.68774579,
+"fees": 0.0,
+"gain": 11833.81109564,
+"holdings": {
+"BNDW": {
+"cost": 8690.51,
+"costBase": 7057.25270922,
+"gain": 144.850975,
+"gainBase": 150.57970634,
+"gainFx": 32.41118374,
+"gainPrice": 118.1685226,
+"quantity": 120.9495,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 8835.360975,
+"valueBase": 7207.83241557
+},
+"TMKT": {
+"cost": 31697.6,
+"costBase": 25749.41546989,
+"gain": 14187.33852,
+"gainBase": 11683.2313893,
+"gainFx": 109.2890496,
+"gainPrice": 11573.9423397,
+"quantity": 177.484,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 45884.93852,
+"valueBase": 37432.64685919
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 44640.47111682
+},
+"northway-individual": {
+"cash": {
+"EUR": 16.01,
+"USD": 2134.37
+},
+"cost": 23420.25951888,
+"deposited": 13925.14229603,
+"dividends": 326.02835688,
+"fees": 0.0,
+"gain": 8042.98434472,
+"holdings": {
+"HLIO": {
+"cost": 2443.8,
+"costBase": 1944.61685366,
+"gain": 1758.0,
+"gainBase": 1483.18539793,
+"gainFx": 49.01995495,
+"gainPrice": 1434.16544298,
+"quantity": 30.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 4201.8,
+"valueBase": 3427.80225159
+},
+"INTX": {
+"cost": 3600.0,
+"costBase": 2978.09621798,
+"gain": 312.118931,
+"gainBase": 213.386023,
+"gainFx": -41.23865557,
+"gainPrice": 254.62467858,
+"quantity": 54.2521,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 3912.118931,
+"valueBase": 3191.48224099
+},
+"LUMA": {
+"cost": 1349.6,
+"costBase": 1081.32361189,
+"gain": 645.4,
+"gainBase": 546.18495394,
+"gainFx": 19.67165651,
+"gainPrice": 526.51329744,
+"quantity": 14.0,
+"realized": 551.17,
+"realizedBase": 479.52221558,
+"value": 1995.0,
+"valueBase": 1627.50856583
+},
+"NORD": {
+"cost": 781.3,
+"costBase": 721.23538565,
+"gain": 153.95,
+"gainBase": 135.12340045,
+"gainFx": -5.84044357,
+"gainPrice": 140.96384402,
+"quantity": 15.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 935.25,
+"valueBase": 856.3587861
+},
+"ORCD": {
+"cost": 1488.52,
+"costBase": 1236.72316384,
+"gain": 117.92,
+"gainBase": 73.80057576,
+"gainFx": -22.39782529,
+"gainPrice": 96.19840104,
+"quantity": 22.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 1606.44,
+"valueBase": 1310.5237396
+},
+"TMKT": {
+"cost": 19020.55,
+"costBase": 15458.26428585,
+"gain": 6782.010797,
+"gainBase": 5591.30399364,
+"gainFx": 58.58185544,
+"gainPrice": 5532.7221382,
+"quantity": 99.8049,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 25802.560797,
+"valueBase": 21049.56827949
+}
+},
+"interest": 0.0,
+"realized": 479.52221558,
+"taxes": -5.25422087,
+"value": 33219.10911405
+},
+"northway-roth": {
+"cash": {
+"USD": 0.09
+},
+"cost": 12200.29572168,
+"deposited": 5950.30730669,
+"dividends": 173.27585884,
+"fees": 0.0,
+"gain": 3536.5633116,
+"holdings": {
+"TMKT": {
+"cost": 14983.24,
+"costBase": 12200.29572168,
+"gain": 4307.001803,
+"gainBase": 3536.5633116,
+"gainFx": 22.93808481,
+"gainPrice": 3513.62522679,
+"quantity": 74.6151,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 19290.241803,
+"valueBase": 15736.85903328
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 15736.93245472
+}
+},
+"2026-06-08 USD average": {
+"harbourline-uk": {
+"cash": {
+"GBP": 351.15
+},
+"cost": 5204.82662,
+"deposited": 387.16062,
+"dividends": 92.720482,
+"fees": -43.5474,
+"gain": 581.709376,
+"holdings": {
+"ALBN": {
+"cost": 4170.2,
+"costBase": 5204.82662,
+"gain": 550.42,
+"gainBase": 581.709376,
+"gainFx": -92.99546,
+"gainPrice": 674.704836,
+"quantity": 58.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 4720.62,
+"valueBase": 5786.535996
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 6216.975666
+},
+"keystone-401k": {
+"cash": {
+"USD": -0.01
+},
+"cost": 40388.11,
+"deposited": 15618.75,
+"dividends": 877.35,
+"fees": 0.0,
+"gain": 14332.189495,
+"holdings": {
+"BNDW": {
+"cost": 8690.51,
+"costBase": 8690.51,
+"gain": 144.850975,
+"gainBase": 144.850975,
+"gainFx": 0.0,
+"gainPrice": 144.850975,
+"quantity": 120.9495,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 8835.360975,
+"valueBase": 8835.360975
+},
+"TMKT": {
+"cost": 31697.6,
+"costBase": 31697.6,
+"gain": 14187.33852,
+"gainBase": 14187.33852,
+"gainFx": 0.0,
+"gainPrice": 14187.33852,
+"quantity": 177.484,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 45884.93852,
+"valueBase": 45884.93852
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 54720.289495
+},
+"northway-individual": {
+"cash": {
+"EUR": 16.01,
+"USD": 2134.37
+},
+"cost": 28759.94675,
+"deposited": 17040.55,
+"dividends": 392.701275,
+"fees": 0.0,
+"gain": 9807.697578,
+"holdings": {
+"HLIO": {
+"cost": 2443.8,
+"costBase": 2443.8,
+"gain": 1758.0,
+"gainBase": 1758.0,
+"gainFx": 0.0,
+"gainPrice": 1758.0,
+"quantity": 30.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 4201.8,
+"valueBase": 4201.8
+},
+"INTX": {
+"cost": 3600.0,
+"costBase": 3600.0,
+"gain": 312.118931,
+"gainBase": 312.118931,
+"gainFx": 0.0,
+"gainPrice": 312.118931,
+"quantity": 54.2521,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 3912.118931,
+"valueBase": 3912.118931
+},
+"LUMA": {
+"cost": 1349.6,
+"costBase": 1349.6,
+"gain": 645.4,
+"gainBase": 645.4,
+"gainFx": 0.0,
+"gainPrice": 645.4,
+"quantity": 14.0,
+"realized": 551.17,
+"realizedBase": 551.17,
+"value": 1995.0,
+"valueBase": 1995.0
+},
+"NORD": {
+"cost": 781.3,
+"costBase": 857.47675,
+"gain": 153.95,
+"gainBase": 192.24785,
+"gainFx": 19.45437,
+"gainPrice": 172.79348,
+"quantity": 15.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 935.25,
+"valueBase": 1049.7246
+},
+"ORCD": {
+"cost": 1488.52,
+"costBase": 1488.52,
+"gain": 117.92,
+"gainBase": 117.92,
+"gainFx": 0.0,
+"gainPrice": 117.92,
+"quantity": 22.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 1606.44,
+"valueBase": 1606.44
+},
+"TMKT": {
+"cost": 19020.55,
+"costBase": 19020.55,
+"gain": 6782.010797,
+"gainBase": 6782.010797,
+"gainFx": 0.0,
+"gainPrice": 6782.010797,
+"quantity": 99.8049,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 25802.560797,
+"valueBase": 25802.560797
+}
+},
+"interest": 0.0,
+"realized": 551.17,
+"taxes": -6.413302,
+"value": 40719.983952
+},
+"northway-roth": {
+"cash": {
+"USD": 0.09
+},
+"cost": 14983.24,
+"deposited": 7200.0,
+"dividends": 208.58,
+"fees": 0.0,
+"gain": 4307.001803,
+"holdings": {
+"TMKT": {
+"cost": 14983.24,
+"costBase": 14983.24,
+"gain": 4307.001803,
+"gainBase": 4307.001803,
+"gainFx": 0.0,
+"gainPrice": 4307.001803,
+"quantity": 74.6151,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 19290.241803,
+"valueBase": 19290.241803
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 19290.331803
+}
+},
+"2026-06-08 USD fifo": {
+"harbourline-uk": {
+"cash": {
+"GBP": 351.15
+},
+"cost": 5204.82662,
+"deposited": 387.16062,
+"dividends": 92.720482,
+"fees": -43.5474,
+"gain": 581.709376,
+"holdings": {
+"ALBN": {
+"cost": 4170.2,
+"costBase": 5204.82662,
+"gain": 550.42,
+"gainBase": 581.709376,
+"gainFx": -92.99546,
+"gainPrice": 674.704836,
+"quantity": 58.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 4720.62,
+"valueBase": 5786.535996
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 6216.975666
+},
+"keystone-401k": {
+"cash": {
+"USD": -0.01
+},
+"cost": 40388.11,
+"deposited": 15618.75,
+"dividends": 877.35,
+"fees": 0.0,
+"gain": 14332.189495,
+"holdings": {
+"BNDW": {
+"cost": 8690.51,
+"costBase": 8690.51,
+"gain": 144.850975,
+"gainBase": 144.850975,
+"gainFx": 0.0,
+"gainPrice": 144.850975,
+"quantity": 120.9495,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 8835.360975,
+"valueBase": 8835.360975
+},
+"TMKT": {
+"cost": 31697.6,
+"costBase": 31697.6,
+"gain": 14187.33852,
+"gainBase": 14187.33852,
+"gainFx": 0.0,
+"gainPrice": 14187.33852,
+"quantity": 177.484,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 45884.93852,
+"valueBase": 45884.93852
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 54720.289495
+},
+"northway-individual": {
+"cash": {
+"EUR": 16.01,
+"USD": 2134.37
+},
+"cost": 28759.94675,
+"deposited": 17040.55,
+"dividends": 392.701275,
+"fees": 0.0,
+"gain": 9807.697578,
+"holdings": {
+"HLIO": {
+"cost": 2443.8,
+"costBase": 2443.8,
+"gain": 1758.0,
+"gainBase": 1758.0,
+"gainFx": 0.0,
+"gainPrice": 1758.0,
+"quantity": 30.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 4201.8,
+"valueBase": 4201.8
+},
+"INTX": {
+"cost": 3600.0,
+"costBase": 3600.0,
+"gain": 312.118931,
+"gainBase": 312.118931,
+"gainFx": 0.0,
+"gainPrice": 312.118931,
+"quantity": 54.2521,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 3912.118931,
+"valueBase": 3912.118931
+},
+"LUMA": {
+"cost": 1349.6,
+"costBase": 1349.6,
+"gain": 645.4,
+"gainBase": 645.4,
+"gainFx": 0.0,
+"gainPrice": 645.4,
+"quantity": 14.0,
+"realized": 551.17,
+"realizedBase": 551.17,
+"value": 1995.0,
+"valueBase": 1995.0
+},
+"NORD": {
+"cost": 781.3,
+"costBase": 857.47675,
+"gain": 153.95,
+"gainBase": 192.24785,
+"gainFx": 19.45437,
+"gainPrice": 172.79348,
+"quantity": 15.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 935.25,
+"valueBase": 1049.7246
+},
+"ORCD": {
+"cost": 1488.52,
+"costBase": 1488.52,
+"gain": 117.92,
+"gainBase": 117.92,
+"gainFx": 0.0,
+"gainPrice": 117.92,
+"quantity": 22.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 1606.44,
+"valueBase": 1606.44
+},
+"TMKT": {
+"cost": 19020.55,
+"costBase": 19020.55,
+"gain": 6782.010797,
+"gainBase": 6782.010797,
+"gainFx": 0.0,
+"gainPrice": 6782.010797,
+"quantity": 99.8049,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 25802.560797,
+"valueBase": 25802.560797
+}
+},
+"interest": 0.0,
+"realized": 551.17,
+"taxes": -6.413302,
+"value": 40719.983952
+},
+"northway-roth": {
+"cash": {
+"USD": 0.09
+},
+"cost": 14983.24,
+"deposited": 7200.0,
+"dividends": 208.58,
+"fees": 0.0,
+"gain": 4307.001803,
+"holdings": {
+"TMKT": {
+"cost": 14983.24,
+"costBase": 14983.24,
+"gain": 4307.001803,
+"gainBase": 4307.001803,
+"gainFx": 0.0,
+"gainPrice": 4307.001803,
+"quantity": 74.6151,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 19290.241803,
+"valueBase": 19290.241803
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 19290.331803
+}
+},
+"2026-06-09 EUR average": {
+"harbourline-uk": {
+"cash": {
+"GBP": 351.15
+},
+"cost": 5003.19775065,
+"deposited": 372.16247236,
+"dividends": 85.2021588,
+"fees": -39.9379184,
+"gain": 72.85707411,
+"holdings": {
+"ALBN": {
+"cost": 4170.2,
+"costBase": 5003.19775065,
+"gain": 562.02,
+"gainBase": 72.85707411,
+"gainFx": -529.99831567,
+"gainPrice": 602.85538978,
+"quantity": 58.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 4732.22,
+"valueBase": 5076.05482476
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 5452.71876931
+},
+"keystone-401k": {
+"cash": {
+"USD": -0.01
+},
+"cost": 38309.72905056,
+"deposited": 14540.14523386,
+"dividends": 803.1229342,
+"fees": 0.0,
+"gain": 10083.92920405,
+"holdings": {
+"BNDW": {
+"cost": 8690.51,
+"costBase": 8243.72171539,
+"gain": 142.431985,
+"gainBase": -445.59159709,
+"gainFx": -571.33714754,
+"gainPrice": 125.74555045,
+"quantity": 120.9495,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 8832.941985,
+"valueBase": 7798.1301183
+},
+"TMKT": {
+"cost": 31697.6,
+"costBase": 30066.00733517,
+"gain": 14284.95472,
+"gainBase": 10529.52080114,
+"gainFx": -2081.89856851,
+"gainPrice": 12611.41936965,
+"quantity": 177.484,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 45982.55472,
+"valueBase": 40595.52813631
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 48393.64942615
+},
+"northway-individual": {
+"cash": {
+"EUR": 16.01,
+"USD": 2134.37
+},
+"cost": 27188.21253361,
+"deposited": 15957.48218973,
+"dividends": 358.20041454,
+"fees": 0.0,
+"gain": 6829.37525221,
+"holdings": {
+"HLIO": {
+"cost": 2443.8,
+"costBase": 2341.02883418,
+"gain": 1737.6,
+"gainBase": 1350.50466984,
+"gainFx": -183.52905489,
+"gainPrice": 1534.03372473,
+"quantity": 60.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 4181.4,
+"valueBase": 3691.53350402
+},
+"INTX": {
+"cost": 3600.0,
+"costBase": 3332.93203721,
+"gain": 291.503133,
+"gainBase": 102.66709142,
+"gainFx": -154.68536996,
+"gainPrice": 257.35246138,
+"quantity": 54.2521,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 3891.503133,
+"valueBase": 3435.59912863
+},
+"LUMA": {
+"cost": 1349.6,
+"costBase": 1297.31808132,
+"gain": 632.24,
+"gainBase": 452.34202285,
+"gainFx": -105.82871962,
+"gainPrice": 558.17074247,
+"quantity": 14.0,
+"realized": 551.17,
+"realizedBase": 464.55715573,
+"value": 1981.84,
+"valueBase": 1749.66010418
+},
+"NORD": {
+"cost": 781.3,
+"costBase": 781.3,
+"gain": 126.5,
+"gainBase": 126.5,
+"gainFx": 0.0,
+"gainPrice": 126.5,
+"quantity": 15.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 907.8,
+"valueBase": 907.8
+},
+"ORCD": {
+"cost": 1488.52,
+"costBase": 1449.66887417,
+"gain": 102.74,
+"gainBase": -44.83087647,
+"gainFx": -135.53450497,
+"gainPrice": 90.7036285,
+"quantity": 22.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 1591.26,
+"valueBase": 1404.8379977
+},
+"TMKT": {
+"cost": 19020.55,
+"costBase": 17985.96470672,
+"gain": 6836.903492,
+"gainBase": 4842.19234457,
+"gainFx": -1193.7425826,
+"gainPrice": 6035.93492717,
+"quantity": 99.8049,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 25857.453492,
+"valueBase": 22828.15705129
+}
+},
+"interest": 0.0,
+"realized": 464.55715573,
+"taxes": -5.74,
+"value": 35917.9184356
+},
+"northway-roth": {
+"cash": {
+"USD": 0.09
+},
+"cost": 14162.1373719,
+"deposited": 6689.28949041,
+"dividends": 190.64375395,
+"fees": 0.0,
+"gain": 2904.41167728,
+"holdings": {
+"TMKT": {
+"cost": 14983.24,
+"costBase": 14162.1373719,
+"gain": 4348.040108,
+"gainBase": 2904.41167728,
+"gainFx": -934.23942893,
+"gainPrice": 3838.65110621,
+"quantity": 74.6151,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 19331.280108,
+"valueBase": 17066.54904917
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 17066.62850534
+}
+},
+"2026-06-09 EUR fifo": {
+"harbourline-uk": {
+"cash": {
+"GBP": 351.15
+},
+"cost": 5003.19775065,
+"deposited": 372.16247236,
+"dividends": 85.2021588,
+"fees": -39.9379184,
+"gain": 72.85707411,
+"holdings": {
+"ALBN": {
+"cost": 4170.2,
+"costBase": 5003.19775065,
+"gain": 562.02,
+"gainBase": 72.85707411,
+"gainFx": -529.99831567,
+"gainPrice": 602.85538978,
+"quantity": 58.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 4732.22,
+"valueBase": 5076.05482476
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 5452.71876931
+},
+"keystone-401k": {
+"cash": {
+"USD": -0.01
+},
+"cost": 38309.72905056,
+"deposited": 14540.14523386,
+"dividends": 803.1229342,
+"fees": 0.0,
+"gain": 10083.92920405,
+"holdings": {
+"BNDW": {
+"cost": 8690.51,
+"costBase": 8243.72171539,
+"gain": 142.431985,
+"gainBase": -445.59159709,
+"gainFx": -571.33714754,
+"gainPrice": 125.74555045,
+"quantity": 120.9495,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 8832.941985,
+"valueBase": 7798.1301183
+},
+"TMKT": {
+"cost": 31697.6,
+"costBase": 30066.00733517,
+"gain": 14284.95472,
+"gainBase": 10529.52080114,
+"gainFx": -2081.89856851,
+"gainPrice": 12611.41936965,
+"quantity": 177.484,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 45982.55472,
+"valueBase": 40595.52813631
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 48393.64942615
+},
+"northway-individual": {
+"cash": {
+"EUR": 16.01,
+"USD": 2134.37
+},
+"cost": 27188.21253361,
+"deposited": 15957.48218973,
+"dividends": 358.20041454,
+"fees": 0.0,
+"gain": 6829.37525221,
+"holdings": {
+"HLIO": {
+"cost": 2443.8,
+"costBase": 2341.02883418,
+"gain": 1737.6,
+"gainBase": 1350.50466984,
+"gainFx": -183.52905489,
+"gainPrice": 1534.03372473,
+"quantity": 60.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 4181.4,
+"valueBase": 3691.53350402
+},
+"INTX": {
+"cost": 3600.0,
+"costBase": 3332.93203721,
+"gain": 291.503133,
+"gainBase": 102.66709142,
+"gainFx": -154.68536996,
+"gainPrice": 257.35246138,
+"quantity": 54.2521,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 3891.503133,
+"valueBase": 3435.59912863
+},
+"LUMA": {
+"cost": 1349.6,
+"costBase": 1297.31808132,
+"gain": 632.24,
+"gainBase": 452.34202285,
+"gainFx": -105.82871962,
+"gainPrice": 558.17074247,
+"quantity": 14.0,
+"realized": 551.17,
+"realizedBase": 464.55715573,
+"value": 1981.84,
+"valueBase": 1749.66010418
+},
+"NORD": {
+"cost": 781.3,
+"costBase": 781.3,
+"gain": 126.5,
+"gainBase": 126.5,
+"gainFx": 0.0,
+"gainPrice": 126.5,
+"quantity": 15.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 907.8,
+"valueBase": 907.8
+},
+"ORCD": {
+"cost": 1488.52,
+"costBase": 1449.66887417,
+"gain": 102.74,
+"gainBase": -44.83087647,
+"gainFx": -135.53450497,
+"gainPrice": 90.7036285,
+"quantity": 22.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 1591.26,
+"valueBase": 1404.8379977
+},
+"TMKT": {
+"cost": 19020.55,
+"costBase": 17985.96470672,
+"gain": 6836.903492,
+"gainBase": 4842.19234457,
+"gainFx": -1193.7425826,
+"gainPrice": 6035.93492717,
+"quantity": 99.8049,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 25857.453492,
+"valueBase": 22828.15705129
+}
+},
+"interest": 0.0,
+"realized": 464.55715573,
+"taxes": -5.74,
+"value": 35917.9184356
+},
+"northway-roth": {
+"cash": {
+"USD": 0.09
+},
+"cost": 14162.1373719,
+"deposited": 6689.28949041,
+"dividends": 190.64375395,
+"fees": 0.0,
+"gain": 2904.41167728,
+"holdings": {
+"TMKT": {
+"cost": 14983.24,
+"costBase": 14162.1373719,
+"gain": 4348.040108,
+"gainBase": 2904.41167728,
+"gainFx": -934.23942893,
+"gainPrice": 3838.65110621,
+"quantity": 74.6151,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 19331.280108,
+"valueBase": 17066.54904917
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 17066.62850534
+}
+},
+"2026-06-09 GBP average": {
+"harbourline-uk": {
+"cash": {
+"GBP": 351.15
+},
+"cost": 4170.2,
+"deposited": 310.2,
+"dividends": 76.95,
+"fees": -36.0,
+"gain": 562.02,
+"holdings": {
+"ALBN": {
+"cost": 4170.2,
+"costBase": 4170.2,
+"gain": 562.02,
+"gainBase": 562.02,
+"gainFx": 0.0,
+"gainPrice": 562.02,
+"quantity": 58.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 4732.22,
+"valueBase": 4732.22
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 5083.37
+},
+"keystone-401k": {
+"cash": {
+"USD": -0.01
+},
+"cost": 32806.66817912,
+"deposited": 12935.27474529,
+"dividends": 728.68774579,
+"fees": 0.0,
+"gain": 12308.96696903,
+"holdings": {
+"BNDW": {
+"cost": 8690.51,
+"costBase": 7057.25270922,
+"gain": 142.431985,
+"gainBase": 212.65838954,
+"gainFx": 95.43041835,
+"gainPrice": 117.22797119,
+"quantity": 120.9495,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 8832.941985,
+"valueBase": 7269.91109877
+},
+"TMKT": {
+"cost": 31697.6,
+"costBase": 25749.41546989,
+"gain": 14284.95472,
+"gainBase": 12096.30857949,
+"gainFx": 339.14420089,
+"gainPrice": 11757.1643786,
+"quantity": 177.484,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 45982.55472,
+"valueBase": 37845.72404938
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 45115.6269177
+},
+"northway-individual": {
+"cash": {
+"EUR": 16.01,
+"USD": 2134.37
+},
+"cost": 23420.25951888,
+"deposited": 13925.14229603,
+"dividends": 326.02835688,
+"fees": 0.0,
+"gain": 8293.09166219,
+"holdings": {
+"HLIO": {
+"cost": 2443.8,
+"costBase": 1944.61685366,
+"gain": 1737.6,
+"gainBase": 1496.86462782,
+"gainFx": 66.74117103,
+"gainPrice": 1430.12345679,
+"quantity": 60.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 4181.4,
+"valueBase": 3441.48148148
+},
+"INTX": {
+"cost": 3600.0,
+"costBase": 2978.09621798,
+"gain": 291.503133,
+"gainBase": 224.78701906,
+"gainFx": -15.13325502,
+"gainPrice": 239.92027407,
+"quantity": 54.2521,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 3891.503133,
+"valueBase": 3202.88323704
+},
+"LUMA": {
+"cost": 1349.6,
+"costBase": 1081.32361189,
+"gain": 632.24,
+"gainBase": 549.82042103,
+"gainFx": 29.45828111,
+"gainPrice": 520.36213992,
+"quantity": 14.0,
+"realized": 551.17,
+"realizedBase": 479.52221558,
+"value": 1981.84,
+"valueBase": 1631.14403292
+},
+"NORD": {
+"cost": 781.3,
+"costBase": 721.23538565,
+"gain": 126.5,
+"gainBase": 125.07330571,
+"gainFx": 7.14198883,
+"gainPrice": 117.93131687,
+"quantity": 15.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 907.8,
+"valueBase": 846.30869136
+},
+"ORCD": {
+"cost": 1488.52,
+"costBase": 1236.72316384,
+"gain": 102.74,
+"gainBase": 72.9558485,
+"gainFx": -11.60382228,
+"gainPrice": 84.55967078,
+"quantity": 22.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 1591.26,
+"valueBase": 1309.67901235
+},
+"TMKT": {
+"cost": 19020.55,
+"costBase": 15458.26428585,
+"gain": 6836.903492,
+"gainBase": 5823.59044007,
+"gainFx": 196.5093767,
+"gainPrice": 5627.08106337,
+"quantity": 99.8049,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 25857.453492,
+"valueBase": 21281.85472593
+}
+},
+"interest": 0.0,
+"realized": 479.52221558,
+"taxes": -5.25422087,
+"value": 33484.95984527
+},
+"northway-roth": {
+"cash": {
+"USD": 0.09
+},
+"cost": 12200.29572168,
+"deposited": 5950.30730669,
+"dividends": 173.27585884,
+"fees": 0.0,
+"gain": 3710.22288573,
+"holdings": {
+"TMKT": {
+"cost": 14983.24,
+"costBase": 12200.29572168,
+"gain": 4348.040108,
+"gainBase": 3710.22288573,
+"gainFx": 131.58905198,
+"gainPrice": 3578.63383374,
+"quantity": 74.6151,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 19331.280108,
+"valueBase": 15910.51860741
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 15910.59268148
+}
+},
+"2026-06-09 GBP fifo": {
+"harbourline-uk": {
+"cash": {
+"GBP": 351.15
+},
+"cost": 4170.2,
+"deposited": 310.2,
+"dividends": 76.95,
+"fees": -36.0,
+"gain": 562.02,
+"holdings": {
+"ALBN": {
+"cost": 4170.2,
+"costBase": 4170.2,
+"gain": 562.02,
+"gainBase": 562.02,
+"gainFx": 0.0,
+"gainPrice": 562.02,
+"quantity": 58.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 4732.22,
+"valueBase": 4732.22
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 5083.37
+},
+"keystone-401k": {
+"cash": {
+"USD": -0.01
+},
+"cost": 32806.66817912,
+"deposited": 12935.27474529,
+"dividends": 728.68774579,
+"fees": 0.0,
+"gain": 12308.96696903,
+"holdings": {
+"BNDW": {
+"cost": 8690.51,
+"costBase": 7057.25270922,
+"gain": 142.431985,
+"gainBase": 212.65838954,
+"gainFx": 95.43041835,
+"gainPrice": 117.22797119,
+"quantity": 120.9495,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 8832.941985,
+"valueBase": 7269.91109877
+},
+"TMKT": {
+"cost": 31697.6,
+"costBase": 25749.41546989,
+"gain": 14284.95472,
+"gainBase": 12096.30857949,
+"gainFx": 339.14420089,
+"gainPrice": 11757.1643786,
+"quantity": 177.484,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 45982.55472,
+"valueBase": 37845.72404938
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 45115.6269177
+},
+"northway-individual": {
+"cash": {
+"EUR": 16.01,
+"USD": 2134.37
+},
+"cost": 23420.25951888,
+"deposited": 13925.14229603,
+"dividends": 326.02835688,
+"fees": 0.0,
+"gain": 8293.09166219,
+"holdings": {
+"HLIO": {
+"cost": 2443.8,
+"costBase": 1944.61685366,
+"gain": 1737.6,
+"gainBase": 1496.86462782,
+"gainFx": 66.74117103,
+"gainPrice": 1430.12345679,
+"quantity": 60.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 4181.4,
+"valueBase": 3441.48148148
+},
+"INTX": {
+"cost": 3600.0,
+"costBase": 2978.09621798,
+"gain": 291.503133,
+"gainBase": 224.78701906,
+"gainFx": -15.13325502,
+"gainPrice": 239.92027407,
+"quantity": 54.2521,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 3891.503133,
+"valueBase": 3202.88323704
+},
+"LUMA": {
+"cost": 1349.6,
+"costBase": 1081.32361189,
+"gain": 632.24,
+"gainBase": 549.82042103,
+"gainFx": 29.45828111,
+"gainPrice": 520.36213992,
+"quantity": 14.0,
+"realized": 551.17,
+"realizedBase": 479.52221558,
+"value": 1981.84,
+"valueBase": 1631.14403292
+},
+"NORD": {
+"cost": 781.3,
+"costBase": 721.23538565,
+"gain": 126.5,
+"gainBase": 125.07330571,
+"gainFx": 7.14198883,
+"gainPrice": 117.93131687,
+"quantity": 15.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 907.8,
+"valueBase": 846.30869136
+},
+"ORCD": {
+"cost": 1488.52,
+"costBase": 1236.72316384,
+"gain": 102.74,
+"gainBase": 72.9558485,
+"gainFx": -11.60382228,
+"gainPrice": 84.55967078,
+"quantity": 22.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 1591.26,
+"valueBase": 1309.67901235
+},
+"TMKT": {
+"cost": 19020.55,
+"costBase": 15458.26428585,
+"gain": 6836.903492,
+"gainBase": 5823.59044007,
+"gainFx": 196.5093767,
+"gainPrice": 5627.08106337,
+"quantity": 99.8049,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 25857.453492,
+"valueBase": 21281.85472593
+}
+},
+"interest": 0.0,
+"realized": 479.52221558,
+"taxes": -5.25422087,
+"value": 33484.95984527
+},
+"northway-roth": {
+"cash": {
+"USD": 0.09
+},
+"cost": 12200.29572168,
+"deposited": 5950.30730669,
+"dividends": 173.27585884,
+"fees": 0.0,
+"gain": 3710.22288573,
+"holdings": {
+"TMKT": {
+"cost": 14983.24,
+"costBase": 12200.29572168,
+"gain": 4348.040108,
+"gainBase": 3710.22288573,
+"gainFx": 131.58905198,
+"gainPrice": 3578.63383374,
+"quantity": 74.6151,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 19331.280108,
+"valueBase": 15910.51860741
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 15910.59268148
+}
+},
+"2026-06-09 USD average": {
+"harbourline-uk": {
+"cash": {
+"GBP": 351.15
+},
+"cost": 5204.82662,
+"deposited": 387.16062,
+"dividends": 92.720482,
+"fees": -43.5474,
+"gain": 544.82068,
+"holdings": {
+"ALBN": {
+"cost": 4170.2,
+"costBase": 5204.82662,
+"gain": 562.02,
+"gainBase": 544.82068,
+"gainFx": -138.03362,
+"gainPrice": 682.8543,
+"quantity": 58.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 4732.22,
+"valueBase": 5749.6473
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 6176.29455
+},
+"keystone-401k": {
+"cash": {
+"USD": -0.01
+},
+"cost": 40388.11,
+"deposited": 15618.75,
+"dividends": 877.35,
+"fees": 0.0,
+"gain": 14427.386705,
+"holdings": {
+"BNDW": {
+"cost": 8690.51,
+"costBase": 8690.51,
+"gain": 142.431985,
+"gainBase": 142.431985,
+"gainFx": 0.0,
+"gainPrice": 142.431985,
+"quantity": 120.9495,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 8832.941985,
+"valueBase": 8832.941985
+},
+"TMKT": {
+"cost": 31697.6,
+"costBase": 31697.6,
+"gain": 14284.95472,
+"gainBase": 14284.95472,
+"gainFx": 0.0,
+"gainPrice": 14284.95472,
+"quantity": 177.484,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 45982.55472,
+"valueBase": 45982.55472
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 54815.486705
+},
+"northway-individual": {
+"cash": {
+"EUR": 16.01,
+"USD": 2134.37
+},
+"cost": 28759.94675,
+"deposited": 17040.55,
+"dividends": 392.701275,
+"fees": 0.0,
+"gain": 9771.774935,
+"holdings": {
+"HLIO": {
+"cost": 2443.8,
+"costBase": 2443.8,
+"gain": 1737.6,
+"gainBase": 1737.6,
+"gainFx": 0.0,
+"gainPrice": 1737.6,
+"quantity": 60.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 4181.4,
+"valueBase": 4181.4
+},
+"INTX": {
+"cost": 3600.0,
+"costBase": 3600.0,
+"gain": 291.503133,
+"gainBase": 291.503133,
+"gainFx": 0.0,
+"gainPrice": 291.503133,
+"quantity": 54.2521,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 3891.503133,
+"valueBase": 3891.503133
+},
+"LUMA": {
+"cost": 1349.6,
+"costBase": 1349.6,
+"gain": 632.24,
+"gainBase": 632.24,
+"gainFx": 0.0,
+"gainPrice": 632.24,
+"quantity": 14.0,
+"realized": 551.17,
+"realizedBase": 551.17,
+"value": 1981.84,
+"valueBase": 1981.84
+},
+"NORD": {
+"cost": 781.3,
+"costBase": 857.47675,
+"gain": 126.5,
+"gainBase": 170.78831,
+"gainFx": 27.50176,
+"gainPrice": 143.28655,
+"quantity": 15.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 907.8,
+"valueBase": 1028.26506
+},
+"ORCD": {
+"cost": 1488.52,
+"costBase": 1488.52,
+"gain": 102.74,
+"gainBase": 102.74,
+"gainFx": 0.0,
+"gainPrice": 102.74,
+"quantity": 22.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 1591.26,
+"valueBase": 1591.26
+},
+"TMKT": {
+"cost": 19020.55,
+"costBase": 19020.55,
+"gain": 6836.903492,
+"gainBase": 6836.903492,
+"gainFx": 0.0,
+"gainPrice": 6836.903492,
+"quantity": 99.8049,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 25857.453492,
+"valueBase": 25857.453492
+}
+},
+"interest": 0.0,
+"realized": 551.17,
+"taxes": -6.413302,
+"value": 40684.226212
+},
+"northway-roth": {
+"cash": {
+"USD": 0.09
+},
+"cost": 14983.24,
+"deposited": 7200.0,
+"dividends": 208.58,
+"fees": 0.0,
+"gain": 4348.040108,
+"holdings": {
+"TMKT": {
+"cost": 14983.24,
+"costBase": 14983.24,
+"gain": 4348.040108,
+"gainBase": 4348.040108,
+"gainFx": 0.0,
+"gainPrice": 4348.040108,
+"quantity": 74.6151,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 19331.280108,
+"valueBase": 19331.280108
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 19331.370108
+}
+},
+"2026-06-09 USD fifo": {
+"harbourline-uk": {
+"cash": {
+"GBP": 351.15
+},
+"cost": 5204.82662,
+"deposited": 387.16062,
+"dividends": 92.720482,
+"fees": -43.5474,
+"gain": 544.82068,
+"holdings": {
+"ALBN": {
+"cost": 4170.2,
+"costBase": 5204.82662,
+"gain": 562.02,
+"gainBase": 544.82068,
+"gainFx": -138.03362,
+"gainPrice": 682.8543,
+"quantity": 58.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 4732.22,
+"valueBase": 5749.6473
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 6176.29455
+},
+"keystone-401k": {
+"cash": {
+"USD": -0.01
+},
+"cost": 40388.11,
+"deposited": 15618.75,
+"dividends": 877.35,
+"fees": 0.0,
+"gain": 14427.386705,
+"holdings": {
+"BNDW": {
+"cost": 8690.51,
+"costBase": 8690.51,
+"gain": 142.431985,
+"gainBase": 142.431985,
+"gainFx": 0.0,
+"gainPrice": 142.431985,
+"quantity": 120.9495,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 8832.941985,
+"valueBase": 8832.941985
+},
+"TMKT": {
+"cost": 31697.6,
+"costBase": 31697.6,
+"gain": 14284.95472,
+"gainBase": 14284.95472,
+"gainFx": 0.0,
+"gainPrice": 14284.95472,
+"quantity": 177.484,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 45982.55472,
+"valueBase": 45982.55472
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 54815.486705
+},
+"northway-individual": {
+"cash": {
+"EUR": 16.01,
+"USD": 2134.37
+},
+"cost": 28759.94675,
+"deposited": 17040.55,
+"dividends": 392.701275,
+"fees": 0.0,
+"gain": 9771.774935,
+"holdings": {
+"HLIO": {
+"cost": 2443.8,
+"costBase": 2443.8,
+"gain": 1737.6,
+"gainBase": 1737.6,
+"gainFx": 0.0,
+"gainPrice": 1737.6,
+"quantity": 60.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 4181.4,
+"valueBase": 4181.4
+},
+"INTX": {
+"cost": 3600.0,
+"costBase": 3600.0,
+"gain": 291.503133,
+"gainBase": 291.503133,
+"gainFx": 0.0,
+"gainPrice": 291.503133,
+"quantity": 54.2521,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 3891.503133,
+"valueBase": 3891.503133
+},
+"LUMA": {
+"cost": 1349.6,
+"costBase": 1349.6,
+"gain": 632.24,
+"gainBase": 632.24,
+"gainFx": 0.0,
+"gainPrice": 632.24,
+"quantity": 14.0,
+"realized": 551.17,
+"realizedBase": 551.17,
+"value": 1981.84,
+"valueBase": 1981.84
+},
+"NORD": {
+"cost": 781.3,
+"costBase": 857.47675,
+"gain": 126.5,
+"gainBase": 170.78831,
+"gainFx": 27.50176,
+"gainPrice": 143.28655,
+"quantity": 15.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 907.8,
+"valueBase": 1028.26506
+},
+"ORCD": {
+"cost": 1488.52,
+"costBase": 1488.52,
+"gain": 102.74,
+"gainBase": 102.74,
+"gainFx": 0.0,
+"gainPrice": 102.74,
+"quantity": 22.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 1591.26,
+"valueBase": 1591.26
+},
+"TMKT": {
+"cost": 19020.55,
+"costBase": 19020.55,
+"gain": 6836.903492,
+"gainBase": 6836.903492,
+"gainFx": 0.0,
+"gainPrice": 6836.903492,
+"quantity": 99.8049,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 25857.453492,
+"valueBase": 25857.453492
+}
+},
+"interest": 0.0,
+"realized": 551.17,
+"taxes": -6.413302,
+"value": 40684.226212
+},
+"northway-roth": {
+"cash": {
+"USD": 0.09
+},
+"cost": 14983.24,
+"deposited": 7200.0,
+"dividends": 208.58,
+"fees": 0.0,
+"gain": 4348.040108,
+"holdings": {
+"TMKT": {
+"cost": 14983.24,
+"costBase": 14983.24,
+"gain": 4348.040108,
+"gainBase": 4348.040108,
+"gainFx": 0.0,
+"gainPrice": 4348.040108,
+"quantity": 74.6151,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 19331.280108,
+"valueBase": 19331.280108
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 19331.370108
+}
+},
+"2026-12-21 EUR average": {
+"harbourline-uk": {
+"cash": {
+"GBP": 404.29
+},
+"cost": 5003.19775065,
+"deposited": 372.16247236,
+"dividends": 144.39759653,
+"fees": -39.9379184,
+"gain": 1588.58964661,
+"holdings": {
+"ALBN": {
+"cost": 4170.2,
+"costBase": 5003.19775065,
+"gain": 1592.68,
+"gainBase": 1588.58964661,
+"gainFx": -233.17446298,
+"gainPrice": 1821.76410959,
+"quantity": 58.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 5762.88,
+"valueBase": 6591.78739726
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 7054.22869863
+},
+"keystone-401k": {
+"cash": {
+"USD": 0.03
+},
+"cost": 44443.66083851,
+"deposited": 20004.10909738,
+"dividends": 1473.12454376,
+"fees": 0.0,
+"gain": 10336.37726937,
+"holdings": {
+"BNDW": {
+"cost": 10256.49,
+"costBase": 9577.26995051,
+"gain": 250.80108,
+"gainBase": -581.3015601,
+"gainFx": -796.02851215,
+"gainPrice": 214.72695205,
+"quantity": 141.7988,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 10507.29108,
+"valueBase": 8995.96839041
+},
+"TMKT": {
+"cost": 37341.53,
+"costBase": 34866.390888,
+"gain": 16134.26343,
+"gainBase": 10917.67882946,
+"gainFx": -2895.9028743,
+"gainPrice": 13813.58170377,
+"quantity": 198.8687,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 53475.79343,
+"valueBase": 45784.06971747
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 54780.06379281
+},
+"northway-individual": {
+"cash": {
+"EUR": 16.01,
+"USD": 4091.57
+},
+"cost": 30491.25256846,
+"deposited": 20033.86508767,
+"dividends": 697.83872177,
+"fees": 0.0,
+"gain": 6054.00576202,
+"holdings": {
+"HLIO": {
+"cost": 1629.2,
+"costBase": 1560.68588945,
+"gain": 1227.6,
+"gainBase": 885.20452151,
+"gainFx": -165.82287575,
+"gainPrice": 1051.02739726,
+"quantity": 40.0,
+"realized": 747.76,
+"realizedBase": 523.03571549,
+"value": 2856.8,
+"valueBase": 2445.89041096
+},
+"INTX": {
+"cost": 5040.0,
+"costBase": 4557.94187693,
+"gain": 418.01718,
+"gainBase": 115.01803745,
+"gainFx": -242.87338378,
+"gainPrice": 357.89142123,
+"quantity": 73.9068,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 5458.01718,
+"valueBase": 4672.95991438
+},
+"LUMA": {
+"cost": 1349.6,
+"costBase": 1297.31808132,
+"gain": 312.9,
+"gainBase": 126.05520635,
+"gainFx": -141.83862927,
+"gainPrice": 267.89383562,
+"quantity": 14.0,
+"realized": 551.17,
+"realizedBase": 464.55715573,
+"value": 1662.5,
+"valueBase": 1423.37328767
+},
+"NORD": {
+"cost": 781.3,
+"costBase": 781.3,
+"gain": 92.3,
+"gainBase": 92.3,
+"gainFx": 0.0,
+"gainPrice": 92.3,
+"quantity": 15.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 873.6,
+"valueBase": 873.6
+},
+"ORCD": {
+"cost": 1488.52,
+"costBase": 1449.66887417,
+"gain": -100.32,
+"gainBase": -261.14147691,
+"gainFx": -175.25106595,
+"gainPrice": -85.89041096,
+"quantity": 22.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 1388.2,
+"valueBase": 1188.52739726
+},
+"TMKT": {
+"cost": 22380.57,
+"costBase": 20844.33784657,
+"gain": 7918.40975,
+"gainBase": 5096.56947363,
+"gainFx": -1682.89092877,
+"gainPrice": 6779.4604024,
+"quantity": 112.6775,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 30298.97975,
+"valueBase": 25940.90732021
+}
+},
+"interest": 0.0,
+"realized": 987.59287122,
+"taxes": -5.74,
+"value": 40064.32483733
+},
+"northway-roth": {
+"cash": {
+"USD": 0.1
+},
+"cost": 16384.11505855,
+"deposited": 8727.48093938,
+"dividends": 370.94733692,
+"fees": 0.0,
+"gain": 3091.7501983,
+"holdings": {
+"TMKT": {
+"cost": 17592.85,
+"costBase": 16384.11505855,
+"gain": 5154.96062,
+"gainBase": 3091.7501983,
+"gainFx": -1321.74348321,
+"gainPrice": 4413.49368151,
+"quantity": 84.5958,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 22747.81062,
+"valueBase": 19475.86525685
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 19475.95087329
+}
+},
+"2026-12-21 EUR fifo": {
+"harbourline-uk": {
+"cash": {
+"GBP": 404.29
+},
+"cost": 5003.19775065,
+"deposited": 372.16247236,
+"dividends": 144.39759653,
+"fees": -39.9379184,
+"gain": 1588.58964661,
+"holdings": {
+"ALBN": {
+"cost": 4170.2,
+"costBase": 5003.19775065,
+"gain": 1592.68,
+"gainBase": 1588.58964661,
+"gainFx": -233.17446298,
+"gainPrice": 1821.76410959,
+"quantity": 58.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 5762.88,
+"valueBase": 6591.78739726
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 7054.22869863
+},
+"keystone-401k": {
+"cash": {
+"USD": 0.03
+},
+"cost": 44443.66083851,
+"deposited": 20004.10909738,
+"dividends": 1473.12454376,
+"fees": 0.0,
+"gain": 10336.37726937,
+"holdings": {
+"BNDW": {
+"cost": 10256.49,
+"costBase": 9577.26995051,
+"gain": 250.80108,
+"gainBase": -581.3015601,
+"gainFx": -796.02851215,
+"gainPrice": 214.72695205,
+"quantity": 141.7988,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 10507.29108,
+"valueBase": 8995.96839041
+},
+"TMKT": {
+"cost": 37341.53,
+"costBase": 34866.390888,
+"gain": 16134.26343,
+"gainBase": 10917.67882946,
+"gainFx": -2895.9028743,
+"gainPrice": 13813.58170377,
+"quantity": 198.8687,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 53475.79343,
+"valueBase": 45784.06971747
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 54780.06379281
+},
+"northway-individual": {
+"cash": {
+"EUR": 16.01,
+"USD": 4091.57
+},
+"cost": 30491.25256846,
+"deposited": 20033.86508767,
+"dividends": 697.83872177,
+"fees": 0.0,
+"gain": 6054.00576202,
+"holdings": {
+"HLIO": {
+"cost": 1629.2,
+"costBase": 1560.68588945,
+"gain": 1227.6,
+"gainBase": 885.20452151,
+"gainFx": -165.82287575,
+"gainPrice": 1051.02739726,
+"quantity": 40.0,
+"realized": 747.76,
+"realizedBase": 523.03571549,
+"value": 2856.8,
+"valueBase": 2445.89041096
+},
+"INTX": {
+"cost": 5040.0,
+"costBase": 4557.94187693,
+"gain": 418.01718,
+"gainBase": 115.01803745,
+"gainFx": -242.87338378,
+"gainPrice": 357.89142123,
+"quantity": 73.9068,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 5458.01718,
+"valueBase": 4672.95991438
+},
+"LUMA": {
+"cost": 1349.6,
+"costBase": 1297.31808132,
+"gain": 312.9,
+"gainBase": 126.05520635,
+"gainFx": -141.83862927,
+"gainPrice": 267.89383562,
+"quantity": 14.0,
+"realized": 551.17,
+"realizedBase": 464.55715573,
+"value": 1662.5,
+"valueBase": 1423.37328767
+},
+"NORD": {
+"cost": 781.3,
+"costBase": 781.3,
+"gain": 92.3,
+"gainBase": 92.3,
+"gainFx": 0.0,
+"gainPrice": 92.3,
+"quantity": 15.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 873.6,
+"valueBase": 873.6
+},
+"ORCD": {
+"cost": 1488.52,
+"costBase": 1449.66887417,
+"gain": -100.32,
+"gainBase": -261.14147691,
+"gainFx": -175.25106595,
+"gainPrice": -85.89041096,
+"quantity": 22.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 1388.2,
+"valueBase": 1188.52739726
+},
+"TMKT": {
+"cost": 22380.57,
+"costBase": 20844.33784657,
+"gain": 7918.40975,
+"gainBase": 5096.56947363,
+"gainFx": -1682.89092877,
+"gainPrice": 6779.4604024,
+"quantity": 112.6775,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 30298.97975,
+"valueBase": 25940.90732021
+}
+},
+"interest": 0.0,
+"realized": 987.59287122,
+"taxes": -5.74,
+"value": 40064.32483733
+},
+"northway-roth": {
+"cash": {
+"USD": 0.1
+},
+"cost": 16384.11505855,
+"deposited": 8727.48093938,
+"dividends": 370.94733692,
+"fees": 0.0,
+"gain": 3091.7501983,
+"holdings": {
+"TMKT": {
+"cost": 17592.85,
+"costBase": 16384.11505855,
+"gain": 5154.96062,
+"gainBase": 3091.7501983,
+"gainFx": -1321.74348321,
+"gainPrice": 4413.49368151,
+"quantity": 84.5958,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 22747.81062,
+"valueBase": 19475.86525685
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 19475.95087329
+}
+},
+"2026-12-21 GBP average": {
+"harbourline-uk": {
+"cash": {
+"GBP": 404.29
+},
+"cost": 4170.2,
+"deposited": 310.2,
+"dividends": 130.09,
+"fees": -36.0,
+"gain": 1592.68,
+"holdings": {
+"ALBN": {
+"cost": 4170.2,
+"costBase": 4170.2,
+"gain": 1592.68,
+"gainBase": 1592.68,
+"gainFx": 0.0,
+"gainPrice": 1592.68,
+"quantity": 58.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 5762.88,
+"valueBase": 5762.88
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 6167.17
+},
+"keystone-401k": {
+"cash": {
+"USD": 0.03
+},
+"cost": 38448.82505474,
+"deposited": 17975.47359572,
+"dividends": 1330.67671924,
+"fees": 0.0,
+"gain": 9442.70526711,
+"holdings": {
+"BNDW": {
+"cost": 10256.49,
+"costBase": 8281.6857452,
+"gain": 250.80108,
+"gainBase": -416.94691286,
+"gainFx": -604.67227214,
+"gainPrice": 187.72535928,
+"quantity": 141.7988,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 10507.29108,
+"valueBase": 7864.73883234
+},
+"TMKT": {
+"cost": 37341.53,
+"costBase": 30167.13930955,
+"gain": 16134.26343,
+"gainBase": 9859.65217997,
+"gainFx": -2216.89230356,
+"gainPrice": 12076.54448353,
+"quantity": 198.8687,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 53475.79343,
+"valueBase": 40026.79148952
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 47891.55277695
+},
+"northway-individual": {
+"cash": {
+"EUR": 16.01,
+"USD": 4091.57
+},
+"cost": 26522.11444807,
+"deposited": 17664.85424624,
+"dividends": 631.06186041,
+"fees": 0.0,
+"gain": 5427.63235583,
+"holdings": {
+"HLIO": {
+"cost": 1629.2,
+"costBase": 1296.41123578,
+"gain": 1227.6,
+"gainBase": 841.91211752,
+"gainFx": -76.95015793,
+"gainPrice": 918.86227545,
+"quantity": 40.0,
+"realized": 747.76,
+"realizedBase": 584.81466465,
+"value": 2856.8,
+"valueBase": 2138.32335329
+},
+"INTX": {
+"cost": 5040.0,
+"costBase": 4103.10967241,
+"gain": 418.01718,
+"gainBase": -17.76747181,
+"gainFx": -330.65458259,
+"gainPrice": 312.88711078,
+"quantity": 73.9068,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 5458.01718,
+"valueBase": 4085.3422006
+},
+"LUMA": {
+"cost": 1349.6,
+"costBase": 1081.32361189,
+"gain": 312.9,
+"gainBase": 163.06261565,
+"gainFx": -71.14397117,
+"gainPrice": 234.20658683,
+"quantity": 14.0,
+"realized": 551.17,
+"realizedBase": 479.52221558,
+"value": 1662.5,
+"valueBase": 1244.38622754
+},
+"NORD": {
+"cost": 781.3,
+"costBase": 721.23538565,
+"gain": 92.3,
+"gainBase": 42.51072213,
+"gainFx": -38.18269104,
+"gainPrice": 80.69341317,
+"quantity": 15.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 873.6,
+"valueBase": 763.74610778
+},
+"ORCD": {
+"cost": 1488.52,
+"costBase": 1236.72316384,
+"gain": -100.32,
+"gainBase": -197.65130755,
+"gainFx": -122.5614872,
+"gainPrice": -75.08982036,
+"quantity": 22.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 1388.2,
+"valueBase": 1039.07185629
+},
+"TMKT": {
+"cost": 22380.57,
+"costBase": 18083.3113785,
+"gain": 7918.40975,
+"gainBase": 4595.56567988,
+"gainFx": -1331.38772581,
+"gainPrice": 5926.95340569,
+"quantity": 112.6775,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 30298.97975,
+"valueBase": 22678.87705838
+}
+},
+"interest": 0.0,
+"realized": 1064.33688023,
+"taxes": -5.25422087,
+"value": 35026.29596557
+},
+"northway-roth": {
+"cash": {
+"USD": 0.1
+},
+"cost": 14237.24586786,
+"deposited": 7820.16328179,
+"dividends": 335.21156989,
+"fees": 0.0,
+"gain": 2789.55848842,
+"holdings": {
+"TMKT": {
+"cost": 17592.85,
+"costBase": 14237.24586786,
+"gain": 5154.96062,
+"gainBase": 2789.55848842,
+"gainFx": -1068.94496966,
+"gainPrice": 3858.50345808,
+"quantity": 84.5958,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 22747.81062,
+"valueBase": 17026.80435629
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 17026.87920659
+}
+},
+"2026-12-21 GBP fifo": {
+"harbourline-uk": {
+"cash": {
+"GBP": 404.29
+},
+"cost": 4170.2,
+"deposited": 310.2,
+"dividends": 130.09,
+"fees": -36.0,
+"gain": 1592.68,
+"holdings": {
+"ALBN": {
+"cost": 4170.2,
+"costBase": 4170.2,
+"gain": 1592.68,
+"gainBase": 1592.68,
+"gainFx": 0.0,
+"gainPrice": 1592.68,
+"quantity": 58.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 5762.88,
+"valueBase": 5762.88
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 6167.17
+},
+"keystone-401k": {
+"cash": {
+"USD": 0.03
+},
+"cost": 38448.82505474,
+"deposited": 17975.47359572,
+"dividends": 1330.67671924,
+"fees": 0.0,
+"gain": 9442.70526711,
+"holdings": {
+"BNDW": {
+"cost": 10256.49,
+"costBase": 8281.6857452,
+"gain": 250.80108,
+"gainBase": -416.94691286,
+"gainFx": -604.67227214,
+"gainPrice": 187.72535928,
+"quantity": 141.7988,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 10507.29108,
+"valueBase": 7864.73883234
+},
+"TMKT": {
+"cost": 37341.53,
+"costBase": 30167.13930955,
+"gain": 16134.26343,
+"gainBase": 9859.65217997,
+"gainFx": -2216.89230356,
+"gainPrice": 12076.54448353,
+"quantity": 198.8687,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 53475.79343,
+"valueBase": 40026.79148952
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 47891.55277695
+},
+"northway-individual": {
+"cash": {
+"EUR": 16.01,
+"USD": 4091.57
+},
+"cost": 26522.11444807,
+"deposited": 17664.85424624,
+"dividends": 631.06186041,
+"fees": 0.0,
+"gain": 5427.63235583,
+"holdings": {
+"HLIO": {
+"cost": 1629.2,
+"costBase": 1296.41123578,
+"gain": 1227.6,
+"gainBase": 841.91211752,
+"gainFx": -76.95015793,
+"gainPrice": 918.86227545,
+"quantity": 40.0,
+"realized": 747.76,
+"realizedBase": 584.81466465,
+"value": 2856.8,
+"valueBase": 2138.32335329
+},
+"INTX": {
+"cost": 5040.0,
+"costBase": 4103.10967241,
+"gain": 418.01718,
+"gainBase": -17.76747181,
+"gainFx": -330.65458259,
+"gainPrice": 312.88711078,
+"quantity": 73.9068,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 5458.01718,
+"valueBase": 4085.3422006
+},
+"LUMA": {
+"cost": 1349.6,
+"costBase": 1081.32361189,
+"gain": 312.9,
+"gainBase": 163.06261565,
+"gainFx": -71.14397117,
+"gainPrice": 234.20658683,
+"quantity": 14.0,
+"realized": 551.17,
+"realizedBase": 479.52221558,
+"value": 1662.5,
+"valueBase": 1244.38622754
+},
+"NORD": {
+"cost": 781.3,
+"costBase": 721.23538565,
+"gain": 92.3,
+"gainBase": 42.51072213,
+"gainFx": -38.18269104,
+"gainPrice": 80.69341317,
+"quantity": 15.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 873.6,
+"valueBase": 763.74610778
+},
+"ORCD": {
+"cost": 1488.52,
+"costBase": 1236.72316384,
+"gain": -100.32,
+"gainBase": -197.65130755,
+"gainFx": -122.5614872,
+"gainPrice": -75.08982036,
+"quantity": 22.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 1388.2,
+"valueBase": 1039.07185629
+},
+"TMKT": {
+"cost": 22380.57,
+"costBase": 18083.3113785,
+"gain": 7918.40975,
+"gainBase": 4595.56567988,
+"gainFx": -1331.38772581,
+"gainPrice": 5926.95340569,
+"quantity": 112.6775,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 30298.97975,
+"valueBase": 22678.87705838
+}
+},
+"interest": 0.0,
+"realized": 1064.33688023,
+"taxes": -5.25422087,
+"value": 35026.29596557
+},
+"northway-roth": {
+"cash": {
+"USD": 0.1
+},
+"cost": 14237.24586786,
+"deposited": 7820.16328179,
+"dividends": 335.21156989,
+"fees": 0.0,
+"gain": 2789.55848842,
+"holdings": {
+"TMKT": {
+"cost": 17592.85,
+"costBase": 14237.24586786,
+"gain": 5154.96062,
+"gainBase": 2789.55848842,
+"gainFx": -1068.94496966,
+"gainPrice": 3858.50345808,
+"quantity": 84.5958,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 22747.81062,
+"valueBase": 17026.80435629
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 17026.87920659
+}
+},
+"2026-12-21 USD average": {
+"harbourline-uk": {
+"cash": {
+"GBP": 404.29
+},
+"cost": 5204.82662,
+"deposited": 387.16062,
+"dividends": 161.564898,
+"fees": -43.5474,
+"gain": 2494.38106,
+"holdings": {
+"ALBN": {
+"cost": 4170.2,
+"costBase": 5204.82662,
+"gain": 1592.68,
+"gainBase": 2494.38106,
+"gainFx": 366.56058,
+"gainPrice": 2127.82048,
+"quantity": 58.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 5762.88,
+"valueBase": 7699.20768
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 8239.33912
+},
+"keystone-401k": {
+"cash": {
+"USD": 0.03
+},
+"cost": 47598.02,
+"deposited": 22050.0,
+"dividends": 1656.05,
+"fees": 0.0,
+"gain": 16385.06451,
+"holdings": {
+"BNDW": {
+"cost": 10256.49,
+"costBase": 10256.49,
+"gain": 250.80108,
+"gainBase": 250.80108,
+"gainFx": 0.0,
+"gainPrice": 250.80108,
+"quantity": 141.7988,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 10507.29108,
+"valueBase": 10507.29108
+},
+"TMKT": {
+"cost": 37341.53,
+"costBase": 37341.53,
+"gain": 16134.26343,
+"gainBase": 16134.26343,
+"gainFx": 0.0,
+"gainPrice": 16134.26343,
+"quantity": 198.8687,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 53475.79343,
+"valueBase": 53475.79343
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 63983.11451
+},
+"northway-individual": {
+"cash": {
+"EUR": 16.01,
+"USD": 4091.57
+},
+"cost": 32745.36675,
+"deposited": 21840.55,
+"dividends": 787.561275,
+"fees": 0.0,
+"gain": 9939.49498,
+"holdings": {
+"HLIO": {
+"cost": 1629.2,
+"costBase": 1629.2,
+"gain": 1227.6,
+"gainBase": 1227.6,
+"gainFx": 0.0,
+"gainPrice": 1227.6,
+"quantity": 40.0,
+"realized": 747.76,
+"realizedBase": 747.76,
+"value": 2856.8,
+"valueBase": 2856.8
+},
+"INTX": {
+"cost": 5040.0,
+"costBase": 5040.0,
+"gain": 418.01718,
+"gainBase": 418.01718,
+"gainFx": 0.0,
+"gainPrice": 418.01718,
+"quantity": 73.9068,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 5458.01718,
+"valueBase": 5458.01718
+},
+"LUMA": {
+"cost": 1349.6,
+"costBase": 1349.6,
+"gain": 312.9,
+"gainBase": 312.9,
+"gainFx": 0.0,
+"gainPrice": 312.9,
+"quantity": 14.0,
+"realized": 551.17,
+"realizedBase": 551.17,
+"value": 1662.5,
+"valueBase": 1662.5
+},
+"NORD": {
+"cost": 781.3,
+"costBase": 857.47675,
+"gain": 92.3,
+"gainBase": 162.88805,
+"gainFx": 55.08165,
+"gainPrice": 107.8064,
+"quantity": 15.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 873.6,
+"valueBase": 1020.3648
+},
+"ORCD": {
+"cost": 1488.52,
+"costBase": 1488.52,
+"gain": -100.32,
+"gainBase": -100.32,
+"gainFx": 0.0,
+"gainPrice": -100.32,
+"quantity": 22.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 1388.2,
+"valueBase": 1388.2
+},
+"TMKT": {
+"cost": 22380.57,
+"costBase": 22380.57,
+"gain": 7918.40975,
+"gainBase": 7918.40975,
+"gainFx": 0.0,
+"gainPrice": 7918.40975,
+"quantity": 112.6775,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 30298.97975,
+"valueBase": 30298.97975
+}
+},
+"interest": 0.0,
+"realized": 1298.93,
+"taxes": -6.413302,
+"value": 46795.13141
+},
+"northway-roth": {
+"cash": {
+"USD": 0.1
+},
+"cost": 17592.85,
+"deposited": 9600.0,
+"dividends": 418.2,
+"fees": 0.0,
+"gain": 5154.96062,
+"holdings": {
+"TMKT": {
+"cost": 17592.85,
+"costBase": 17592.85,
+"gain": 5154.96062,
+"gainBase": 5154.96062,
+"gainFx": 0.0,
+"gainPrice": 5154.96062,
+"quantity": 84.5958,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 22747.81062,
+"valueBase": 22747.81062
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 22747.91062
+}
+},
+"2026-12-21 USD fifo": {
+"harbourline-uk": {
+"cash": {
+"GBP": 404.29
+},
+"cost": 5204.82662,
+"deposited": 387.16062,
+"dividends": 161.564898,
+"fees": -43.5474,
+"gain": 2494.38106,
+"holdings": {
+"ALBN": {
+"cost": 4170.2,
+"costBase": 5204.82662,
+"gain": 1592.68,
+"gainBase": 2494.38106,
+"gainFx": 366.56058,
+"gainPrice": 2127.82048,
+"quantity": 58.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 5762.88,
+"valueBase": 7699.20768
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 8239.33912
+},
+"keystone-401k": {
+"cash": {
+"USD": 0.03
+},
+"cost": 47598.02,
+"deposited": 22050.0,
+"dividends": 1656.05,
+"fees": 0.0,
+"gain": 16385.06451,
+"holdings": {
+"BNDW": {
+"cost": 10256.49,
+"costBase": 10256.49,
+"gain": 250.80108,
+"gainBase": 250.80108,
+"gainFx": 0.0,
+"gainPrice": 250.80108,
+"quantity": 141.7988,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 10507.29108,
+"valueBase": 10507.29108
+},
+"TMKT": {
+"cost": 37341.53,
+"costBase": 37341.53,
+"gain": 16134.26343,
+"gainBase": 16134.26343,
+"gainFx": 0.0,
+"gainPrice": 16134.26343,
+"quantity": 198.8687,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 53475.79343,
+"valueBase": 53475.79343
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 63983.11451
+},
+"northway-individual": {
+"cash": {
+"EUR": 16.01,
+"USD": 4091.57
+},
+"cost": 32745.36675,
+"deposited": 21840.55,
+"dividends": 787.561275,
+"fees": 0.0,
+"gain": 9939.49498,
+"holdings": {
+"HLIO": {
+"cost": 1629.2,
+"costBase": 1629.2,
+"gain": 1227.6,
+"gainBase": 1227.6,
+"gainFx": 0.0,
+"gainPrice": 1227.6,
+"quantity": 40.0,
+"realized": 747.76,
+"realizedBase": 747.76,
+"value": 2856.8,
+"valueBase": 2856.8
+},
+"INTX": {
+"cost": 5040.0,
+"costBase": 5040.0,
+"gain": 418.01718,
+"gainBase": 418.01718,
+"gainFx": 0.0,
+"gainPrice": 418.01718,
+"quantity": 73.9068,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 5458.01718,
+"valueBase": 5458.01718
+},
+"LUMA": {
+"cost": 1349.6,
+"costBase": 1349.6,
+"gain": 312.9,
+"gainBase": 312.9,
+"gainFx": 0.0,
+"gainPrice": 312.9,
+"quantity": 14.0,
+"realized": 551.17,
+"realizedBase": 551.17,
+"value": 1662.5,
+"valueBase": 1662.5
+},
+"NORD": {
+"cost": 781.3,
+"costBase": 857.47675,
+"gain": 92.3,
+"gainBase": 162.88805,
+"gainFx": 55.08165,
+"gainPrice": 107.8064,
+"quantity": 15.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 873.6,
+"valueBase": 1020.3648
+},
+"ORCD": {
+"cost": 1488.52,
+"costBase": 1488.52,
+"gain": -100.32,
+"gainBase": -100.32,
+"gainFx": 0.0,
+"gainPrice": -100.32,
+"quantity": 22.0,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 1388.2,
+"valueBase": 1388.2
+},
+"TMKT": {
+"cost": 22380.57,
+"costBase": 22380.57,
+"gain": 7918.40975,
+"gainBase": 7918.40975,
+"gainFx": 0.0,
+"gainPrice": 7918.40975,
+"quantity": 112.6775,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 30298.97975,
+"valueBase": 30298.97975
+}
+},
+"interest": 0.0,
+"realized": 1298.93,
+"taxes": -6.413302,
+"value": 46795.13141
+},
+"northway-roth": {
+"cash": {
+"USD": 0.1
+},
+"cost": 17592.85,
+"deposited": 9600.0,
+"dividends": 418.2,
+"fees": 0.0,
+"gain": 5154.96062,
+"holdings": {
+"TMKT": {
+"cost": 17592.85,
+"costBase": 17592.85,
+"gain": 5154.96062,
+"gainBase": 5154.96062,
+"gainFx": 0.0,
+"gainPrice": 5154.96062,
+"quantity": 84.5958,
+"realized": 0.0,
+"realizedBase": 0.0,
+"value": 22747.81062,
+"valueBase": 22747.81062
+}
+},
+"interest": 0.0,
+"realized": 0.0,
+"taxes": 0.0,
+"value": 22747.91062
+}
+}
+}

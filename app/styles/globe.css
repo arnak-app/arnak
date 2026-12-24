@@ -1,0 +1,76 @@
+.mn .gl{position:relative;margin:0 -20px -22px;min-height:0}
+.mn .gl-stage{position:relative;height:max(520px,calc(100vh - 112px));overflow:hidden;border-top:1px solid #1B2030;background:radial-gradient(120% 90% at 50% 45%,#0C1424 0%,#08090B 60%)}
+.mn .gl-map{position:absolute;inset:0}
+.mn .gl-cv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.mn .gl-cv.drag{cursor:grabbing}
+.mn .gl-hd{position:absolute;top:16px;right:18px;left:18px;pointer-events:none;z-index:1}
+.mn .gl-hd h2{margin:0;font-size:16px;font-weight:600}
+.mn .gl-hd p{margin:4px 0 0;font-size:12.5px;color:var(--mut2)}
+.mn .gl-ctrls{position:absolute;inset-inline-start:18px;bottom:18px;display:flex;flex-direction:column;gap:8px}
+.mn .gl-ctrls button{width:40px;height:40px;border-radius:50%;border:1px solid #2A2B30;background:rgba(20,21,24,.85);color:var(--fg2);font:inherit;font-size:19px;line-height:1;cursor:pointer;display:grid;place-items:center}
+@media (hover:hover) and (pointer:fine){.mn .gl-ctrls button:hover{background:#1E1F23;color:var(--fg)}}
+.mn .gl-legend{position:absolute;inset-inline-start:76px;bottom:22px;display:grid;gap:7px;font-size:12px;color:var(--fg2)}
+.mn .gl-bar{width:150px;height:8px;border-radius:4px;background:linear-gradient(90deg,#D9423A,#FF9A3C,#FFE7B3)}
+.mn .gl-tip{position:absolute;pointer-events:none;background:#000;border-radius:16px;padding:12px 16px 11px;min-width:160px;box-shadow:0 10px 40px rgba(0,0,0,.6);transform:translate(-50%,calc(-100% - 16px));direction:var(--dir);z-index:2}
+.mn .gl-tip[hidden]{display:none}
+.mn .gl-tamt{font-size:30px;font-weight:600;color:var(--ok,#3DD68C);line-height:1.05}
+.mn .gl-tnm{font-size:14.5px;font-weight:500;margin-top:6px}
+.mn .gl-tmeta{font-size:12px;color:var(--mut2);margin-top:3px}
+.mn .gl-side{position:absolute;top:16px;inset-inline-end:16px;bottom:16px;width:300px;display:flex;flex-direction:column;gap:8px;min-width:0;z-index:2;pointer-events:none}
+.mn .gl-side>*{pointer-events:auto}
+.mn .gl-card{background:rgba(16,17,20,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:16px}
+.mn .gl-k{font-size:12px;color:var(--mut2)}
+.mn .gl-big{font-size:28px;font-weight:600;margin-top:4px}
+.mn .gl-sub{font-size:12.5px;color:var(--mut2);margin-top:4px}
+.mn .gl-tog{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:9px 12px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font:inherit;font-size:13px;color:var(--fg2);cursor:pointer;width:100%}
+.mn .gl-tog i{width:34px;height:20px;border-radius:10px;background:#2A2B30;position:relative;flex:none}
+.mn .gl-tog i::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:14px;height:14px;border-radius:50%;background:#8C8F94;transition:right .15s}
+.mn .gl-tog[aria-pressed=true] i{background:#1A3566}
+.mn .gl-tog[aria-pressed=true] i::after{inset-inline-start:17px;background:#5B9BFF}
+.mn .gl-lc{padding:8px;display:flex;flex-direction:column;min-height:0;flex:0 1 auto}
+.mn .gl-list{display:flex;flex-direction:column;gap:2px;overflow:auto;min-height:0;flex:1 1 auto;scrollbar-width:thin}
+.mn .gl-row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:9px 8px;border-radius:12px;cursor:pointer;background:none;border:0;color:inherit;font:inherit;text-align:var(--start);width:100%}
+.mn .gl-row.on{background:var(--card2)}@media (hover:hover) and (pointer:fine){.mn .gl-row:hover{background:var(--card2)}}
+.mn .gl-cn{font-size:14px;font-weight:500;display:flex;align-items:center;gap:8px}
+.mn .gl-flag{width:20px;height:15px;border-radius:3px;object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.12);flex:none}
+.mn .gl-ca{font-size:14px;font-weight:600}
+.mn .gl-meter{grid-column:1/-1;height:4px;border-radius:2px;background:#24252A;overflow:hidden}
+.mn .gl-meter b{display:block;height:100%;border-radius:2px;background:linear-gradient(calc(90deg * var(--x)),#FFE7B3,#FF9A3C,#D9423A);margin-inline-end:auto}
+.mn .gl-cm{grid-column:1/-1;font-size:11.5px;color:var(--mut2)}
+.mn .gl-cities{display:flex;flex-direction:column;gap:1px;padding-block:2px 8px;padding-inline:10px 4px}
+.mn .gl-cities[hidden]{display:none}
+.mn .gl-city{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:8px;font:inherit;font-size:13px;color:var(--fg2);background:none;border:0;cursor:pointer;text-align:var(--start);width:100%}
+@media (hover:hover) and (pointer:fine){.mn .gl-city:hover{background:#202228;color:var(--fg)}}
+.mn .gl-online{display:flex;justify-content:space-between;gap:8px;padding:10px 8px 4px;border-top:1px solid var(--line);margin-top:6px;font-size:12.5px;color:var(--mut2)}
+.mn .gl-note{font-size:11.5px;color:var(--mut2);line-height:1.5;margin:0;padding:8px 12px;border-radius:12px;background:rgba(16,17,20,.6)}
+.mn .gl-ctrls button:focus-visible,.mn .gl-row:focus-visible,.mn .gl-city:focus-visible,.mn .gl-tog:focus-visible{outline:2px solid #5B9BFF;outline-offset:2px}
+@media (max-width:1000px){.mn .gl{margin:0}.mn .gl-stage{height:62vh;min-height:420px;border-radius:18px;border:1px solid #1B2030}.mn .gl-side{position:static;width:auto;margin-top:12px}.mn .gl-card{background:var(--card)}}
+
+.mn .gl-hd{right:18px;left:18px}
+@media (max-width:1000px){.mn .gl-hd{inset-inline-end:18px}}
+
+.mn .gl-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+/* a country pin: big flag, small price under it, a thin stem down to the spot. No box behind it. */
+.mn .gl-lab{position:absolute;left:0;top:0;pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 0 16px;border:0;background:none;font:inherit;color:#fff;cursor:pointer;will-change:transform;transition:transform .05s linear}
+.mn .gl-lab::after{content:"";position:absolute;left:50%;bottom:0;width:1.5px;height:13px;margin-left:-.75px;background:linear-gradient(rgba(255,255,255,.75),rgba(255,214,150,.2));border-radius:1px}
+.mn .gl-cc{font-size:13px;font-weight:600;color:var(--fg);white-space:nowrap}
+.mn .gl-lab .gl-flag{width:40px;height:30px;object-fit:contain;border-radius:0;box-shadow:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6));transition:transform .15s ease}
+@media (hover:hover) and (pointer:fine){.mn .gl-lab:hover .gl-flag{transform:scale(1.12)}}
+.mn .gl-lab .gl-la{font-size:12px;font-weight:600;letter-spacing:-.01em;color:#F4F1EC;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 10px rgba(0,0,0,.8);white-space:nowrap}
+.mn .gl-lab:focus-visible{outline:2px solid #5B9BFF;outline-offset:3px;border-radius:6px}
+.mn .gl-chip{position:absolute;inset-inline-end:16px;bottom:16px;display:flex;gap:10px;align-items:center;padding:8px 14px;border-radius:999px;background:rgba(10,12,18,.78);border:1px solid rgba(255,255,255,.08);font-size:12.5px;color:var(--mut2);z-index:1}
+.mn .gl-chip .n{color:var(--fg);font-weight:600}
+
+/* dot heat map: colored dots, lift on hover, card with a spend bar */
+.mn .gl-cv.pt{cursor:pointer}
+.mn .gl-tip{background:rgba(6,8,12,.94);border:1px solid rgba(140,180,255,.18);transform:translate(-50%,calc(-100% - 22px));z-index:3}
+.mn .gl-tamt{font-size:28px}
+.mn .gl-tbar{height:4px;border-radius:2px;background:#1E2230;margin-top:9px;overflow:hidden}
+.mn .gl-tbar b{display:block;height:100%;border-radius:2px}
+.mn .gl-legend{direction:var(--dir);z-index:2}
+.mn .gl-legend .gl-bar{width:170px}
+.mn .gl-ends{display:flex;justify-content:space-between;color:var(--mut2);font-size:11.5px}
+.mn .gl-ctrls{z-index:2}
+@media (max-width:640px){.mn .gl-legend{display:none}}
+/* phone: the map fills the screen above the tab bar */
+@media (max-width:640px){.mn .gl-stage{height:calc(100svh - 180px);min-height:380px;border-radius:16px}.mn .gl-ctrls{bottom:12px}}

@@ -1,0 +1,12 @@
+{
+  "name": "arnak-extra-banks",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Optional read-only Israeli bank and card provider tools for Claude Desktop.",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "israeli-bank-scrapers": "6.13.0",
+    "zod": "3.25.76"
+  }
+}

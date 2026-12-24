@@ -1,0 +1,237 @@
+{
+  "manifest_version": "0.3",
+  "name": "arnak-extra-banks",
+  "display_name": "Arnak Extra Banks",
+  "version": "0.1.0",
+  "description": "Optional read-only Israeli bank and card provider tools for Claude Desktop.",
+  "long_description": "Uses local Chrome and israeli-bank-scrapers. Fetching sends masked account numbers, balances and transaction details to Claude. Unofficial access may fail. Based on israeli-bank-mcp by Motti Bechhofer.",
+  "author": {
+    "name": "Arnak (built with Claude)"
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.js"
+      ],
+      "env": {
+        "CHROME_PATH": "${user_config.chrome_path}",
+        "PUPPETEER_SKIP_DOWNLOAD": "1",
+        "EXTRA_LEUMI_USERNAME": "${user_config.leumi_username}",
+        "EXTRA_LEUMI_PASSWORD": "${user_config.leumi_password}",
+        "EXTRA_MIZRAHI_USERNAME": "${user_config.mizrahi_username}",
+        "EXTRA_MIZRAHI_PASSWORD": "${user_config.mizrahi_password}",
+        "EXTRA_DISCOUNT_ID": "${user_config.discount_id}",
+        "EXTRA_DISCOUNT_PASSWORD": "${user_config.discount_password}",
+        "EXTRA_DISCOUNT_NUM": "${user_config.discount_num}",
+        "EXTRA_MERCANTILE_ID": "${user_config.mercantile_id}",
+        "EXTRA_MERCANTILE_PASSWORD": "${user_config.mercantile_password}",
+        "EXTRA_MERCANTILE_NUM": "${user_config.mercantile_num}",
+        "EXTRA_MAX_USERNAME": "${user_config.max_username}",
+        "EXTRA_MAX_PASSWORD": "${user_config.max_password}",
+        "EXTRA_VISACAL_USERNAME": "${user_config.visacal_username}",
+        "EXTRA_VISACAL_PASSWORD": "${user_config.visacal_password}",
+        "EXTRA_BEINLEUMI_USERNAME": "${user_config.beinleumi_username}",
+        "EXTRA_BEINLEUMI_PASSWORD": "${user_config.beinleumi_password}",
+        "EXTRA_OTSARHAHAYAL_USERNAME": "${user_config.otsarhahayal_username}",
+        "EXTRA_OTSARHAHAYAL_PASSWORD": "${user_config.otsarhahayal_password}",
+        "EXTRA_MASSAD_USERNAME": "${user_config.massad_username}",
+        "EXTRA_MASSAD_PASSWORD": "${user_config.massad_password}",
+        "EXTRA_YAHAV_USERNAME": "${user_config.yahav_username}",
+        "EXTRA_YAHAV_NATIONALID": "${user_config.yahav_nationalid}",
+        "EXTRA_YAHAV_PASSWORD": "${user_config.yahav_password}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "list-extra-accounts",
+      "description": "Shows which logins are filled in (never the logins themselves)."
+    },
+    {
+      "name": "fetch-extra-transactions",
+      "description": "Read transactions from one configured extra provider."
+    }
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32"
+    ],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  },
+  "user_config": {
+    "chrome_path": {
+      "type": "string",
+      "title": "Google Chrome location (optional)",
+      "description": "Leave empty: Chrome is found automatically on Mac and Windows",
+      "required": false
+    },
+    "leumi_username": {
+      "type": "string",
+      "title": "Bank Leumi username",
+      "description": "Website login field username for Bank Leumi. Leave blank if unused.",
+      "sensitive": true,
+      "required": false
+    },
+    "leumi_password": {
+      "type": "string",
+      "title": "Bank Leumi password",
+      "description": "Website login field password for Bank Leumi. Leave blank if unused.",
+      "sensitive": true,
+      "required": false
+    },
+    "mizrahi_username": {
+      "type": "string",
+      "title": "Mizrahi Bank username",
+      "description": "Website login field username for Mizrahi Bank. Leave blank if unused.",
+      "sensitive": true,
+      "required": false
+    },
+    "mizrahi_password": {
+      "type": "string",
+      "title": "Mizrahi Bank password",
+      "description": "Website login field password for Mizrahi Bank. Leave blank if unused.",
+      "sensitive": true,
+      "required": false
+    },
+    "discount_id": {
+      "type": "string",
+      "title": "Discount Bank id",
+      "description": "Website login field id for Discount Bank. Leave blank if unused.",
+      "sensitive": true,
+      "required": false
+    },
+    "discount_password": {
+      "type": "string",
+      "title": "Discount Bank password",
+      "description": "Website login field password for Discount Bank. Leave blank if unused.",
+      "sensitive": true,
+      "required": false
+    },
+    "discount_num": {
+      "type": "string",
+      "title": "Discount Bank num",
+      "description": "Website login field num for Discount Bank. Leave blank if unused.",
+      "sensitive": true,
+      "required": false
+    },
+    "mercantile_id": {
+      "type": "string",
+      "title": "Mercantile Bank id",
+      "description": "Website login field id for Mercantile Bank. Leave blank if unused.",
+      "sensitive": true,
+      "required": false
+    },
+    "mercantile_password": {
+      "type": "string",
+      "title": "Mercantile Bank password",
+      "description": "Website login field password for Mercantile Bank. Leave blank if unused.",
+      "sensitive": true,
+      "required": false
+    },
+    "mercantile_num": {
+      "type": "string",
+      "title": "Mercantile Bank num",
+      "description": "Website login field num for Mercantile Bank. Leave blank if unused.",
+      "sensitive": true,
+      "required": false
+    },
+    "max_username": {
+      "type": "string",
+      "title": "Max username",
+      "description": "Website login field username for Max. Leave blank if unused.",
+      "sensitive": true,
+      "required": false
+    },
+    "max_password": {
+      "type": "string",
+      "title": "Max password",
+      "description": "Website login field password for Max. Leave blank if unused.",
+      "sensitive": true,
+      "required": false
+    },
+    "visacal_username": {
+      "type": "string",
+      "title": "Visa Cal username",
+      "description": "Website login field username for Visa Cal. Leave blank if unused.",
+      "sensitive": true,
+      "required": false
+    },
+    "visacal_password": {
+      "type": "string",
+      "title": "Visa Cal password",
+      "description": "Website login field password for Visa Cal. Leave blank if unused.",
+      "sensitive": true,
+      "required": false
+    },
+    "beinleumi_username": {
+      "type": "string",
+      "title": "Beinleumi username",
+      "description": "Website login field username for Beinleumi. Leave blank if unused.",
+      "sensitive": true,
+      "required": false
+    },
+    "beinleumi_password": {
+      "type": "string",
+      "title": "Beinleumi password",
+      "description": "Website login field password for Beinleumi. Leave blank if unused.",
+      "sensitive": true,
+      "required": false
+    },
+    "otsarhahayal_username": {
+      "type": "string",
+      "title": "Otsar Hahayal username",
+      "description": "Website login field username for Otsar Hahayal. Leave blank if unused.",
+      "sensitive": true,
+      "required": false
+    },
+    "otsarhahayal_password": {
+      "type": "string",
+      "title": "Otsar Hahayal password",
+      "description": "Website login field password for Otsar Hahayal. Leave blank if unused.",
+      "sensitive": true,
+      "required": false
+    },
+    "massad_username": {
+      "type": "string",
+      "title": "Massad username",
+      "description": "Website login field username for Massad. Leave blank if unused.",
+      "sensitive": true,
+      "required": false
+    },
+    "massad_password": {
+      "type": "string",
+      "title": "Massad password",
+      "description": "Website login field password for Massad. Leave blank if unused.",
+      "sensitive": true,
+      "required": false
+    },
+    "yahav_username": {
+      "type": "string",
+      "title": "Bank Yahav username",
+      "description": "Website login field username for Bank Yahav. Leave blank if unused.",
+      "sensitive": true,
+      "required": false
+    },
+    "yahav_nationalid": {
+      "type": "string",
+      "title": "Bank Yahav nationalID",
+      "description": "Website login field nationalID for Bank Yahav. Leave blank if unused.",
+      "sensitive": true,
+      "required": false
+    },
+    "yahav_password": {
+      "type": "string",
+      "title": "Bank Yahav password",
+      "description": "Website login field password for Bank Yahav. Leave blank if unused.",
+      "sensitive": true,
+      "required": false
+    }
+  }
+}

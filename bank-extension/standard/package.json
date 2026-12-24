@@ -1,0 +1,12 @@
+{
+  "name": "arnak-bank",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Read-only Hapoalim and Isracard transactions for Claude, based on israeli-bank-mcp by Motti Bechhofer (reviewed and trimmed).",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "israeli-bank-scrapers": "6.13.0",
+    "zod": "3.25.76"
+  }
+}

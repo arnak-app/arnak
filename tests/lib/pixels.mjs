@@ -1,0 +1,6 @@
+// How different are two pictures? { n: pixels that differ at all, big: pixels that differ clearly, max: the largest difference in one colour, box: where }
+export async function pixels(page, a, b) {
+  return page.evaluate(async ([a, b]) => { const im = async (s) => createImageBitmap(await (await fetch('data:image/png;base64,' + s)).blob()), A = await im(a), B = await im(b); if (A.width !== B.width || A.height !== B.height) return { size: [A.width, A.height, B.width, B.height], n: 1e9, big: 1e9, max: 255 };
+    const px = (i) => { const c = new OffscreenCanvas(i.width, i.height), g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(i, 0, 0); return g.getImageData(0, 0, i.width, i.height).data; }, x = px(A), y = px(B); let n = 0, big = 0, max = 0, x0 = 1e9, y0 = 1e9, x1 = 0, y1 = 0;
+    for (let i = 0; i < x.length; i += 4) { const d = Math.max(Math.abs(x[i] - y[i]), Math.abs(x[i + 1] - y[i + 1]), Math.abs(x[i + 2] - y[i + 2])); if (d) { n++; if (d > 24) big++; if (d > max) max = d; const p = i / 4, X = p % A.width, Y = (p / A.width) | 0; if (X < x0) x0 = X; if (X > x1) x1 = X; if (Y < y0) y0 = Y; if (Y > y1) y1 = Y; } } return { n, big, max, box: [x0, y0, x1, y1], of: x.length / 4 }; }, [a.toString('base64'), b.toString('base64')]);
+}

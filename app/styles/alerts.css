@@ -1,0 +1,48 @@
+/* notifications: the window beside the bell (computer) and the same list inside the phone's sheet */
+.mn-alerts{position:absolute;z-index:50;width:min(372px,calc(100vw - 24px));display:flex;flex-direction:column;overflow:hidden;border-radius:18px;border:1px solid #313237;background:rgba(24,25,28,.95);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 18px 50px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.3);outline:0;
+  opacity:0;transform:translateY(-6px) scale(.96);pointer-events:none;transition:opacity 140ms var(--ease-out),transform 140ms var(--ease-out)}
+.mn-alerts[hidden]{display:none}
+.mn-alerts.on{opacity:1;transform:none;pointer-events:auto;transition-duration:200ms}
+.mn-alerts.pre,.mn-alerts.quick,.mn-alerts.pre .mn-al,.mn-alerts.quick .mn-al{transition:none}
+.mn-alerts .al{display:flex;flex-direction:column;min-height:0}
+.al-h{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;min-height:50px;padding-block:4px 4px;padding-inline:18px 8px}
+.al-h h2{margin:0;font-size:15px;font-weight:600;color:var(--fg)}
+.al-all,.al-f{border:0;background:none;color:var(--mut);font:inherit;font-size:13px;cursor:pointer;border-radius:10px;min-height:36px;padding:0 10px;touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:transform 160ms var(--ease-out),background-color 150ms ease,color 150ms ease,opacity 150ms ease}
+.al-all.off{opacity:0;pointer-events:none}
+.al-l{overflow-y:auto;overscroll-behavior:contain;min-height:0;scrollbar-width:thin;scrollbar-color:#3A3B40 transparent}
+.al-f{flex:none;border-top:1px solid var(--line);border-radius:0;min-height:42px;width:100%}.al-f[hidden]{display:none}
+.al-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mn-al{position:relative;display:flex;align-items:flex-start;border-top:1px solid var(--line);transition:background-color 150ms ease}
+.mn-al .hit{flex:1;min-width:0;display:flex;align-items:flex-start;gap:10px;padding-block:12px;padding-inline:20px 0;border:0;background:none;color:inherit;font:inherit;text-align:var(--start);cursor:default;touch-action:manipulation;position:relative}
+.mn-al.new .hit{cursor:pointer}
+.mn-al .dot{position:absolute;inset-inline-start:8px;top:24px;width:6px;height:6px;border-radius:50%;background:var(--acc);opacity:0;transition:opacity 160ms ease}
+.mn-al.new .dot{opacity:1}
+.mn-al .ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:14px;font-weight:700}
+.mn-al .ic.warn{background:#3A2A12;color:#F6A04D}.mn-al .ic.due{background:#3A1717;color:#FF8A80}.mn-al .ic.info{background:#1E2A3A;color:#7DB7FF}
+.mn-al .tx{flex:1;min-width:0;font-size:14px;font-weight:500;line-height:1.4;color:var(--fg2);overflow-wrap:anywhere;transition:color 160ms ease}
+.mn-al.new .tx{color:var(--fg)}
+.mn-al .tx small{display:block;margin-top:1px;font-size:12.5px;font-weight:400;color:var(--mut)}
+.mn-al .am{flex:none;font-size:14px;font-weight:600;line-height:1.4;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--fg)}
+.mn-al .rm{flex:none;width:32px;height:32px;margin-block:6px 0;margin-inline:2px 6px;border:0;border-radius:9px;background:none;color:var(--mut2);font:inherit;font-size:17px;line-height:1;cursor:pointer;display:grid;place-items:center;touch-action:manipulation;transition:transform 160ms var(--ease-out),background-color 150ms ease,color 150ms ease}
+.al-all:active,.al-f:active,.mn-al .rm:active{transform:scale(.97)}.mn-al.new:has(.hit:active){background:#26272B}
+@media(hover:hover) and (pointer:fine){.al-all:hover,.al-f:hover,.mn-al .rm:hover{background:#2A2B30;color:var(--fg)}.mn-al:hover{background:rgba(255,255,255,.035)}}
+.al-all:focus-visible,.al-f:focus-visible,.mn-al .hit:focus-visible,.mn-al .rm:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.al-e{display:grid;justify-items:center;gap:10px;padding:26px 28px 32px;border-top:1px solid var(--line);color:var(--mut);font-size:13.5px;line-height:1.5;text-align:center}.al-e p{margin:0;max-width:240px;text-wrap:balance}
+.al-bell{width:42px;height:42px;border-radius:50%;background:#222327;display:grid;place-items:center;color:var(--mut)}
+/* entrance: the window is the lead, the first rows follow within 300ms; the gaps shrink so it reads as one move. Only when it opens */
+.mn-alerts .mn-al{transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out),filter 200ms var(--ease-out),background-color 150ms ease}
+.mn-alerts.pre .mn-al{opacity:0;transform:translateX(calc(-12px*var(--x)));filter:blur(4px)}
+.mn-alerts .mn-al:nth-child(2){transition-delay:30ms,30ms,30ms,0s}.mn-alerts .mn-al:nth-child(3){transition-delay:55ms,55ms,55ms,0s}.mn-alerts .mn-al:nth-child(4){transition-delay:75ms,75ms,75ms,0s}.mn-alerts .mn-al:nth-child(5){transition-delay:90ms,90ms,90ms,0s}.mn-alerts .mn-al:nth-child(n+6){transition-delay:100ms,100ms,100ms,0s}
+/* everything was read but a payment is still late: a dot without a number */
+.mn-bell.late .bd:empty{display:block;min-width:0;width:11px;height:11px;padding:0;top:-3px;inset-inline-end:-3px;background:#FF6B6B}
+/* phone: inside the bottom sheet. The sheet is the one movement; the rows arrive with it */
+@media(max-width:640px){
+  .m3-sheet .al-h{padding-block:0 0;padding-inline:2px 40px;margin:6px 0 8px;min-height:44px}.m3-sheet .al-h h2{font-size:22px;font-weight:700}
+  .m3-sheet .al-all{font-size:14px;min-height:44px;color:var(--fg2)}.m3-sheet .al-l{background:#1A1B1E;border-radius:20px;overflow:hidden}.m3-sheet .al-l:empty{display:none}
+  .m3-sheet .mn-al:first-child{border-top:0}.m3-sheet .mn-al .hit{padding-block:14px 14px;padding-inline:22px 0;gap:12px;-webkit-tap-highlight-color:transparent}.m3-sheet .mn-al .dot{inset-inline-start:8px;top:31px;width:7px;height:7px}
+  .m3-sheet .mn-al .ic{width:40px;height:40px;font-size:17px}.m3-sheet .mn-al .tx{font-size:16px}.m3-sheet .mn-al .tx small{font-size:14px;margin-top:2px}.m3-sheet .mn-al .am{font-size:16px}
+  .m3-sheet .mn-al .rm{width:44px;height:44px;margin:4px 0 0;font-size:20px;-webkit-tap-highlight-color:transparent}
+  .m3-sheet .al-f{border:0;font-size:14px;min-height:44px;margin-top:8px}.m3-sheet .al-e{border:0;padding:30px 24px;font-size:15px;background:#1A1B1E;border-radius:20px}
+  .m3-more .m3-badge.late{min-width:0;width:10px;height:10px;padding:0;background:#FF6B6B}
+}
+.mn-privacy .mn-al small,.mn-privacy .mn-al .n{filter:blur(7px)}

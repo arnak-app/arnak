@@ -1,0 +1,80 @@
+/* ===== shadcn look (gear → עיצוב shadcn), desktop only. Arnak's own look is the default. ===== */
+.sc-crumb,.sc-title,.sc-user,.sc-sub{display:none}
+@media (min-width:861px){
+html.ui-sc,html.ui-sc body{background:#09090b}
+html.ui-sc .mn{--bg:#09090b;--app:#09090b;--main:#09090b;--card:#09090b;--card2:#18181b;--line:#27272a;--line2:#27272a;--fg:#fafafa;--fg2:#e4e4e7;--mut:#a1a1aa;--mut2:#a1a1aa;--acc:#2563eb;--acc2:#f59e0b;--ok:#4ade80;--okbg:transparent;--bad:#f87171;--badbg:transparent;
+  font-family:"Geist","Heebo",system-ui,sans-serif;padding:0}
+html.ui-sc .mn .n{letter-spacing:-.01em}
+html.ui-sc .mn-app{border:0;border-radius:0}
+/* sidebar */
+html.ui-sc .mn-side{background:#0c0c0e;border-inline-end:1px solid #27272a;max-width:248px;padding:12px}
+html.ui-sc .mn-brand{font-size:14px;font-weight:600;margin:0 0 12px;padding:8px;gap:10px}
+html.ui-sc .mn-brand .mn-lo{width:32px;height:32px;border-radius:8px}
+html.ui-sc .sc-bt{display:flex;flex-direction:column;line-height:1.25}
+html.ui-sc .sc-sub{display:block;font-size:12px;font-weight:400;color:#a1a1aa}
+html.ui-sc .mn-sh{font-size:12px;color:#a1a1aa;font-weight:500;margin:14px 8px 6px}
+html.ui-sc .mn-nav{min-height:36px;border-radius:8px;font-size:14px;color:#e4e4e7;padding:0 8px}
+html.ui-sc .mn-nav svg{width:16px;height:16px}
+@media (hover:hover) and (pointer:fine){html.ui-sc .mn-nav:hover{background:#18181b}}
+html.ui-sc .mn-nav.on{background:#27272a;color:#fafafa;font-weight:500}
+html.ui-sc .ak-navask{border-top:0;border-radius:8px;padding-top:0}
+html.ui-sc .ak-navask.on{background:#27272a}
+html.ui-sc .sc-user{display:flex;order:99;align-items:center;gap:10px;padding:10px 8px 4px;margin-top:8px;border-top:1px solid #27272a}
+html.ui-sc .sc-user .mn-av{width:32px;height:32px;border-radius:8px;overflow:hidden;flex:none}
+html.ui-sc .sc-user b{display:block;font-size:13px;font-weight:600}
+html.ui-sc .sc-user small{display:block;font-size:12px;color:#a1a1aa;direction:ltr;text-align:var(--start)}
+/* header bar */
+html.ui-sc .mn-main{padding:0 24px 24px}
+html.ui-sc .mn-main>.mn-hd{min-height:56px;padding:10px 24px;margin:0 -24px 20px;border-bottom:1px solid #27272a;gap:10px}
+html.ui-sc .mn-hd h1,html.ui-sc .mn-hd .mn-who{display:none}
+html.ui-sc .sc-crumb{display:flex;align-items:center;gap:8px;flex:1;font-size:14px;color:#a1a1aa}
+html.ui-sc .sc-crumb b{color:#fafafa;font-weight:500}
+html.ui-sc .sc-title{display:block;margin:0 0 16px}
+html.ui-sc .sc-title h2{margin:0;font-size:24px;font-weight:600;letter-spacing:-.02em}
+html.ui-sc .mn-bell{width:36px;height:36px;border-radius:8px;background:transparent;border-color:#27272a}
+@media (hover:hover) and (pointer:fine){html.ui-sc .mn-bell:hover{background:#18181b}}
+html.ui-sc .mn-bell .bd{background:#ef4444;border-color:#09090b}
+html.ui-sc .mn-tag,html.ui-sc .mn-tag.mn-pick,html.ui-sc .mn-sel{border-radius:8px;background-color:transparent;border-color:#27272a;min-height:36px}
+html.ui-sc .ak-install{border-radius:8px}
+/* cards */
+html.ui-sc .mn-card{background:#09090b;border:1px solid #27272a;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+html.ui-sc .mn-ct{color:#fafafa;font-size:14px;font-weight:500}
+html.ui-sc .mn-g,html.ui-sc .mn-g4{gap:16px}
+/* buttons, tabs, badges */
+html.ui-sc .mn-btn{border-radius:8px;border-color:#27272a;background:transparent;font-weight:500}
+@media (hover:hover) and (pointer:fine){html.ui-sc .mn-btn:hover{background:#18181b}}
+html.ui-sc .mn-btn.pri{background:#fafafa;border-color:#fafafa;color:#18181b}
+html.ui-sc .mn-seg{background:#27272a;border-radius:10px;padding:3px;gap:2px}
+html.ui-sc .mn-seg button{border-radius:7px;min-height:28px;color:#a1a1aa;font-weight:500}
+html.ui-sc .mn-seg button.on{background:#09090b;color:#fafafa;box-shadow:0 1px 2px rgba(0,0,0,.4)}
+html.ui-sc .mn-chip{background:transparent!important;border:1px solid #27272a;border-radius:6px;font-weight:500}
+html.ui-sc .mn-chip.flat{color:#a1a1aa}
+html.ui-sc .mn-pill{background:transparent!important;border:1px solid #27272a;border-radius:6px}
+/* tables: no filled header, thin lines */
+html.ui-sc .mn-t th{background:transparent;border-bottom:1px solid #27272a;border-radius:0!important;color:#a1a1aa;font-size:13px}
+html.ui-sc .mn-t td{border-bottom-color:#27272a}
+@media (hover:hover) and (pointer:fine){html.ui-sc .mn-t tr:hover td{background:rgba(255,255,255,.02)}}
+html.ui-sc .mn.fit #assets th,html.ui-sc .mn.fit #purchases th,html.ui-sc .mn.fit #ycattx th{background:#09090b}
+/* Excellence chart: shadcn chart colors, ranges as a grid */
+html.ui-sc #portfolio .mn-pl path[stroke="#EE5F1E"]{stroke:#2563eb}
+html.ui-sc .pf-ranges{border-top:1px solid #27272a;gap:0;margin:8px -18px -16px;padding:0}
+html.ui-sc .pf-rg{border-radius:0;border-inline-end:1px solid #27272a;background:transparent}
+html.ui-sc .pf-rg:last-child{border-inline-end:0}
+html.ui-sc .pf-rg.on{background:rgba(255,255,255,.03)}
+html.ui-sc .mn-tip{background:#09090b;border:1px solid #27272a;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+/* portfolio split: shadcn chart palette */
+html.ui-sc .mn-split i[style*="rgb(238, 95, 30)"]{background:#f59e0b!important}
+html.ui-sc .mn-split i[style*="rgb(247, 169, 137)"]{background:#2563eb!important}
+html.ui-sc .mn-split i[style*="rgb(91, 141, 239)"]{background:#a855f7!important}
+html.ui-sc .mn-split i[style*="rgb(74, 75, 80)"]{background:#52525b!important}
+/* summary: worth mix and cash-flow bars in the same palette */
+html.ui-sc .sv-mix i[style*="rgb(174, 62, 246)"]{background:#2563eb!important}
+html.ui-sc .sv-mix i[style*="rgb(79, 163, 255)"]{background:#a855f7!important}
+html.ui-sc .sv-mixl .sv-sw[style*="rgb(174, 62, 246)"]{background:#2563eb!important}
+html.ui-sc .sv-mixl .sv-sw[style*="rgb(79, 163, 255)"]{background:#a855f7!important}
+/* watchlist rows and the gear menu */
+html.ui-sc .wl-r.sel{background:#18181b}
+html.ui-sc .wl-menu{background:#09090b;border-color:#27272a;border-radius:10px}
+html.ui-sc .mn-sheet-panel{background:#09090b}
+}
+@media (min-width:861px){html.ui-sc .ak-navask{margin-top:0}html.ui-sc .sc-user{margin-top:auto}}

@@ -1,0 +1,12 @@
+// One picture per page: English beside Hebrew, computer above phone. node tests/lib/sheets.mjs <out folder> [fixture]
+import fs from 'node:fs'; import path from 'node:path'; import { build, ROOT } from './build.mjs'; import { chromium, openPage } from './browser.mjs'; import { go, PAGES } from './crawl.mjs';
+const [out, fx = 'mixed'] = process.argv.slice(2); fs.mkdirSync(out, { recursive: true }); const b = await chromium.launch(), S = {}, NAME = { summary: 'Summary', bank: 'Bank', stocks: 'Investments', year: 'This year', globe: 'Map', subs: 'Subscriptions', ins: 'Insurance', pension: 'Pension' };
+await Promise.all([['en', false], ['he', false], ['en', true], ['he', true]].map(async ([lang, phone]) => {
+  const d = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'fixtures', fx + '.json'), 'utf8')); d.me = { region: { language: lang } };
+  const { page: p, ctx } = await openPage(b, build(path.join(ROOT, 'app'), fx, 'sheet-' + lang + phone, d), { phone });
+  for (const id of PAGES) { if (phone && !(await p.evaluate((id) => window.ArnakModules.onPhone(id), id))) continue; await go(p, id, phone); await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(id === 'globe' ? 2200 : 1300); S[id + lang + phone] = (await p.screenshot({ animations: 'disabled' })).toString('base64'); }
+  await ctx.close();
+}));
+const c = await b.newContext({ viewport: { width: 1960, height: 900 } }), p = await c.newPage(), img = (k, w) => (S[k] ? `<img src="data:image/png;base64,${S[k]}" style="width:${w}px;border-radius:14px;border:1px solid #333">` : `<div style="width:${w}px;height:${Math.round(w * 2.164)}px;border-radius:14px;border:1px dashed #444;display:grid;place-items:center;color:#999;font-size:18px">Computer only</div>`);
+for (const id of PAGES) { await p.setContent(`<body style="margin:0;background:#000;color:#eee;font:600 22px system-ui;padding:28px"><h1 style="font-size:32px;margin:0 0 20px">${NAME[id]}</h1><div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;justify-items:center">${['English', 'Hebrew'].map((t) => `<div>${t}</div>`).join('')}${['en', 'he'].map((l) => img(id + l + 'false', 920)).join('')}${['en', 'he'].map((l) => img(id + l + 'true', 390)).join('')}</div>`); await p.waitForTimeout(200); await p.screenshot({ path: path.join(out, String(PAGES.indexOf(id) + 1) + '-' + id + '.png'), fullPage: true }); }
+await b.close(); console.log('done');

@@ -1,0 +1,58 @@
+{
+  "today": "2026-12-21",
+  "prices_from": "2026-12-18",
+  "person": "Riley Bennett",
+  "net_worth": 177121.24,
+  "parts": {
+    "bank": 35355.75,
+    "investments": 55034.47,
+    "retirement": 86731.02
+  },
+  "checking": 11218.37,
+  "savings": 24137.38,
+  "accounts_usd": {
+    "northway-individual": 46795.13,
+    "northway-roth": 22747.91,
+    "keystone-401k": 63983.11,
+    "harbourline-uk": 8239.34
+  },
+  "december_2026": {
+    "spending": 4289.63,
+    "purchases": 1719.32,
+    "income": 5672.84
+  },
+  "november_2026": {
+    "spending": 3974.9,
+    "income": 6772.84
+  },
+  "year_2026": {
+    "purchases": 21015.58,
+    "spending": 51579.08,
+    "income": 76713.08,
+    "by_category": {
+      "Food & Drinks": 6371.77,
+      "Travel": 3195.62,
+      "Bills": 3042,
+      "Going out": 2270.64,
+      "Transport": 1891.73,
+      "Shopping": 1733.84,
+      "Subscriptions": 1580.51,
+      "Hobbies": 503.46,
+      "Health": 241.01,
+      "Studies": 185
+    }
+  },
+  "subscriptions_a_month": 133.79,
+  "insurance_a_month": 164.9,
+  "counts": {
+    "purchases": 843,
+    "bank_movements": 224,
+    "investment_movements": 316,
+    "holdings": 10
+  },
+  "lowest_bank_balance": [
+    1821.85,
+    "2025-01-18"
+  ],
+  "opening_bank_balance": 4958.36
+}

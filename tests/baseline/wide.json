@@ -1,0 +1,1995 @@
+{
+ "cash": {
+  "status": "ok",
+  "data": [
+   {
+    "month": "2026-01",
+    "label": "ינואר 2026",
+    "income": 7200,
+    "expense": 2746.42,
+    "saving": null,
+    "known": false
+   },
+   {
+    "month": "2026-02",
+    "label": "פברואר 2026",
+    "income": 7200,
+    "expense": 2523.71,
+    "saving": 4676.29,
+    "known": true
+   },
+   {
+    "month": "2026-03",
+    "label": "מרץ 2026",
+    "income": 7200,
+    "expense": 2558.42,
+    "saving": 4641.58,
+    "known": true
+   },
+   {
+    "month": "2026-04",
+    "label": "אפריל 2026",
+    "income": 7200,
+    "expense": 2423.78,
+    "saving": 4776.22,
+    "known": true
+   },
+   {
+    "month": "2026-05",
+    "label": "מאי 2026",
+    "income": 7200,
+    "expense": 2473.61,
+    "saving": 4726.39,
+    "known": true
+   },
+   {
+    "month": "2026-06",
+    "label": "יוני 2026",
+    "income": 7200,
+    "expense": 2445.9,
+    "saving": 4754.1,
+    "known": true
+   },
+   {
+    "month": "2026-07",
+    "label": "יולי 2026",
+    "income": 7200,
+    "expense": 2373.48,
+    "saving": 4826.52,
+    "known": true
+   },
+   {
+    "month": "2026-08",
+    "label": "אוגוסט 2026",
+    "income": 7200,
+    "expense": 3839.4,
+    "saving": 3360.6,
+    "known": true
+   },
+   {
+    "month": "2026-09",
+    "label": "ספטמבר 2026",
+    "income": 8380,
+    "expense": 2733.84,
+    "saving": 5646.16,
+    "known": true
+   },
+   {
+    "month": "2026-10",
+    "label": "אוקטובר 2026",
+    "income": 7200,
+    "expense": 2504.72,
+    "saving": 4695.28,
+    "known": true
+   },
+   {
+    "month": "2026-11",
+    "label": "נובמבר 2026",
+    "income": 7200,
+    "expense": 2655.45,
+    "saving": 4544.55,
+    "known": true
+   },
+   {
+    "month": "2026-12",
+    "label": "דצמבר 2026",
+    "income": 7200,
+    "expense": 3470.13,
+    "saving": 3729.87,
+    "known": true
+   }
+  ]
+ },
+ "cash_sum": {
+  "status": "ok",
+  "data": [
+   {
+    "income": 87580,
+    "expense": 32748.86,
+    "saving": 50377.56,
+    "months": 11
+   }
+  ]
+ },
+ "spend_now": {
+  "status": "ok",
+  "data": [
+   {
+    "month": "2026-12",
+    "spent": 3470.13,
+    "prev": 2655.45,
+    "change": 0.306795
+   }
+  ]
+ },
+ "spend_cats": {
+  "status": "ok",
+  "data": [
+   {
+    "category": "אוכל ושתייה",
+    "amount": 2122.27,
+    "share": 0.645434
+   },
+   {
+    "category": "תחבורה",
+    "amount": 425.1,
+    "share": 0.129283
+   },
+   {
+    "category": "השאר",
+    "amount": 740.76,
+    "share": 0.225283
+   }
+  ]
+ },
+ "earn_now": {
+  "status": "ok",
+  "data": [
+   {
+    "total": 7200,
+    "count": 1
+   }
+  ]
+ },
+ "income_now": {
+  "status": "ok",
+  "data": [
+   {
+    "row": 13,
+    "date": "2026-12-10",
+    "from": "Demo Startup Ltd",
+    "amount": 7200,
+    "type": "Salary",
+    "note": "משכורת"
+   }
+  ]
+ },
+ "earn_days": {
+  "status": "ok",
+  "data": [
+   {
+    "day": 1,
+    "cum": 0,
+    "amount": 0,
+    "from": ""
+   },
+   {
+    "day": 10,
+    "cum": 7200,
+    "amount": 7200,
+    "from": "Demo Startup Ltd"
+   }
+  ]
+ },
+ "bills": {
+  "status": "ok",
+  "data": [
+   {
+    "service": "Spotify",
+    "price": 23.9,
+    "billing": "Monthly",
+    "next_renewal": "2026-12-28",
+    "per_month": 23.9,
+    "status": "Active"
+   },
+   {
+    "service": "Netflix",
+    "price": 64.9,
+    "billing": "Monthly",
+    "next_renewal": "2027-01-03",
+    "per_month": 64.9,
+    "status": "Active"
+   },
+   {
+    "service": "Photo editor",
+    "price": 420,
+    "billing": "Yearly",
+    "next_renewal": "2027-05-02",
+    "per_month": 35,
+    "status": "Active"
+   }
+  ]
+ },
+ "recent": {
+  "status": "ok",
+  "data": [
+   {
+    "row": 330,
+    "date": "2026-12-20",
+    "merchant": "Aroma",
+    "what": "Cafe",
+    "amount": 51.41,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 329,
+    "date": "2026-12-20",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 76.76,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 328,
+    "date": "2026-12-19",
+    "merchant": "Bit",
+    "what": "Transfer",
+    "amount": 122.73,
+    "category": "Other",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 327,
+    "date": "2026-12-19",
+    "merchant": "Yes Planet",
+    "what": "Cinema",
+    "amount": 86.27,
+    "category": "Going out",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 326,
+    "date": "2026-12-19",
+    "merchant": "Paz Yellow",
+    "what": "Fuel",
+    "amount": 160.45,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 325,
+    "date": "2026-12-19",
+    "merchant": "AliExpress",
+    "what": "Online order",
+    "amount": 40.28,
+    "category": "Shopping",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 324,
+    "date": "2026-12-19",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 83.04,
+    "category": "Food & Drinks",
+    "card": "1111",
+    "flag": ""
+   }
+  ]
+ },
+ "bank_now": {
+  "status": "ok",
+  "data": [
+   {
+    "balance": 12480,
+    "at": "2026-12-19 11:42",
+    "note": "hapoalim ✓ · isracard ✓"
+   }
+  ]
+ },
+ "bank_moves": {
+  "status": "ok",
+  "data": [
+   {
+    "row": 7,
+    "date": "2026-12-16",
+    "time": "",
+    "what": "העברה לאקסלנס",
+    "amount": 5000,
+    "dir": "Out",
+    "balance": null,
+    "source": "Hapoalim (bank check)",
+    "note": "funds an investment deposit"
+   },
+   {
+    "row": 6,
+    "date": "2026-12-15",
+    "time": "",
+    "what": "הוראת קבע – ביטוח רכב",
+    "amount": 182,
+    "dir": "Out",
+    "balance": null,
+    "source": "Hapoalim (bank check)",
+    "note": "standing order"
+   },
+   {
+    "row": 5,
+    "date": "2026-12-10",
+    "time": "",
+    "what": "משכורת",
+    "amount": 7200,
+    "dir": "In",
+    "balance": null,
+    "source": "Hapoalim (bank check)",
+    "note": ""
+   },
+   {
+    "row": 4,
+    "date": "2026-12-02",
+    "time": "",
+    "what": "ישראכרט – חיוב כרטיס",
+    "amount": 3912.4,
+    "dir": "Out",
+    "balance": null,
+    "source": "Hapoalim (bank check)",
+    "note": "card bill"
+   },
+   {
+    "row": 9,
+    "date": "2026-11-15",
+    "time": "",
+    "what": "הוראת קבע – ביטוח רכב",
+    "amount": 182,
+    "dir": "Out",
+    "balance": null,
+    "source": "Hapoalim (bank check)",
+    "note": "standing order"
+   },
+   {
+    "row": 8,
+    "date": "2026-11-03",
+    "time": "",
+    "what": "שכר לימוד – tuition",
+    "amount": 9000,
+    "dir": "Out",
+    "balance": null,
+    "source": "Hapoalim (bank check)",
+    "note": "tuition"
+   }
+  ]
+ },
+ "portfolio": {
+  "status": "ok",
+  "data": [
+   {
+    "open": [
+     {
+      "key": "mike",
+      "symbol": "MIKE",
+      "code": "9112",
+      "name": "MIKE",
+      "company": "Mike Holdings",
+      "sub": "Mike Holdings · NYSE",
+      "type": "קרן סל",
+      "price": 310.2,
+      "cur": "$",
+      "currency": "USD",
+      "priceFrom": "live",
+      "priceAt": null,
+      "proxy": "",
+      "google": "NYSE:MIKE",
+      "day": 0.008584,
+      "units": 22,
+      "value": 22520.52,
+      "cost": 16456,
+      "pl": 6064.52,
+      "pl_pct": 0.368529,
+      "native": 4840,
+      "avg": 220,
+      "stop": null,
+      "realized": 0,
+      "realizedIls": 0,
+      "dividends": 0,
+      "fees": 0,
+      "converted": false,
+      "hist": true,
+      "first": "2026-06-05",
+      "open": true,
+      "sure": true,
+      "color": "#EE5F1E",
+      "excellence": true,
+      "yearly": null
+     },
+     {
+      "key": "lima",
+      "symbol": "LIMA",
+      "code": "9111",
+      "name": "LIMA",
+      "company": "Lima Holdings",
+      "sub": "Lima Holdings · NYSE",
+      "type": "מניה",
+      "price": 285.6,
+      "cur": "$",
+      "currency": "USD",
+      "priceFrom": "live",
+      "priceAt": null,
+      "proxy": "",
+      "google": "NYSE:LIMA",
+      "day": 0.008715,
+      "units": 21,
+      "value": 19792.08,
+      "cost": 14994,
+      "pl": 4798.08,
+      "pl_pct": 0.32,
+      "native": 4410,
+      "avg": 210,
+      "stop": null,
+      "realized": 0,
+      "realizedIls": 0,
+      "dividends": 0,
+      "fees": 0,
+      "converted": false,
+      "hist": true,
+      "first": "2026-06-04",
+      "open": true,
+      "sure": true,
+      "color": "#F7A989",
+      "excellence": true,
+      "yearly": null
+     },
+     {
+      "key": "kilo",
+      "symbol": "KILO",
+      "code": "9110",
+      "name": "KILO",
+      "company": "Kilo Holdings",
+      "sub": "Kilo Holdings · NYSE",
+      "type": "מניה",
+      "price": 262,
+      "cur": "$",
+      "currency": "USD",
+      "priceFrom": "live",
+      "priceAt": null,
+      "proxy": "",
+      "google": "NYSE:KILO",
+      "day": 0.008856,
+      "units": 20,
+      "value": 17292,
+      "cost": 13600,
+      "pl": 3692,
+      "pl_pct": 0.271471,
+      "native": 4000,
+      "avg": 200,
+      "stop": null,
+      "realized": 0,
+      "realizedIls": 0,
+      "dividends": 0,
+      "fees": 0,
+      "converted": false,
+      "hist": true,
+      "first": "2026-06-03",
+      "open": true,
+      "sure": true,
+      "color": "#5B8DEF",
+      "excellence": true,
+      "yearly": null
+     },
+     {
+      "key": "juli",
+      "symbol": "JULI",
+      "code": "9109",
+      "name": "JULI",
+      "company": "Juli Holdings",
+      "sub": "Juli Holdings · NYSE",
+      "type": "קרן סל",
+      "price": 239.4,
+      "cur": "$",
+      "currency": "USD",
+      "priceFrom": "live",
+      "priceAt": null,
+      "proxy": "",
+      "google": "NYSE:JULI",
+      "day": 0.009009,
+      "units": 19,
+      "value": 15010.38,
+      "cost": 12274,
+      "pl": 2736.38,
+      "pl_pct": 0.222941,
+      "native": 3610,
+      "avg": 190,
+      "stop": null,
+      "realized": 0,
+      "realizedIls": 0,
+      "dividends": 0,
+      "fees": 0,
+      "converted": false,
+      "hist": true,
+      "first": "2026-06-07",
+      "open": true,
+      "sure": true,
+      "color": "#3DBE9B",
+      "excellence": true,
+      "yearly": null
+     },
+     {
+      "key": "indi",
+      "symbol": "INDI",
+      "code": "9108",
+      "name": "INDI",
+      "company": "Indi Holdings",
+      "sub": "Indi Holdings · NYSE",
+      "type": "מניה",
+      "price": 217.8,
+      "cur": "$",
+      "currency": "USD",
+      "priceFrom": "live",
+      "priceAt": null,
+      "proxy": "",
+      "google": "NYSE:INDI",
+      "day": 0.009174,
+      "units": 18,
+      "value": 12937.32,
+      "cost": 11016,
+      "pl": 1921.32,
+      "pl_pct": 0.174412,
+      "native": 3240,
+      "avg": 180,
+      "stop": null,
+      "realized": 0,
+      "realizedIls": 0,
+      "dividends": 0,
+      "fees": 0,
+      "converted": false,
+      "hist": true,
+      "first": "2026-06-06",
+      "open": true,
+      "sure": true,
+      "color": "#B983FF",
+      "excellence": true,
+      "yearly": null
+     },
+     {
+      "key": "hotl",
+      "symbol": "HOTL",
+      "code": "9107",
+      "name": "HOTL",
+      "company": "Hotl Holdings",
+      "sub": "Hotl Holdings · NYSE",
+      "type": "מניה",
+      "price": 197.2,
+      "cur": "$",
+      "currency": "USD",
+      "priceFrom": "live",
+      "priceAt": null,
+      "proxy": "",
+      "google": "NYSE:HOTL",
+      "day": 0.009354,
+      "units": 17,
+      "value": 11062.92,
+      "cost": 9826,
+      "pl": 1236.92,
+      "pl_pct": 0.125882,
+      "native": 2890,
+      "avg": 170,
+      "stop": null,
+      "realized": 0,
+      "realizedIls": 0,
+      "dividends": 0,
+      "fees": 0,
+      "converted": false,
+      "hist": true,
+      "first": "2026-06-05",
+      "open": true,
+      "sure": true,
+      "color": "#F2C14E",
+      "excellence": true,
+      "yearly": null
+     },
+     {
+      "key": "golf",
+      "symbol": "GOLF",
+      "code": "9106",
+      "name": "GOLF",
+      "company": "Golf Holdings",
+      "sub": "Golf Holdings · NYSE",
+      "type": "קרן סל",
+      "price": 177.6,
+      "cur": "$",
+      "currency": "USD",
+      "priceFrom": "live",
+      "priceAt": null,
+      "proxy": "",
+      "google": "NYSE:GOLF",
+      "day": 0.00955,
+      "units": 16,
+      "value": 9377.28,
+      "cost": 8704,
+      "pl": 673.28,
+      "pl_pct": 0.077353,
+      "native": 2560,
+      "avg": 160,
+      "stop": null,
+      "realized": 0,
+      "realizedIls": 0,
+      "dividends": 0,
+      "fees": 0,
+      "converted": false,
+      "hist": true,
+      "first": "2026-06-04",
+      "open": true,
+      "sure": true,
+      "color": "#E5678F",
+      "excellence": true,
+      "yearly": null
+     },
+     {
+      "key": "fxtr",
+      "symbol": "FXTR",
+      "code": "9105",
+      "name": "FXTR",
+      "company": "Fxtr Holdings",
+      "sub": "Fxtr Holdings · NYSE",
+      "type": "מניה",
+      "price": 159,
+      "cur": "$",
+      "currency": "USD",
+      "priceFrom": "live",
+      "priceAt": null,
+      "proxy": "",
+      "google": "NYSE:FXTR",
+      "day": 0.009764,
+      "units": 15,
+      "value": 7870.5,
+      "cost": 7650,
+      "pl": 220.5,
+      "pl_pct": 0.028824,
+      "native": 2250,
+      "avg": 150,
+      "stop": null,
+      "realized": 0,
+      "realizedIls": 0,
+      "dividends": 0,
+      "fees": 0,
+      "converted": false,
+      "hist": true,
+      "first": "2026-06-03",
+      "open": true,
+      "sure": true,
+      "color": "#7CC4F8",
+      "excellence": true,
+      "yearly": null
+     },
+     {
+      "key": "echo",
+      "symbol": "ECHO",
+      "code": "9104",
+      "name": "ECHO",
+      "company": "Echo Holdings",
+      "sub": "Echo Holdings · NYSE",
+      "type": "מניה",
+      "price": 141.4,
+      "cur": "$",
+      "currency": "USD",
+      "priceFrom": "live",
+      "priceAt": null,
+      "proxy": "",
+      "google": "NYSE:ECHO",
+      "day": 0.01,
+      "units": 14,
+      "value": 6532.68,
+      "cost": 6664,
+      "pl": -131.32,
+      "pl_pct": -0.019706,
+      "native": 1960,
+      "avg": 140,
+      "stop": null,
+      "realized": 0,
+      "realizedIls": 0,
+      "dividends": 0,
+      "fees": 0,
+      "converted": false,
+      "hist": true,
+      "first": "2026-06-07",
+      "open": true,
+      "sure": true,
+      "color": "#9AD17B",
+      "excellence": true,
+      "yearly": null
+     },
+     {
+      "key": "dlta",
+      "symbol": "DLTA",
+      "code": "9103",
+      "name": "DLTA",
+      "company": "Dlta Holdings",
+      "sub": "Dlta Holdings · NYSE",
+      "type": "קרן סל",
+      "price": 124.8,
+      "cur": "$",
+      "currency": "USD",
+      "priceFrom": "live",
+      "priceAt": null,
+      "proxy": "",
+      "google": "NYSE:DLTA",
+      "day": 0.01026,
+      "units": 13,
+      "value": 5353.92,
+      "cost": 5746,
+      "pl": -392.08,
+      "pl_pct": -0.068235,
+      "native": 1690,
+      "avg": 130,
+      "stop": null,
+      "realized": 0,
+      "realizedIls": 0,
+      "dividends": 0,
+      "fees": 0,
+      "converted": false,
+      "hist": true,
+      "first": "2026-06-06",
+      "open": true,
+      "sure": true,
+      "color": "#C98B5B",
+      "excellence": true,
+      "yearly": null
+     },
+     {
+      "key": "chrl",
+      "symbol": "CHRL",
+      "code": "9102",
+      "name": "CHRL",
+      "company": "Chrl Holdings",
+      "sub": "Chrl Holdings · NYSE",
+      "type": "מניה",
+      "price": 109.2,
+      "cur": "$",
+      "currency": "USD",
+      "priceFrom": "live",
+      "priceAt": null,
+      "proxy": "",
+      "google": "NYSE:CHRL",
+      "day": 0.01055,
+      "units": 12,
+      "value": 4324.32,
+      "cost": 4896,
+      "pl": -571.68,
+      "pl_pct": -0.116765,
+      "native": 1440,
+      "avg": 120,
+      "stop": null,
+      "realized": 0,
+      "realizedIls": 0,
+      "dividends": 0,
+      "fees": 0,
+      "converted": false,
+      "hist": true,
+      "first": "2026-06-05",
+      "open": true,
+      "sure": true,
+      "color": "#8F8CF2",
+      "excellence": true,
+      "yearly": null
+     },
+     {
+      "key": "brvo",
+      "symbol": "BRVO",
+      "code": "9101",
+      "name": "BRVO",
+      "company": "Brvo Holdings",
+      "sub": "Brvo Holdings · NYSE",
+      "type": "מניה",
+      "price": 94.6,
+      "cur": "$",
+      "currency": "USD",
+      "priceFrom": "live",
+      "priceAt": null,
+      "proxy": "",
+      "google": "NYSE:BRVO",
+      "day": 0.010873,
+      "units": 11,
+      "value": 3433.98,
+      "cost": 4114,
+      "pl": -680.02,
+      "pl_pct": -0.165294,
+      "native": 1210,
+      "avg": 110,
+      "stop": null,
+      "realized": 0,
+      "realizedIls": 0,
+      "dividends": 0,
+      "fees": 0,
+      "converted": false,
+      "hist": true,
+      "first": "2026-06-04",
+      "open": true,
+      "sure": true,
+      "color": "#D9A6E8",
+      "excellence": true,
+      "yearly": null
+     },
+     {
+      "key": "alfa",
+      "symbol": "ALFA",
+      "code": "9100",
+      "name": "ALFA",
+      "company": "Alfa Holdings",
+      "sub": "Alfa Holdings · NYSE",
+      "type": "קרן סל",
+      "price": 81,
+      "cur": "$",
+      "currency": "USD",
+      "priceFrom": "live",
+      "priceAt": null,
+      "proxy": "",
+      "google": "NYSE:ALFA",
+      "day": 0.011236,
+      "units": 10,
+      "value": 2673,
+      "cost": 3400,
+      "pl": -727,
+      "pl_pct": -0.213824,
+      "native": 1000,
+      "avg": 100,
+      "stop": null,
+      "realized": 0,
+      "realizedIls": 0,
+      "dividends": 0,
+      "fees": 0,
+      "converted": false,
+      "hist": true,
+      "first": "2026-06-03",
+      "open": true,
+      "sure": true,
+      "color": "#4FB3BF",
+      "excellence": true,
+      "yearly": null
+     },
+     {
+      "key": "cash",
+      "name": "CASH",
+      "sub": "Statement cash",
+      "type": "מזומן בתיק",
+      "price": null,
+      "cur": "",
+      "day": null,
+      "value": 94000,
+      "cost": 94000,
+      "pl": 0,
+      "pl_pct": 0,
+      "cash": true,
+      "open": true,
+      "color": "#4A4B50",
+      "excellence": true,
+      "yearly": null
+     }
+    ],
+    "closed": [],
+    "dust": [],
+    "issues": [],
+    "missing": [],
+    "rates": {
+     "ILS": 1,
+     "USD": 3.3
+    },
+    "statement": null
+   }
+  ]
+ },
+ "holdings": {
+  "status": "ok",
+  "data": [
+   {
+    "key": "mike",
+    "name": "MIKE",
+    "sub": "Mike Holdings · NYSE",
+    "type": "קרן סל",
+    "price": 310.2,
+    "cur": "$",
+    "day": 0.008584,
+    "value": 22520.52,
+    "cost": 16456,
+    "pl": 6064.52,
+    "pl_pct": 0.368529,
+    "yearly": null,
+    "excellence": true,
+    "kind": "main",
+    "cash": false,
+    "color": "#EE5F1E",
+    "symbol": "MIKE",
+    "at": null,
+    "weight": 0.073799
+   },
+   {
+    "key": "lima",
+    "name": "LIMA",
+    "sub": "Lima Holdings · NYSE",
+    "type": "מניה",
+    "price": 285.6,
+    "cur": "$",
+    "day": 0.008715,
+    "value": 19792.08,
+    "cost": 14994,
+    "pl": 4798.08,
+    "pl_pct": 0.32,
+    "yearly": null,
+    "excellence": true,
+    "kind": "main",
+    "cash": false,
+    "color": "#F7A989",
+    "symbol": "LIMA",
+    "at": null,
+    "weight": 0.064858
+   },
+   {
+    "key": "kilo",
+    "name": "KILO",
+    "sub": "Kilo Holdings · NYSE",
+    "type": "מניה",
+    "price": 262,
+    "cur": "$",
+    "day": 0.008856,
+    "value": 17292,
+    "cost": 13600,
+    "pl": 3692,
+    "pl_pct": 0.271471,
+    "yearly": null,
+    "excellence": true,
+    "kind": "main",
+    "cash": false,
+    "color": "#5B8DEF",
+    "symbol": "KILO",
+    "at": null,
+    "weight": 0.056665
+   },
+   {
+    "key": "juli",
+    "name": "JULI",
+    "sub": "Juli Holdings · NYSE",
+    "type": "קרן סל",
+    "price": 239.4,
+    "cur": "$",
+    "day": 0.009009,
+    "value": 15010.38,
+    "cost": 12274,
+    "pl": 2736.38,
+    "pl_pct": 0.222941,
+    "yearly": null,
+    "excellence": true,
+    "kind": "main",
+    "cash": false,
+    "color": "#3DBE9B",
+    "symbol": "JULI",
+    "at": null,
+    "weight": 0.049188
+   },
+   {
+    "key": "indi",
+    "name": "INDI",
+    "sub": "Indi Holdings · NYSE",
+    "type": "מניה",
+    "price": 217.8,
+    "cur": "$",
+    "day": 0.009174,
+    "value": 12937.32,
+    "cost": 11016,
+    "pl": 1921.32,
+    "pl_pct": 0.174412,
+    "yearly": null,
+    "excellence": true,
+    "kind": "main",
+    "cash": false,
+    "color": "#B983FF",
+    "symbol": "INDI",
+    "at": null,
+    "weight": 0.042395
+   },
+   {
+    "key": "hotl",
+    "name": "HOTL",
+    "sub": "Hotl Holdings · NYSE",
+    "type": "מניה",
+    "price": 197.2,
+    "cur": "$",
+    "day": 0.009354,
+    "value": 11062.92,
+    "cost": 9826,
+    "pl": 1236.92,
+    "pl_pct": 0.125882,
+    "yearly": null,
+    "excellence": true,
+    "kind": "main",
+    "cash": false,
+    "color": "#F2C14E",
+    "symbol": "HOTL",
+    "at": null,
+    "weight": 0.036253
+   },
+   {
+    "key": "golf",
+    "name": "GOLF",
+    "sub": "Golf Holdings · NYSE",
+    "type": "קרן סל",
+    "price": 177.6,
+    "cur": "$",
+    "day": 0.00955,
+    "value": 9377.28,
+    "cost": 8704,
+    "pl": 673.28,
+    "pl_pct": 0.077353,
+    "yearly": null,
+    "excellence": true,
+    "kind": "main",
+    "cash": false,
+    "color": "#E5678F",
+    "symbol": "GOLF",
+    "at": null,
+    "weight": 0.030729
+   },
+   {
+    "key": "fxtr",
+    "name": "FXTR",
+    "sub": "Fxtr Holdings · NYSE",
+    "type": "מניה",
+    "price": 159,
+    "cur": "$",
+    "day": 0.009764,
+    "value": 7870.5,
+    "cost": 7650,
+    "pl": 220.5,
+    "pl_pct": 0.028824,
+    "yearly": null,
+    "excellence": true,
+    "kind": "main",
+    "cash": false,
+    "color": "#7CC4F8",
+    "symbol": "FXTR",
+    "at": null,
+    "weight": 0.025791
+   },
+   {
+    "key": "echo",
+    "name": "ECHO",
+    "sub": "Echo Holdings · NYSE",
+    "type": "מניה",
+    "price": 141.4,
+    "cur": "$",
+    "day": 0.01,
+    "value": 6532.68,
+    "cost": 6664,
+    "pl": -131.32,
+    "pl_pct": -0.019706,
+    "yearly": null,
+    "excellence": true,
+    "kind": "main",
+    "cash": false,
+    "color": "#9AD17B",
+    "symbol": "ECHO",
+    "at": null,
+    "weight": 0.021407
+   },
+   {
+    "key": "dlta",
+    "name": "DLTA",
+    "sub": "Dlta Holdings · NYSE",
+    "type": "קרן סל",
+    "price": 124.8,
+    "cur": "$",
+    "day": 0.01026,
+    "value": 5353.92,
+    "cost": 5746,
+    "pl": -392.08,
+    "pl_pct": -0.068235,
+    "yearly": null,
+    "excellence": true,
+    "kind": "main",
+    "cash": false,
+    "color": "#C98B5B",
+    "symbol": "DLTA",
+    "at": null,
+    "weight": 0.017545
+   },
+   {
+    "key": "chrl",
+    "name": "CHRL",
+    "sub": "Chrl Holdings · NYSE",
+    "type": "מניה",
+    "price": 109.2,
+    "cur": "$",
+    "day": 0.01055,
+    "value": 4324.32,
+    "cost": 4896,
+    "pl": -571.68,
+    "pl_pct": -0.116765,
+    "yearly": null,
+    "excellence": true,
+    "kind": "main",
+    "cash": false,
+    "color": "#8F8CF2",
+    "symbol": "CHRL",
+    "at": null,
+    "weight": 0.014171
+   },
+   {
+    "key": "brvo",
+    "name": "BRVO",
+    "sub": "Brvo Holdings · NYSE",
+    "type": "מניה",
+    "price": 94.6,
+    "cur": "$",
+    "day": 0.010873,
+    "value": 3433.98,
+    "cost": 4114,
+    "pl": -680.02,
+    "pl_pct": -0.165294,
+    "yearly": null,
+    "excellence": true,
+    "kind": "main",
+    "cash": false,
+    "color": "#D9A6E8",
+    "symbol": "BRVO",
+    "at": null,
+    "weight": 0.011253
+   },
+   {
+    "key": "alfa",
+    "name": "ALFA",
+    "sub": "Alfa Holdings · NYSE",
+    "type": "קרן סל",
+    "price": 81,
+    "cur": "$",
+    "day": 0.011236,
+    "value": 2673,
+    "cost": 3400,
+    "pl": -727,
+    "pl_pct": -0.213824,
+    "yearly": null,
+    "excellence": true,
+    "kind": "main",
+    "cash": false,
+    "color": "#4FB3BF",
+    "symbol": "ALFA",
+    "at": null,
+    "weight": 0.008759
+   },
+   {
+    "key": "cash",
+    "name": "CASH",
+    "sub": "Statement cash",
+    "type": "מזומן בתיק",
+    "price": null,
+    "cur": "",
+    "day": null,
+    "value": 94000,
+    "cost": 94000,
+    "pl": 0,
+    "pl_pct": 0,
+    "yearly": null,
+    "excellence": true,
+    "kind": "main",
+    "cash": true,
+    "color": "#4A4B50",
+    "symbol": "",
+    "at": null,
+    "weight": 0.308034
+   },
+   {
+    "key": "harel",
+    "name": "הראל",
+    "sub": "פנסיה מקיפה",
+    "type": "פנסיה",
+    "kind": "pension",
+    "price": null,
+    "cur": "",
+    "day": null,
+    "value": 50000,
+    "cost": null,
+    "pl": null,
+    "pl_pct": null,
+    "yearly": 0.0831,
+    "excellence": false,
+    "weight": 0.163848
+   },
+   {
+    "key": "menora",
+    "name": "מנורה",
+    "sub": "קופת גמל",
+    "type": "קופת גמל",
+    "kind": "pension",
+    "price": null,
+    "cur": "",
+    "day": null,
+    "value": 1500,
+    "cost": null,
+    "pl": null,
+    "pl_pct": null,
+    "yearly": 0.1046,
+    "excellence": false,
+    "weight": 0.004915
+   },
+   {
+    "key": "Study fund · demo",
+    "name": "Study fund · demo",
+    "sub": "Demo fund",
+    "type": "Keren hishtalmut",
+    "kind": "pension",
+    "price": null,
+    "cur": "",
+    "day": null,
+    "value": 9000,
+    "cost": null,
+    "pl": null,
+    "pl_pct": null,
+    "yearly": 0.0867,
+    "excellence": false,
+    "weight": 0.029493
+   },
+   {
+    "key": "bank",
+    "name": "עו״ש",
+    "sub": "בנק הפועלים",
+    "type": "חשבון עובר ושב",
+    "kind": "bank",
+    "price": null,
+    "cur": "",
+    "day": null,
+    "value": 12480,
+    "cost": null,
+    "pl": null,
+    "pl_pct": null,
+    "yearly": null,
+    "excellence": false,
+    "weight": 0.040896
+   }
+  ]
+ },
+ "worth": {
+  "status": "ok",
+  "data": [
+   {
+    "total": 305160.9,
+    "complete": true,
+    "missing": [],
+    "missing_inv": [],
+    "excellence": 232180.9,
+    "last_report": 102000,
+    "last_date": "2026-11-30",
+    "change": 1.276283
+   }
+  ]
+ },
+ "pf_line": {
+  "status": "ok",
+  "data": [
+   {
+    "date": "2026-09-30",
+    "value": 100000,
+    "now": false
+   },
+   {
+    "date": "2026-10-31",
+    "value": 101000,
+    "now": false
+   },
+   {
+    "date": "2026-11-30",
+    "value": 102000,
+    "now": false
+   },
+   {
+    "date": "2026-12-21",
+    "value": 232180.9,
+    "now": true
+   }
+  ]
+ },
+ "unusual": {
+  "status": "ok",
+  "data": [
+   {
+    "row": 322,
+    "date": "2026-12-17",
+    "merchant": "Wolt",
+    "amount": 412,
+    "kind": "big",
+    "reason": "פי 4 מקנייה רגילה בקטגוריה (בד״כ ₪100)"
+   },
+   {
+    "row": 309,
+    "date": "2026-12-10",
+    "merchant": "Steam",
+    "amount": 64,
+    "kind": "double",
+    "reason": "אולי חויב פעמיים: אותו סכום גם ב-9.12"
+   },
+   {
+    "row": 299,
+    "date": "2026-12-03",
+    "merchant": "Netflix",
+    "amount": 54.9,
+    "kind": "price",
+    "reason": "המחיר השתנה: ₪65 ← ₪55"
+   },
+   {
+    "row": 273,
+    "date": "2026-11-03",
+    "merchant": "Netflix",
+    "amount": 64.9,
+    "kind": "price",
+    "reason": "המחיר השתנה: ₪55 ← ₪65"
+   }
+  ]
+ },
+ "alerts": {
+  "status": "ok",
+  "data": [
+   {
+    "key": "x273",
+    "kind": "warn",
+    "title": "Netflix",
+    "sub": "המחיר השתנה: ₪55 ← ₪65 · 2026-11-03",
+    "amount": 64.9,
+    "date": "2026-11-03"
+   },
+   {
+    "key": "x299",
+    "kind": "warn",
+    "title": "Netflix",
+    "sub": "המחיר השתנה: ₪65 ← ₪55 · 2026-12-03",
+    "amount": 54.9,
+    "date": "2026-12-03"
+   },
+   {
+    "key": "x309",
+    "kind": "warn",
+    "title": "Steam",
+    "sub": "אולי חויב פעמיים: אותו סכום גם ב-9.12 · 2026-12-10",
+    "amount": 64,
+    "date": "2026-12-10"
+   },
+   {
+    "key": "x322",
+    "kind": "warn",
+    "title": "Wolt",
+    "sub": "פי 4 מקנייה רגילה בקטגוריה (בד״כ ₪100) · 2026-12-17",
+    "amount": 412,
+    "date": "2026-12-17"
+   },
+   {
+    "key": "sSpotify",
+    "kind": "info",
+    "title": "חידוש מנוי: Spotify",
+    "sub": "ב-2026-12-28",
+    "amount": 23.9,
+    "date": "2026-12-28"
+   },
+   {
+    "key": "u2",
+    "kind": "info",
+    "title": "חידוש ביטוח רכב",
+    "sub": "עד 2026-12-30",
+    "amount": 2350,
+    "date": "2026-12-30"
+   }
+  ]
+ },
+ "buy_months": {
+  "status": "ok",
+  "data": [
+   {
+    "month": "2026-12",
+    "count": 32,
+    "total": 3288.13
+   },
+   {
+    "month": "2026-11",
+    "count": 27,
+    "total": 2473.45
+   },
+   {
+    "month": "2026-10",
+    "count": 26,
+    "total": 2504.72
+   },
+   {
+    "month": "2026-09",
+    "count": 27,
+    "total": 2733.84
+   },
+   {
+    "month": "2026-08",
+    "count": 28,
+    "total": 3839.4
+   },
+   {
+    "month": "2026-07",
+    "count": 26,
+    "total": 2373.48
+   },
+   {
+    "month": "2026-06",
+    "count": 26,
+    "total": 2445.9
+   },
+   {
+    "month": "2026-05",
+    "count": 27,
+    "total": 2473.61
+   },
+   {
+    "month": "2026-04",
+    "count": 27,
+    "total": 2423.78
+   },
+   {
+    "month": "2026-03",
+    "count": 27,
+    "total": 2558.42
+   },
+   {
+    "month": "2026-02",
+    "count": 27,
+    "total": 2523.71
+   },
+   {
+    "month": "2026-01",
+    "count": 27,
+    "total": 2746.42
+   }
+  ]
+ },
+ "year_months": {
+  "status": "ok",
+  "data": [
+   {
+    "month": "2026-01"
+   },
+   {
+    "month": "2026-02"
+   },
+   {
+    "month": "2026-03"
+   },
+   {
+    "month": "2026-04"
+   },
+   {
+    "month": "2026-05"
+   },
+   {
+    "month": "2026-06"
+   },
+   {
+    "month": "2026-07"
+   },
+   {
+    "month": "2026-08"
+   },
+   {
+    "month": "2026-09"
+   },
+   {
+    "month": "2026-10"
+   },
+   {
+    "month": "2026-11"
+   },
+   {
+    "month": "2026-12"
+   }
+  ]
+ },
+ "year_cats": {
+  "status": "ok",
+  "data": [
+   {
+    "category": "Food & Drinks",
+    "total": 15916.72
+   },
+   {
+    "category": "Transport",
+    "total": 4695.37
+   },
+   {
+    "category": "Shopping",
+    "total": 4148.76
+   },
+   {
+    "category": "Other",
+    "total": 1295.47
+   },
+   {
+    "category": "Travel",
+    "total": 1215.4
+   },
+   {
+    "category": "Health",
+    "total": 1148.2
+   },
+   {
+    "category": "Bills",
+    "total": 1068
+   },
+   {
+    "category": "Subscriptions",
+    "total": 1010.5
+   },
+   {
+    "category": "Hobbies",
+    "total": 967.88
+   },
+   {
+    "category": "Going out",
+    "total": 918.56
+   }
+  ]
+ },
+ "year_summary": {
+  "status": "ok",
+  "data": [
+   {
+    "total": 32384.86,
+    "travel": 1215.4,
+    "hobbies": 967.88,
+    "travel_share": 0.03753,
+    "avg_everyday": 2449.966364
+   }
+  ]
+ },
+ "top_merchants": {
+  "status": "ok",
+  "data": [
+   {
+    "merchant": "Shufersal",
+    "total": 7909.16,
+    "count": 49,
+    "category": "Food & Drinks"
+   },
+   {
+    "merchant": "Wolt",
+    "total": 6571,
+    "count": 61,
+    "category": "Food & Drinks"
+   },
+   {
+    "merchant": "Paz Yellow",
+    "total": 3891.78,
+    "count": 24,
+    "category": "Transport"
+   },
+   {
+    "merchant": "AliExpress",
+    "total": 2788.96,
+    "count": 24,
+    "category": "Shopping"
+   },
+   {
+    "merchant": "Aroma",
+    "total": 1436.56,
+    "count": 36,
+    "category": "Food & Drinks"
+   },
+   {
+    "merchant": "Zara",
+    "total": 1359.8,
+    "count": 9,
+    "category": "Shopping"
+   },
+   {
+    "merchant": "Bit",
+    "total": 1295.47,
+    "count": 12,
+    "category": "Other"
+   },
+   {
+    "merchant": "Hotel Plaka",
+    "total": 1215.4,
+    "count": 1,
+    "category": "Travel"
+   },
+   {
+    "merchant": "Super-Pharm",
+    "total": 1148.2,
+    "count": 12,
+    "category": "Health"
+   },
+   {
+    "merchant": "Partner",
+    "total": 1068,
+    "count": 12,
+    "category": "Bills"
+   },
+   {
+    "merchant": "Steam",
+    "total": 967.88,
+    "count": 14,
+    "category": "Hobbies"
+   },
+   {
+    "merchant": "Yes Planet",
+    "total": 918.56,
+    "count": 12,
+    "category": "Going out"
+   },
+   {
+    "merchant": "Pango",
+    "total": 803.59,
+    "count": 36,
+    "category": "Transport"
+   },
+   {
+    "merchant": "Netflix",
+    "total": 723.7,
+    "count": 13,
+    "category": "Subscriptions"
+   },
+   {
+    "merchant": "Spotify",
+    "total": 286.8,
+    "count": 12,
+    "category": "Subscriptions"
+   }
+  ]
+ },
+ "subs_summary": {
+  "status": "ok",
+  "data": [
+   {
+    "per_month": 123.8,
+    "per_year": 1485.6,
+    "active": 3
+   }
+  ]
+ },
+ "ins_summary": {
+  "status": "ok",
+  "data": [
+   {
+    "per_month": 230,
+    "per_year": 2760,
+    "policies": 2
+   }
+  ]
+ },
+ "pension_rows": {
+  "status": "ok",
+  "data": [
+   {
+    "account": "Pension · Harel comprehensive",
+    "key": "harel",
+    "name": "הראל · פנסיה מקיפה",
+    "type": "Pension fund",
+    "value": 50000,
+    "updated": "2026-12-01",
+    "fee": 0.005,
+    "yearly": 0.0831,
+    "lower": false,
+    "inactive": false
+   },
+   {
+    "account": "Provident fund · Menora",
+    "key": "menora",
+    "name": "מנורה · קופת גמל",
+    "type": "Kupat gemel (inactive)",
+    "value": 1500,
+    "updated": "2026-09-01",
+    "fee": 0.0023,
+    "yearly": 0.1046,
+    "lower": false,
+    "inactive": true
+   },
+   {
+    "account": "Study fund · demo",
+    "key": "Study fund · demo",
+    "name": "Study fund · demo",
+    "type": "Keren hishtalmut",
+    "value": 9000,
+    "updated": "2026-12-01",
+    "fee": 0.0018,
+    "yearly": 0.0867,
+    "lower": false,
+    "inactive": false
+   }
+  ]
+ },
+ "pension_sum": {
+  "status": "ok",
+  "data": [
+   {
+    "total": 60500,
+    "updated": "2026-12-01"
+   }
+  ]
+ },
+ "trades_all": {
+  "status": "ok",
+  "data": [
+   {
+    "date": "2026-06-03",
+    "id": "9100",
+    "key": "alfa",
+    "symbol": "ALFA",
+    "kind": "buy",
+    "units": 10,
+    "price": 100,
+    "currency": "USD",
+    "total": 1000,
+    "sure": true,
+    "name": "ALFA"
+   },
+   {
+    "date": "2026-06-03",
+    "id": "9105",
+    "key": "fxtr",
+    "symbol": "FXTR",
+    "kind": "buy",
+    "units": 15,
+    "price": 150,
+    "currency": "USD",
+    "total": 2250,
+    "sure": true,
+    "name": "FXTR"
+   },
+   {
+    "date": "2026-06-03",
+    "id": "9110",
+    "key": "kilo",
+    "symbol": "KILO",
+    "kind": "buy",
+    "units": 20,
+    "price": 200,
+    "currency": "USD",
+    "total": 4000,
+    "sure": true,
+    "name": "KILO"
+   },
+   {
+    "date": "2026-06-04",
+    "id": "9101",
+    "key": "brvo",
+    "symbol": "BRVO",
+    "kind": "buy",
+    "units": 11,
+    "price": 110,
+    "currency": "USD",
+    "total": 1210,
+    "sure": true,
+    "name": "BRVO"
+   },
+   {
+    "date": "2026-06-04",
+    "id": "9106",
+    "key": "golf",
+    "symbol": "GOLF",
+    "kind": "buy",
+    "units": 16,
+    "price": 160,
+    "currency": "USD",
+    "total": 2560,
+    "sure": true,
+    "name": "GOLF"
+   },
+   {
+    "date": "2026-06-04",
+    "id": "9111",
+    "key": "lima",
+    "symbol": "LIMA",
+    "kind": "buy",
+    "units": 21,
+    "price": 210,
+    "currency": "USD",
+    "total": 4410,
+    "sure": true,
+    "name": "LIMA"
+   },
+   {
+    "date": "2026-06-05",
+    "id": "9102",
+    "key": "chrl",
+    "symbol": "CHRL",
+    "kind": "buy",
+    "units": 12,
+    "price": 120,
+    "currency": "USD",
+    "total": 1440,
+    "sure": true,
+    "name": "CHRL"
+   },
+   {
+    "date": "2026-06-05",
+    "id": "9107",
+    "key": "hotl",
+    "symbol": "HOTL",
+    "kind": "buy",
+    "units": 17,
+    "price": 170,
+    "currency": "USD",
+    "total": 2890,
+    "sure": true,
+    "name": "HOTL"
+   },
+   {
+    "date": "2026-06-05",
+    "id": "9112",
+    "key": "mike",
+    "symbol": "MIKE",
+    "kind": "buy",
+    "units": 22,
+    "price": 220,
+    "currency": "USD",
+    "total": 4840,
+    "sure": true,
+    "name": "MIKE"
+   },
+   {
+    "date": "2026-06-06",
+    "id": "9103",
+    "key": "dlta",
+    "symbol": "DLTA",
+    "kind": "buy",
+    "units": 13,
+    "price": 130,
+    "currency": "USD",
+    "total": 1690,
+    "sure": true,
+    "name": "DLTA"
+   },
+   {
+    "date": "2026-06-06",
+    "id": "9108",
+    "key": "indi",
+    "symbol": "INDI",
+    "kind": "buy",
+    "units": 18,
+    "price": 180,
+    "currency": "USD",
+    "total": 3240,
+    "sure": true,
+    "name": "INDI"
+   },
+   {
+    "date": "2026-06-07",
+    "id": "9104",
+    "key": "echo",
+    "symbol": "ECHO",
+    "kind": "buy",
+    "units": 14,
+    "price": 140,
+    "currency": "USD",
+    "total": 1960,
+    "sure": true,
+    "name": "ECHO"
+   },
+   {
+    "date": "2026-06-07",
+    "id": "9109",
+    "key": "juli",
+    "symbol": "JULI",
+    "kind": "buy",
+    "units": 19,
+    "price": 190,
+    "currency": "USD",
+    "total": 3610,
+    "sure": true,
+    "name": "JULI"
+   }
+  ]
+ },
+ "trades": {
+  "status": "ok",
+  "data": [
+   {
+    "date": "2026-06-07",
+    "id": "9109",
+    "key": "juli",
+    "symbol": "JULI",
+    "kind": "buy",
+    "units": 19,
+    "price": 190,
+    "currency": "USD",
+    "total": 3610,
+    "sure": true,
+    "name": "JULI"
+   },
+   {
+    "date": "2026-06-07",
+    "id": "9104",
+    "key": "echo",
+    "symbol": "ECHO",
+    "kind": "buy",
+    "units": 14,
+    "price": 140,
+    "currency": "USD",
+    "total": 1960,
+    "sure": true,
+    "name": "ECHO"
+   },
+   {
+    "date": "2026-06-06",
+    "id": "9108",
+    "key": "indi",
+    "symbol": "INDI",
+    "kind": "buy",
+    "units": 18,
+    "price": 180,
+    "currency": "USD",
+    "total": 3240,
+    "sure": true,
+    "name": "INDI"
+   },
+   {
+    "date": "2026-06-06",
+    "id": "9103",
+    "key": "dlta",
+    "symbol": "DLTA",
+    "kind": "buy",
+    "units": 13,
+    "price": 130,
+    "currency": "USD",
+    "total": 1690,
+    "sure": true,
+    "name": "DLTA"
+   }
+  ]
+ },
+ "health_status": {
+  "status": "ok",
+  "data": [
+   {
+    "key": "quick_log",
+    "name": "Quick money log",
+    "attempt": "2026-12-21 09:23",
+    "finished": "2026-12-21 09:24",
+    "success": "2026-12-21 09:24",
+    "status": "ok",
+    "error": "",
+    "every": 14,
+    "note": "3x a day",
+    "state": "ok"
+   },
+   {
+    "key": "daily_review",
+    "name": "Daily money review",
+    "attempt": "2026-12-20 23:37",
+    "finished": "2026-12-20 23:39",
+    "success": "2026-12-20 23:39",
+    "status": "no-change",
+    "error": "",
+    "every": 26,
+    "note": "nightly",
+    "state": "ok"
+   },
+   {
+    "key": "nw_snapshot",
+    "name": "Net worth snapshot",
+    "attempt": "2026-12-20 23:30",
+    "finished": "2026-12-20 23:30",
+    "success": "2026-12-20 23:30",
+    "status": "ok",
+    "error": "",
+    "every": 26,
+    "note": "daily",
+    "state": "ok"
+   },
+   {
+    "key": "bank_check",
+    "name": "Bank check",
+    "attempt": "2026-12-19 11:42",
+    "finished": "2026-12-19 11:42",
+    "success": "2026-12-19 11:42",
+    "status": "ok",
+    "error": "",
+    "every": 168,
+    "note": "weekly, from the Bank tab",
+    "state": "ok"
+   }
+  ]
+ }
+}

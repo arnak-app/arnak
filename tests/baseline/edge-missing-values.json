@@ -1,0 +1,6175 @@
+{
+ "cash": {
+  "status": "ok",
+  "data": [
+   {
+    "month": "2026-01",
+    "label": "ינואר 2026",
+    "income": 7200,
+    "expense": 2746.42,
+    "saving": null,
+    "known": false
+   },
+   {
+    "month": "2026-02",
+    "label": "פברואר 2026",
+    "income": 7200,
+    "expense": 2523.71,
+    "saving": 4676.29,
+    "known": true
+   },
+   {
+    "month": "2026-03",
+    "label": "מרץ 2026",
+    "income": 7200,
+    "expense": 2558.42,
+    "saving": 4641.58,
+    "known": true
+   },
+   {
+    "month": "2026-04",
+    "label": "אפריל 2026",
+    "income": 7200,
+    "expense": 2423.78,
+    "saving": 4776.22,
+    "known": true
+   },
+   {
+    "month": "2026-05",
+    "label": "מאי 2026",
+    "income": 7200,
+    "expense": 2473.61,
+    "saving": 4726.39,
+    "known": true
+   },
+   {
+    "month": "2026-06",
+    "label": "יוני 2026",
+    "income": 7200,
+    "expense": 2445.9,
+    "saving": 4754.1,
+    "known": true
+   },
+   {
+    "month": "2026-07",
+    "label": "יולי 2026",
+    "income": 7200,
+    "expense": 2373.48,
+    "saving": 4826.52,
+    "known": true
+   },
+   {
+    "month": "2026-08",
+    "label": "אוגוסט 2026",
+    "income": 7200,
+    "expense": 3839.4,
+    "saving": 3360.6,
+    "known": true
+   },
+   {
+    "month": "2026-09",
+    "label": "ספטמבר 2026",
+    "income": 8380,
+    "expense": 2733.84,
+    "saving": 5646.16,
+    "known": true
+   },
+   {
+    "month": "2026-10",
+    "label": "אוקטובר 2026",
+    "income": 7200,
+    "expense": 2504.72,
+    "saving": 4695.28,
+    "known": true
+   },
+   {
+    "month": "2026-11",
+    "label": "נובמבר 2026",
+    "income": 7200,
+    "expense": 2655.45,
+    "saving": 4544.55,
+    "known": true
+   },
+   {
+    "month": "2026-12",
+    "label": "דצמבר 2026",
+    "income": 7200,
+    "expense": 3470.13,
+    "saving": 3729.87,
+    "known": true
+   }
+  ]
+ },
+ "cash_sum": {
+  "status": "ok",
+  "data": [
+   {
+    "income": 87580,
+    "expense": 32748.86,
+    "saving": 50377.56,
+    "months": 11
+   }
+  ]
+ },
+ "spend_now": {
+  "status": "ok",
+  "data": [
+   {
+    "month": "2026-12",
+    "spent": 3470.13,
+    "prev": 2655.45,
+    "change": 0.306795
+   }
+  ]
+ },
+ "spend_cats": {
+  "status": "ok",
+  "data": [
+   {
+    "category": "אוכל ושתייה",
+    "amount": 2122.27,
+    "share": 0.645434
+   },
+   {
+    "category": "תחבורה",
+    "amount": 425.1,
+    "share": 0.129283
+   },
+   {
+    "category": "השאר",
+    "amount": 740.76,
+    "share": 0.225283
+   }
+  ]
+ },
+ "earn_now": {
+  "status": "ok",
+  "data": [
+   {
+    "total": 7200,
+    "count": 1
+   }
+  ]
+ },
+ "income_now": {
+  "status": "ok",
+  "data": [
+   {
+    "row": 13,
+    "date": "2026-12-10",
+    "from": "Demo Startup Ltd",
+    "amount": 7200,
+    "type": "Salary",
+    "note": "משכורת"
+   }
+  ]
+ },
+ "earn_days": {
+  "status": "ok",
+  "data": [
+   {
+    "day": 1,
+    "cum": 0,
+    "amount": 0,
+    "from": ""
+   },
+   {
+    "day": 10,
+    "cum": 7200,
+    "amount": 7200,
+    "from": "Demo Startup Ltd"
+   }
+  ]
+ },
+ "bills": {
+  "status": "ok",
+  "data": [
+   {
+    "service": "Spotify",
+    "price": 23.9,
+    "billing": "Monthly",
+    "next_renewal": "2026-12-28",
+    "per_month": 23.9,
+    "status": "Active"
+   },
+   {
+    "service": "Netflix",
+    "price": 64.9,
+    "billing": "Monthly",
+    "next_renewal": "2027-01-03",
+    "per_month": 64.9,
+    "status": "Active"
+   },
+   {
+    "service": "Photo editor",
+    "price": 420,
+    "billing": "Yearly",
+    "next_renewal": "2027-05-02",
+    "per_month": 35,
+    "status": "Active"
+   }
+  ]
+ },
+ "recent": {
+  "status": "ok",
+  "data": [
+   {
+    "row": 330,
+    "date": "2026-12-20",
+    "merchant": "Aroma",
+    "what": "Cafe",
+    "amount": 51.41,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 329,
+    "date": "2026-12-20",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 76.76,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 328,
+    "date": "2026-12-19",
+    "merchant": "Bit",
+    "what": "Transfer",
+    "amount": 122.73,
+    "category": "Other",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 327,
+    "date": "2026-12-19",
+    "merchant": "Yes Planet",
+    "what": "Cinema",
+    "amount": 86.27,
+    "category": "Going out",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 326,
+    "date": "2026-12-19",
+    "merchant": "Paz Yellow",
+    "what": "Fuel",
+    "amount": 160.45,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 325,
+    "date": "2026-12-19",
+    "merchant": "AliExpress",
+    "what": "Online order",
+    "amount": 40.28,
+    "category": "Shopping",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 324,
+    "date": "2026-12-19",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 83.04,
+    "category": "Food & Drinks",
+    "card": "1111",
+    "flag": ""
+   }
+  ]
+ },
+ "bank_now": {
+  "status": "ok",
+  "data": [
+   {
+    "balance": 12480,
+    "at": "2026-12-19 11:42",
+    "note": "hapoalim ✓ · isracard ✓"
+   }
+  ]
+ },
+ "bank_moves": {
+  "status": "ok",
+  "data": [
+   {
+    "row": 7,
+    "date": "2026-12-16",
+    "time": "",
+    "what": "העברה לאקסלנס",
+    "amount": 5000,
+    "dir": "Out",
+    "balance": null,
+    "source": "Hapoalim (bank check)",
+    "note": "funds an investment deposit"
+   },
+   {
+    "row": 6,
+    "date": "2026-12-15",
+    "time": "",
+    "what": "הוראת קבע – ביטוח רכב",
+    "amount": 182,
+    "dir": "Out",
+    "balance": null,
+    "source": "Hapoalim (bank check)",
+    "note": "standing order"
+   },
+   {
+    "row": 5,
+    "date": "2026-12-10",
+    "time": "",
+    "what": "משכורת",
+    "amount": 7200,
+    "dir": "In",
+    "balance": null,
+    "source": "Hapoalim (bank check)",
+    "note": ""
+   },
+   {
+    "row": 4,
+    "date": "2026-12-02",
+    "time": "",
+    "what": "ישראכרט – חיוב כרטיס",
+    "amount": 3912.4,
+    "dir": "Out",
+    "balance": null,
+    "source": "Hapoalim (bank check)",
+    "note": "card bill"
+   },
+   {
+    "row": 9,
+    "date": "2026-11-15",
+    "time": "",
+    "what": "הוראת קבע – ביטוח רכב",
+    "amount": 182,
+    "dir": "Out",
+    "balance": null,
+    "source": "Hapoalim (bank check)",
+    "note": "standing order"
+   },
+   {
+    "row": 8,
+    "date": "2026-11-03",
+    "time": "",
+    "what": "שכר לימוד – tuition",
+    "amount": 9000,
+    "dir": "Out",
+    "balance": null,
+    "source": "Hapoalim (bank check)",
+    "note": "tuition"
+   }
+  ]
+ },
+ "portfolio": {
+  "status": "ok",
+  "data": [
+   {
+    "open": [
+     {
+      "key": "lmgn",
+      "symbol": "LMGN",
+      "code": "",
+      "name": "LMGN",
+      "company": "Lumigen",
+      "sub": "Lumigen · NASDAQ",
+      "type": "מניה",
+      "price": 4,
+      "cur": "$",
+      "currency": "USD",
+      "priceFrom": "live",
+      "priceAt": null,
+      "proxy": "",
+      "google": "NASDAQ:LMGN",
+      "day": 0.01,
+      "units": 1000,
+      "value": 13200,
+      "cost": 16000,
+      "pl": -2800,
+      "pl_pct": -0.175,
+      "native": 4850,
+      "avg": 4.85,
+      "stop": null,
+      "realized": 0,
+      "realizedIls": 0,
+      "dividends": 0,
+      "fees": 0,
+      "converted": false,
+      "hist": true,
+      "first": "2026-07-20",
+      "open": true,
+      "sure": true,
+      "color": "#EE5F1E",
+      "excellence": true,
+      "yearly": null
+     },
+     {
+      "key": "tlx",
+      "symbol": "TLX",
+      "code": "",
+      "name": "TLX S&P 500",
+      "company": "TLX S&P 500",
+      "sub": "עוקב אחרי SPY",
+      "type": "קרן סל",
+      "price": 3.4,
+      "cur": "₪",
+      "currency": "ILS",
+      "priceFrom": "live",
+      "priceAt": null,
+      "proxy": "SPY",
+      "google": "",
+      "day": 0.005,
+      "units": 20000,
+      "value": null,
+      "cost": 60000,
+      "pl": null,
+      "pl_pct": null,
+      "native": 60000,
+      "avg": 3,
+      "stop": null,
+      "realized": 0,
+      "realizedIls": 0,
+      "dividends": 0,
+      "fees": 0,
+      "converted": false,
+      "hist": true,
+      "first": "2024-03-10",
+      "open": true,
+      "sure": true,
+      "color": "#F7A989",
+      "excellence": true,
+      "yearly": null
+     },
+     {
+      "key": "zcbr",
+      "symbol": "ZCBR",
+      "code": "",
+      "name": "ZCBR",
+      "company": "Brightwall Cybersecurity",
+      "sub": "סטופ $54.00 · Brightwall Cybersecurity",
+      "type": "קרן סל",
+      "price": 57,
+      "cur": "$",
+      "currency": "USD",
+      "priceFrom": "live",
+      "priceAt": null,
+      "proxy": "",
+      "google": "ZCBR",
+      "day": 0.02,
+      "units": 30,
+      "value": 5643,
+      "cost": 5600,
+      "pl": 43,
+      "pl_pct": 0.007679,
+      "native": 1695,
+      "avg": 56.5,
+      "stop": 54,
+      "realized": 0,
+      "realizedIls": 0,
+      "dividends": 0,
+      "fees": 0,
+      "converted": false,
+      "hist": true,
+      "first": "2026-12-18",
+      "open": true,
+      "sure": true,
+      "color": "#5B8DEF",
+      "excellence": true,
+      "yearly": null
+     },
+     {
+      "key": "cash",
+      "name": "CASH",
+      "sub": "₪2,000.00 (estimate)",
+      "type": "מזומן בתיק",
+      "price": null,
+      "cur": "",
+      "day": null,
+      "value": 2000,
+      "cost": 2000,
+      "pl": 0,
+      "pl_pct": 0,
+      "cash": true,
+      "open": true,
+      "color": "#4A4B50",
+      "excellence": true,
+      "yearly": null
+     }
+    ],
+    "closed": [],
+    "dust": [],
+    "issues": [],
+    "missing": [
+     "TLX S&P 500"
+    ],
+    "rates": {
+     "ILS": 1,
+     "USD": 3.3
+    },
+    "statement": null
+   }
+  ]
+ },
+ "holdings": {
+  "status": "ok",
+  "data": [
+   {
+    "key": "lmgn",
+    "name": "LMGN",
+    "sub": "Lumigen · NASDAQ",
+    "type": "מניה",
+    "price": 4,
+    "cur": "$",
+    "day": 0.01,
+    "value": 13200,
+    "cost": 16000,
+    "pl": -2800,
+    "pl_pct": -0.175,
+    "yearly": null,
+    "excellence": true,
+    "kind": "main",
+    "cash": false,
+    "color": "#EE5F1E",
+    "symbol": "LMGN",
+    "at": null,
+    "weight": 0.142976
+   },
+   {
+    "key": "tlx",
+    "name": "TLX S&P 500",
+    "sub": "עוקב אחרי SPY",
+    "type": "קרן סל",
+    "price": 3.4,
+    "cur": "₪",
+    "day": 0.005,
+    "value": null,
+    "cost": 60000,
+    "pl": null,
+    "pl_pct": null,
+    "yearly": null,
+    "excellence": true,
+    "kind": "main",
+    "cash": false,
+    "color": "#F7A989",
+    "symbol": "TLX",
+    "at": null,
+    "weight": 0
+   },
+   {
+    "key": "zcbr",
+    "name": "ZCBR",
+    "sub": "סטופ $54.00 · Brightwall Cybersecurity",
+    "type": "קרן סל",
+    "price": 57,
+    "cur": "$",
+    "day": 0.02,
+    "value": 5643,
+    "cost": 5600,
+    "pl": 43,
+    "pl_pct": 0.007679,
+    "yearly": null,
+    "excellence": true,
+    "kind": "main",
+    "cash": false,
+    "color": "#5B8DEF",
+    "symbol": "ZCBR",
+    "at": null,
+    "weight": 0.061122
+   },
+   {
+    "key": "cash",
+    "name": "CASH",
+    "sub": "₪2,000.00 (estimate)",
+    "type": "מזומן בתיק",
+    "price": null,
+    "cur": "",
+    "day": null,
+    "value": 2000,
+    "cost": 2000,
+    "pl": 0,
+    "pl_pct": 0,
+    "yearly": null,
+    "excellence": true,
+    "kind": "main",
+    "cash": true,
+    "color": "#4A4B50",
+    "symbol": "",
+    "at": null,
+    "weight": 0.021663
+   },
+   {
+    "key": "harel",
+    "name": "הראל",
+    "sub": "פנסיה מקיפה",
+    "type": "פנסיה",
+    "kind": "pension",
+    "price": null,
+    "cur": "",
+    "day": null,
+    "value": 50000,
+    "cost": null,
+    "pl": null,
+    "pl_pct": null,
+    "yearly": 0.0831,
+    "excellence": false,
+    "weight": 0.541577
+   },
+   {
+    "key": "menora",
+    "name": "מנורה",
+    "sub": "קופת גמל",
+    "type": "קופת גמל",
+    "kind": "pension",
+    "price": null,
+    "cur": "",
+    "day": null,
+    "value": null,
+    "cost": null,
+    "pl": null,
+    "pl_pct": null,
+    "yearly": 0.1046,
+    "excellence": false,
+    "weight": 0
+   },
+   {
+    "key": "Study fund · demo",
+    "name": "Study fund · demo",
+    "sub": "Demo fund",
+    "type": "Keren hishtalmut",
+    "kind": "pension",
+    "price": null,
+    "cur": "",
+    "day": null,
+    "value": 9000,
+    "cost": null,
+    "pl": null,
+    "pl_pct": null,
+    "yearly": 0.0867,
+    "excellence": false,
+    "weight": 0.097484
+   },
+   {
+    "key": "bank",
+    "name": "עו״ש",
+    "sub": "בנק הפועלים",
+    "type": "חשבון עובר ושב",
+    "kind": "bank",
+    "price": null,
+    "cur": "",
+    "day": null,
+    "value": 12480,
+    "cost": null,
+    "pl": null,
+    "pl_pct": null,
+    "yearly": null,
+    "excellence": false,
+    "weight": 0.135178
+   }
+  ]
+ },
+ "worth": {
+  "status": "ok",
+  "data": [
+   {
+    "total": 92323,
+    "complete": false,
+    "missing": [
+     "TLX S&P 500",
+     "מנורה"
+    ],
+    "missing_inv": [
+     "TLX S&P 500"
+    ],
+    "excellence": 20843,
+    "last_report": 86933.49,
+    "last_date": "2026-09-30",
+    "change": null
+   }
+  ]
+ },
+ "pf_line": {
+  "status": "ok",
+  "data": [
+   {
+    "date": "2024-01-31",
+    "value": 0,
+    "now": false
+   },
+   {
+    "date": "2024-02-01",
+    "value": 0,
+    "vj": 0,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-02-02",
+    "value": 0,
+    "vj": 0,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-02-05",
+    "value": 0,
+    "vj": 0,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-02-06",
+    "value": 0,
+    "vj": 0,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-02-07",
+    "value": 0,
+    "vj": 0,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-02-08",
+    "value": 0,
+    "vj": 0,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-02-09",
+    "value": 0,
+    "vj": 0,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-02-12",
+    "value": 0,
+    "vj": 0,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-02-13",
+    "value": 0,
+    "vj": 0,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-02-14",
+    "value": 0,
+    "vj": 0,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-02-15",
+    "value": 0,
+    "vj": 0,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-02-16",
+    "value": 0,
+    "vj": 0,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-02-19",
+    "value": 0,
+    "vj": 0,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-02-20",
+    "value": 0,
+    "vj": 0,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-02-21",
+    "value": 0,
+    "vj": 0,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-02-22",
+    "value": 0,
+    "vj": 0,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-02-23",
+    "value": 0,
+    "vj": 0,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-02-26",
+    "value": 0,
+    "vj": 0,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-02-27",
+    "value": 0,
+    "vj": 0,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-02-28",
+    "value": 0,
+    "vj": 0,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-02-29",
+    "value": 0,
+    "now": false
+   },
+   {
+    "date": "2024-03-01",
+    "value": 1244.78776,
+    "vj": 180.271631,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-03-04",
+    "value": 4979.151039,
+    "vj": 721.086523,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-03-05",
+    "value": 6223.938799,
+    "vj": 901.358154,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-03-06",
+    "value": 7468.726559,
+    "vj": 1081.629784,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-03-07",
+    "value": 8713.514318,
+    "vj": 1261.901415,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-03-08",
+    "value": 9958.302078,
+    "vj": 34442.173046,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-03-11",
+    "value": 8471.689474,
+    "vj": 29762.012055,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-03-12",
+    "value": 9690.074024,
+    "vj": 29915.880476,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-03-13",
+    "value": 10668.629418,
+    "vj": 29829.919741,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-03-14",
+    "value": 12136.964355,
+    "vj": 30233.738548,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-03-15",
+    "value": 13566.134529,
+    "vj": 30598.392594,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-03-18",
+    "value": 17091.032344,
+    "vj": 30929.742022,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-03-19",
+    "value": 18537.364606,
+    "vj": 31311.558154,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-03-20",
+    "value": 20063.34655,
+    "vj": 31773.023969,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-03-21",
+    "value": 21010.658146,
+    "vj": 31655.819436,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-03-22",
+    "value": 21965.010598,
+    "vj": 31545.655759,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-03-25",
+    "value": 25463.505203,
+    "vj": 31850.601977,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-03-26",
+    "value": 26798.943983,
+    "vj": 32121.524628,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-03-27",
+    "value": 27976.843611,
+    "vj": 32234.908127,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-03-28",
+    "value": 29383.131004,
+    "vj": 32576.679391,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-03-29",
+    "value": 30510.42448,
+    "vj": 32639.456739,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-03-31",
+    "value": 33000,
+    "now": false
+   },
+   {
+    "date": "2024-04-01",
+    "value": 33236.289754,
+    "vj": 33236.289754,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-04-02",
+    "value": 33087.532698,
+    "vj": 33087.532698,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-04-03",
+    "value": 32817.320878,
+    "vj": 32817.320878,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-04-04",
+    "value": 32558.110394,
+    "vj": 32558.110394,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-04-05",
+    "value": 32789.55956,
+    "vj": 32789.55956,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-04-08",
+    "value": 32730.53547,
+    "vj": 32730.53547,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-04-09",
+    "value": 32981.787043,
+    "vj": 32981.787043,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-04-10",
+    "value": 32914.879937,
+    "vj": 32914.879937,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-04-11",
+    "value": 33132.687445,
+    "vj": 33132.687445,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-04-12",
+    "value": 33383.939017,
+    "vj": 33383.939017,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-04-15",
+    "value": 33465.291993,
+    "vj": 33465.291993,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-04-16",
+    "value": 33446.350719,
+    "vj": 33446.350719,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-04-17",
+    "value": 33293.193128,
+    "vj": 33293.193128,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-04-18",
+    "value": 33512.320796,
+    "vj": 33512.320796,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-04-19",
+    "value": 33268.512185,
+    "vj": 33268.512185,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-04-22",
+    "value": 33154.921461,
+    "vj": 33154.921461,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-04-23",
+    "value": 33400.892392,
+    "vj": 33400.892392,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-04-24",
+    "value": 33092.835971,
+    "vj": 33092.835971,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-04-25",
+    "value": 33367.410379,
+    "vj": 33367.410379,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-04-26",
+    "value": 33522.73029,
+    "vj": 33522.73029,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-04-29",
+    "value": 33454.90513,
+    "vj": 33454.90513,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-04-30",
+    "value": 33321.99,
+    "now": false
+   },
+   {
+    "date": "2024-05-01",
+    "value": 33070.368573,
+    "vj": 33070.368573,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-05-02",
+    "value": 32843.830195,
+    "vj": 32843.830195,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-05-03",
+    "value": 32634.893958,
+    "vj": 32634.893958,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-05-06",
+    "value": 32775.978596,
+    "vj": 32775.978596,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-05-07",
+    "value": 32735.142794,
+    "vj": 32735.142794,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-05-08",
+    "value": 32721.150255,
+    "vj": 32721.150255,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-05-09",
+    "value": 32556.659421,
+    "vj": 32556.659421,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-05-10",
+    "value": 32883.708342,
+    "vj": 32883.708342,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-05-13",
+    "value": 32613.342961,
+    "vj": 32613.342961,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-05-14",
+    "value": 32978.236483,
+    "vj": 32978.236483,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-05-15",
+    "value": 32876.233245,
+    "vj": 32876.233245,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-05-16",
+    "value": 32787.431612,
+    "vj": 32787.431612,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-05-17",
+    "value": 33076.195879,
+    "vj": 33076.195879,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-05-20",
+    "value": 33180.756077,
+    "vj": 33180.756077,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-05-21",
+    "value": 33032.547222,
+    "vj": 33032.547222,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-05-22",
+    "value": 33323.071703,
+    "vj": 33323.071703,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-05-23",
+    "value": 33111.05509,
+    "vj": 33111.05509,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-05-24",
+    "value": 33137.10742,
+    "vj": 33137.10742,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-05-27",
+    "value": 33271.591256,
+    "vj": 33271.591256,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-05-28",
+    "value": 33091.258495,
+    "vj": 33091.258495,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-05-29",
+    "value": 33131.83259,
+    "vj": 33131.83259,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-05-30",
+    "value": 32847.207151,
+    "vj": 32847.207151,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-05-31",
+    "value": 32548.5,
+    "now": false
+   },
+   {
+    "date": "2024-06-03",
+    "value": 32481.686725,
+    "vj": 32481.686725,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-06-04",
+    "value": 32304.810171,
+    "vj": 32304.810171,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-06-05",
+    "value": 32468.094971,
+    "vj": 32468.094971,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-06-06",
+    "value": 32406.952487,
+    "vj": 32406.952487,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-06-07",
+    "value": 32774.422108,
+    "vj": 32774.422108,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-06-10",
+    "value": 33327.64421,
+    "vj": 33327.64421,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-06-11",
+    "value": 33180.251241,
+    "vj": 33180.251241,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-06-12",
+    "value": 33009.97549,
+    "vj": 33009.97549,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-06-13",
+    "value": 32848.500808,
+    "vj": 32848.500808,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-06-14",
+    "value": 32880.649666,
+    "vj": 32880.649666,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-06-17",
+    "value": 32853.881259,
+    "vj": 32853.881259,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-06-18",
+    "value": 32875.028779,
+    "vj": 32875.028779,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-06-19",
+    "value": 32936.221167,
+    "vj": 32936.221167,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-06-20",
+    "value": 32799.829535,
+    "vj": 32799.829535,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-06-21",
+    "value": 32587.748701,
+    "vj": 32587.748701,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-06-24",
+    "value": 32954.828174,
+    "vj": 32954.828174,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-06-25",
+    "value": 33357.942129,
+    "vj": 33357.942129,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-06-26",
+    "value": 33272.596703,
+    "vj": 33272.596703,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-06-27",
+    "value": 33411.67856,
+    "vj": 33411.67856,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-06-28",
+    "value": 33394.981479,
+    "vj": 33394.981479,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-06-30",
+    "value": 33548.17,
+    "now": false
+   },
+   {
+    "date": "2024-07-01",
+    "value": 33255.066899,
+    "vj": 33255.066899,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-07-02",
+    "value": 33206.193489,
+    "vj": 33206.193489,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-07-03",
+    "value": 33470.198115,
+    "vj": 33470.198115,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-07-04",
+    "value": 33478.971713,
+    "vj": 33478.971713,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-07-05",
+    "value": 33146.703851,
+    "vj": 33146.703851,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-07-08",
+    "value": 33335.844439,
+    "vj": 33335.844439,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-07-09",
+    "value": 33032.180054,
+    "vj": 33032.180054,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-07-10",
+    "value": 33201.573178,
+    "vj": 33201.573178,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-07-11",
+    "value": 33120.575863,
+    "vj": 33120.575863,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-07-12",
+    "value": 33018.015926,
+    "vj": 33018.015926,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-07-15",
+    "value": 33200.115658,
+    "vj": 33200.115658,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-07-16",
+    "value": 33437.277021,
+    "vj": 33437.277021,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-07-17",
+    "value": 33559.144367,
+    "vj": 33559.144367,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-07-18",
+    "value": 33269.561695,
+    "vj": 33269.561695,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-07-19",
+    "value": 33365.025831,
+    "vj": 33365.025831,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-07-22",
+    "value": 33536.124226,
+    "vj": 33536.124226,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-07-23",
+    "value": 33253.582409,
+    "vj": 33253.582409,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-07-24",
+    "value": 32955.198666,
+    "vj": 32955.198666,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-07-25",
+    "value": 33034.380823,
+    "vj": 33034.380823,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-07-26",
+    "value": 32787.923393,
+    "vj": 32787.923393,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-07-29",
+    "value": 32785.200656,
+    "vj": 32785.200656,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-07-30",
+    "value": 33068.567636,
+    "vj": 33068.567636,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-07-31",
+    "value": 32984.93,
+    "now": false
+   },
+   {
+    "date": "2024-08-01",
+    "value": 32709.787268,
+    "vj": 32709.787268,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-08-02",
+    "value": 32634.868877,
+    "vj": 32634.868877,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-08-05",
+    "value": 32731.352755,
+    "vj": 32731.352755,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-08-06",
+    "value": 32949.950047,
+    "vj": 32949.950047,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-08-07",
+    "value": 33269.759642,
+    "vj": 33269.759642,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-08-08",
+    "value": 33477.795649,
+    "vj": 33477.795649,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-08-09",
+    "value": 33311.34613,
+    "vj": 33311.34613,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-08-12",
+    "value": 33388.907709,
+    "vj": 33388.907709,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-08-13",
+    "value": 33061.838664,
+    "vj": 33061.838664,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-08-14",
+    "value": 33280.876009,
+    "vj": 33280.876009,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-08-15",
+    "value": 33051.938894,
+    "vj": 33051.938894,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-08-16",
+    "value": 33002.103552,
+    "vj": 33002.103552,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-08-19",
+    "value": 33219.602142,
+    "vj": 33219.602142,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-08-20",
+    "value": 33470.323339,
+    "vj": 33470.323339,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-08-21",
+    "value": 33726.76523,
+    "vj": 33726.76523,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-08-22",
+    "value": 34058.45627,
+    "vj": 34058.45627,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-08-23",
+    "value": 34334.700569,
+    "vj": 34334.700569,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-08-26",
+    "value": 34081.341918,
+    "vj": 34081.341918,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-08-27",
+    "value": 33946.576251,
+    "vj": 33946.576251,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-08-28",
+    "value": 33909.062407,
+    "vj": 33909.062407,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-08-29",
+    "value": 33532.267317,
+    "vj": 33532.267317,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-08-30",
+    "value": 33408.943042,
+    "vj": 33408.943042,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-08-31",
+    "value": 33378.03,
+    "now": false
+   },
+   {
+    "date": "2024-09-02",
+    "value": 33783.844441,
+    "vj": 33783.844441,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-09-03",
+    "value": 33779.706491,
+    "vj": 33779.706491,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-09-04",
+    "value": 33608.788266,
+    "vj": 33608.788266,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-09-05",
+    "value": 33746.787596,
+    "vj": 33746.787596,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-09-06",
+    "value": 34138.25774,
+    "vj": 34138.25774,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-09-09",
+    "value": 33976.225702,
+    "vj": 33976.225702,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-09-10",
+    "value": 33902.5593,
+    "vj": 33902.5593,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-09-11",
+    "value": 33834.613593,
+    "vj": 33834.613593,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-09-12",
+    "value": 33936.088482,
+    "vj": 33936.088482,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-09-13",
+    "value": 33827.2178,
+    "vj": 33827.2178,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-09-16",
+    "value": 33905.014918,
+    "vj": 33905.014918,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-09-17",
+    "value": 34198.353132,
+    "vj": 34198.353132,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-09-18",
+    "value": 34616.666539,
+    "vj": 34616.666539,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-09-19",
+    "value": 34613.408697,
+    "vj": 34613.408697,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-09-20",
+    "value": 34689.800537,
+    "vj": 34689.800537,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-09-23",
+    "value": 34933.497823,
+    "vj": 34933.497823,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-09-24",
+    "value": 34920.558803,
+    "vj": 34920.558803,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-09-25",
+    "value": 34710.91587,
+    "vj": 34710.91587,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-09-26",
+    "value": 34445.826197,
+    "vj": 34445.826197,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-09-27",
+    "value": 34257.745886,
+    "vj": 34257.745886,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-09-30",
+    "value": 34146.32,
+    "now": false
+   },
+   {
+    "date": "2024-10-01",
+    "value": 34158.300015,
+    "vj": 34158.300015,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-10-02",
+    "value": 34433.432021,
+    "vj": 34433.432021,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-10-03",
+    "value": 34730.126649,
+    "vj": 34730.126649,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-10-04",
+    "value": 34381.70285,
+    "vj": 34381.70285,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-10-07",
+    "value": 34321.27118,
+    "vj": 34321.27118,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-10-08",
+    "value": 34081.100541,
+    "vj": 34081.100541,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-10-09",
+    "value": 34174.930507,
+    "vj": 34174.930507,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-10-10",
+    "value": 34288.122826,
+    "vj": 34288.122826,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-10-11",
+    "value": 33939.258974,
+    "vj": 33939.258974,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-10-14",
+    "value": 34123.497048,
+    "vj": 34123.497048,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-10-15",
+    "value": 34417.111301,
+    "vj": 34417.111301,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-10-16",
+    "value": 34293.994893,
+    "vj": 34293.994893,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-10-17",
+    "value": 34619.733051,
+    "vj": 34619.733051,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-10-18",
+    "value": 34709.602535,
+    "vj": 34709.602535,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-10-21",
+    "value": 34444.105935,
+    "vj": 34444.105935,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-10-22",
+    "value": 34467.087288,
+    "vj": 34467.087288,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-10-23",
+    "value": 34665.649986,
+    "vj": 34665.649986,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-10-24",
+    "value": 34882.254877,
+    "vj": 34882.254877,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-10-25",
+    "value": 34990.606608,
+    "vj": 34990.606608,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-10-28",
+    "value": 35207.40864,
+    "vj": 35207.40864,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-10-29",
+    "value": 34965.917841,
+    "vj": 34965.917841,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-10-30",
+    "value": 35139.39749,
+    "vj": 35139.39749,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-10-31",
+    "value": 34760.61,
+    "now": false
+   },
+   {
+    "date": "2024-11-01",
+    "value": 34560.292159,
+    "vj": 34560.292159,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-11-04",
+    "value": 34002.023824,
+    "vj": 34002.023824,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-11-05",
+    "value": 33775.742827,
+    "vj": 33775.742827,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-11-06",
+    "value": 33625.591084,
+    "vj": 33625.591084,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-11-07",
+    "value": 33372.466824,
+    "vj": 33372.466824,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-11-08",
+    "value": 33053.334538,
+    "vj": 33053.334538,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-11-11",
+    "value": 33092.218799,
+    "vj": 33092.218799,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-11-12",
+    "value": 33281.348302,
+    "vj": 33281.348302,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-11-13",
+    "value": 33537.365937,
+    "vj": 33537.365937,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-11-14",
+    "value": 33558.395005,
+    "vj": 33558.395005,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-11-15",
+    "value": 33562.70204,
+    "vj": 33562.70204,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-11-18",
+    "value": 33569.022342,
+    "vj": 33569.022342,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-11-19",
+    "value": 33854.523561,
+    "vj": 33854.523561,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-11-20",
+    "value": 34121.10248,
+    "vj": 34121.10248,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-11-21",
+    "value": 34376.680061,
+    "vj": 34376.680061,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-11-22",
+    "value": 34451.395655,
+    "vj": 34451.395655,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-11-25",
+    "value": 34631.537088,
+    "vj": 34631.537088,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-11-26",
+    "value": 34394.694807,
+    "vj": 34394.694807,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-11-27",
+    "value": 34568.422438,
+    "vj": 34568.422438,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-11-28",
+    "value": 34525.203695,
+    "vj": 34525.203695,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-11-29",
+    "value": 34375.051953,
+    "vj": 34375.051953,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-11-30",
+    "value": 34305.43,
+    "now": false
+   },
+   {
+    "date": "2024-12-02",
+    "value": 34130.590709,
+    "vj": 34130.590709,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-12-03",
+    "value": 34387.072871,
+    "vj": 34387.072871,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-12-04",
+    "value": 34649.715783,
+    "vj": 34649.715783,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-12-05",
+    "value": 34516.7506,
+    "vj": 34516.7506,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-12-06",
+    "value": 34864.76389,
+    "vj": 34864.76389,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-12-09",
+    "value": 34809.11007,
+    "vj": 34809.11007,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-12-10",
+    "value": 34834.564147,
+    "vj": 34834.564147,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-12-11",
+    "value": 34521.617084,
+    "vj": 34521.617084,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-12-12",
+    "value": 34786.900316,
+    "vj": 34786.900316,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-12-13",
+    "value": 34674.177595,
+    "vj": 34674.177595,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-12-16",
+    "value": 34598.281315,
+    "vj": 34598.281315,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-12-17",
+    "value": 34701.184806,
+    "vj": 34701.184806,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-12-18",
+    "value": 34393.518386,
+    "vj": 34393.518386,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-12-19",
+    "value": 34484.980487,
+    "vj": 34484.980487,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-12-20",
+    "value": 34344.974449,
+    "vj": 34344.974449,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-12-23",
+    "value": 34209.670946,
+    "vj": 34209.670946,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-12-24",
+    "value": 33953.930838,
+    "vj": 33953.930838,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-12-25",
+    "value": 34059.474651,
+    "vj": 34059.474651,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-12-26",
+    "value": 33784.812243,
+    "vj": 33784.812243,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-12-27",
+    "value": 33755.259632,
+    "vj": 33755.259632,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-12-30",
+    "value": 33474.738476,
+    "vj": 33474.738476,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2024-12-31",
+    "value": 33808.23,
+    "now": false
+   },
+   {
+    "date": "2025-01-01",
+    "value": 33652.196163,
+    "vj": 33652.196163,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-01-02",
+    "value": 33473.719597,
+    "vj": 33473.719597,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-01-03",
+    "value": 33778.861824,
+    "vj": 33778.861824,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-01-06",
+    "value": 33843.225043,
+    "vj": 33843.225043,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-01-07",
+    "value": 33568.816815,
+    "vj": 33568.816815,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-01-08",
+    "value": 33352.055595,
+    "vj": 33352.055595,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-01-09",
+    "value": 33291.95342,
+    "vj": 33291.95342,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-01-10",
+    "value": 33148.681134,
+    "vj": 33148.681134,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-01-13",
+    "value": 33075.307608,
+    "vj": 33075.307608,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-01-14",
+    "value": 33380.889889,
+    "vj": 33380.889889,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-01-15",
+    "value": 33545.65505,
+    "vj": 33545.65505,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-01-16",
+    "value": 33401.942711,
+    "vj": 33401.942711,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-01-17",
+    "value": 33289.914223,
+    "vj": 33289.914223,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-01-20",
+    "value": 33446.688676,
+    "vj": 33446.688676,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-01-21",
+    "value": 33326.299172,
+    "vj": 33326.299172,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-01-22",
+    "value": 33227.472289,
+    "vj": 33227.472289,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-01-23",
+    "value": 32977.707057,
+    "vj": 32977.707057,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-01-24",
+    "value": 33137.63163,
+    "vj": 33137.63163,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-01-27",
+    "value": 32886.476492,
+    "vj": 32886.476492,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-01-28",
+    "value": 32895.902769,
+    "vj": 32895.902769,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-01-29",
+    "value": 32517.641916,
+    "vj": 32517.641916,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-01-30",
+    "value": 32753.25569,
+    "vj": 32753.25569,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-01-31",
+    "value": 32993.27,
+    "now": false
+   },
+   {
+    "date": "2025-02-03",
+    "value": 36777.703807,
+    "vj": 33777.703807,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-02-04",
+    "value": 38261.848812,
+    "vj": 34261.848812,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-02-05",
+    "value": 39652.262422,
+    "vj": 34652.262422,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-02-06",
+    "value": 41064.238653,
+    "vj": 35064.238653,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-02-07",
+    "value": 42215.263161,
+    "vj": 35215.263161,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-02-08",
+    "value": 43359.686866,
+    "vj": 63359.686866,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-02-10",
+    "value": 38916.604513,
+    "vj": 56916.604513,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-02-11",
+    "value": 39786.728206,
+    "vj": 56786.728206,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-02-12",
+    "value": 40533.636919,
+    "vj": 56533.636919,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-02-13",
+    "value": 42219.326426,
+    "vj": 57219.326426,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-02-14",
+    "value": 43701.124479,
+    "vj": 57701.124479,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-02-17",
+    "value": 47333.886513,
+    "vj": 58333.886513,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-02-18",
+    "value": 48880.959168,
+    "vj": 58880.959168,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-02-19",
+    "value": 50535.111508,
+    "vj": 59535.111508,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-02-20",
+    "value": 51331.159528,
+    "vj": 59331.159528,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-02-21",
+    "value": 52791.688329,
+    "vj": 59791.688329,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-02-24",
+    "value": 56863.770438,
+    "vj": 60863.770438,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-02-25",
+    "value": 57679.620866,
+    "vj": 60679.620866,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-02-26",
+    "value": 59503.193801,
+    "vj": 61503.193801,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-02-27",
+    "value": 60127.620958,
+    "vj": 61127.620958,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-02-28",
+    "value": 61041.75,
+    "now": false
+   },
+   {
+    "date": "2025-03-03",
+    "value": 61906.231525,
+    "vj": 61906.231525,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-03-04",
+    "value": 61789.542816,
+    "vj": 61789.542816,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-03-05",
+    "value": 62252.257878,
+    "vj": 62252.257878,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-03-06",
+    "value": 63001.007712,
+    "vj": 63001.007712,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-03-07",
+    "value": 62461.867647,
+    "vj": 62461.867647,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-03-10",
+    "value": 62374.366774,
+    "vj": 62374.366774,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-03-11",
+    "value": 62008.314417,
+    "vj": 62008.314417,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-03-12",
+    "value": 62056.645769,
+    "vj": 62056.645769,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-03-13",
+    "value": 61702.328172,
+    "vj": 61702.328172,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-03-14",
+    "value": 61840.137069,
+    "vj": 61840.137069,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-03-17",
+    "value": 61567.813727,
+    "vj": 61567.813727,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-03-18",
+    "value": 61331.577152,
+    "vj": 61331.577152,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-03-19",
+    "value": 61672.544079,
+    "vj": 61672.544079,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-03-20",
+    "value": 61723.809122,
+    "vj": 61723.809122,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-03-21",
+    "value": 61784.608657,
+    "vj": 61784.608657,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-03-24",
+    "value": 61752.114471,
+    "vj": 61752.114471,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-03-25",
+    "value": 61844.451173,
+    "vj": 61844.451173,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-03-26",
+    "value": 61748.298294,
+    "vj": 61748.298294,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-03-27",
+    "value": 61795.162801,
+    "vj": 61795.162801,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-03-28",
+    "value": 61780.419819,
+    "vj": 61780.419819,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-03-31",
+    "value": 62496.75,
+    "now": false
+   },
+   {
+    "date": "2025-04-01",
+    "value": 62489.246463,
+    "vj": 62489.246463,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-04-02",
+    "value": 62503.745601,
+    "vj": 62503.745601,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-04-03",
+    "value": 62611.389396,
+    "vj": 62611.389396,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-04-04",
+    "value": 62852.516085,
+    "vj": 62852.516085,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-04-07",
+    "value": 63140.976612,
+    "vj": 63140.976612,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-04-08",
+    "value": 62794.631882,
+    "vj": 62794.631882,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-04-09",
+    "value": 63376.800031,
+    "vj": 63376.800031,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-04-10",
+    "value": 63872.424325,
+    "vj": 63872.424325,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-04-11",
+    "value": 63439.535741,
+    "vj": 63439.535741,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-04-14",
+    "value": 63481.56631,
+    "vj": 63481.56631,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-04-15",
+    "value": 63585.542993,
+    "vj": 63585.542993,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-04-16",
+    "value": 64059.898035,
+    "vj": 64059.898035,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-04-17",
+    "value": 64097.866692,
+    "vj": 64097.866692,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-04-18",
+    "value": 63772.791215,
+    "vj": 63772.791215,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-04-21",
+    "value": 63377.701977,
+    "vj": 63377.701977,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-04-22",
+    "value": 62974.883716,
+    "vj": 62974.883716,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-04-23",
+    "value": 62711.415729,
+    "vj": 62711.415729,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-04-24",
+    "value": 62063.634354,
+    "vj": 62063.634354,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-04-25",
+    "value": 62480.782441,
+    "vj": 62480.782441,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-04-28",
+    "value": 61966.878759,
+    "vj": 61966.878759,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-04-29",
+    "value": 61987.9787,
+    "vj": 61987.9787,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-04-30",
+    "value": 61362.2,
+    "now": false
+   },
+   {
+    "date": "2025-05-01",
+    "value": 60931.060463,
+    "vj": 60931.060463,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-05-02",
+    "value": 61066.123092,
+    "vj": 61066.123092,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-05-05",
+    "value": 61941.434797,
+    "vj": 61941.434797,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-05-06",
+    "value": 61981.885924,
+    "vj": 61981.885924,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-05-07",
+    "value": 62367.779045,
+    "vj": 62367.779045,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-05-08",
+    "value": 62933.360678,
+    "vj": 62933.360678,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-05-09",
+    "value": 63135.164754,
+    "vj": 63135.164754,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-05-12",
+    "value": 63008.621332,
+    "vj": 63008.621332,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-05-13",
+    "value": 62959.594914,
+    "vj": 62959.594914,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-05-14",
+    "value": 62515.987195,
+    "vj": 62515.987195,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-05-15",
+    "value": 62781.599027,
+    "vj": 62781.599027,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-05-16",
+    "value": 62962.133851,
+    "vj": 62962.133851,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-05-19",
+    "value": 62757.114221,
+    "vj": 62757.114221,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-05-20",
+    "value": 62404.450891,
+    "vj": 62404.450891,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-05-21",
+    "value": 62086.258418,
+    "vj": 62086.258418,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-05-22",
+    "value": 62141.377995,
+    "vj": 62141.377995,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-05-23",
+    "value": 62325.579931,
+    "vj": 62325.579931,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-05-26",
+    "value": 62330.319135,
+    "vj": 62330.319135,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-05-27",
+    "value": 62374.437374,
+    "vj": 62374.437374,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-05-28",
+    "value": 62623.913912,
+    "vj": 62623.913912,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-05-29",
+    "value": 62880.724675,
+    "vj": 62880.724675,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-05-30",
+    "value": 63337.026356,
+    "vj": 63337.026356,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-05-31",
+    "value": 63453.02,
+    "now": false
+   },
+   {
+    "date": "2025-06-02",
+    "value": 63595.588077,
+    "vj": 63595.588077,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-06-03",
+    "value": 63502.585476,
+    "vj": 63502.585476,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-06-04",
+    "value": 63399.314961,
+    "vj": 63399.314961,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-06-05",
+    "value": 63736.831365,
+    "vj": 63736.831365,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-06-06",
+    "value": 63260.2488,
+    "vj": 63260.2488,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-06-09",
+    "value": 63414.693693,
+    "vj": 63414.693693,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-06-10",
+    "value": 63053.991882,
+    "vj": 63053.991882,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-06-11",
+    "value": 63773.621405,
+    "vj": 63773.621405,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-06-12",
+    "value": 63363.780287,
+    "vj": 63363.780287,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-06-13",
+    "value": 63522.341603,
+    "vj": 63522.341603,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-06-16",
+    "value": 64098.50443,
+    "vj": 64098.50443,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-06-17",
+    "value": 63821.412783,
+    "vj": 63821.412783,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-06-18",
+    "value": 64233.004859,
+    "vj": 64233.004859,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-06-19",
+    "value": 63865.702246,
+    "vj": 63865.702246,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-06-20",
+    "value": 64553.06118,
+    "vj": 64553.06118,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-06-23",
+    "value": 64393.601245,
+    "vj": 64393.601245,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-06-24",
+    "value": 64694.446524,
+    "vj": 64694.446524,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-06-25",
+    "value": 65242.455184,
+    "vj": 65242.455184,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-06-26",
+    "value": 64845.815671,
+    "vj": 64845.815671,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-06-27",
+    "value": 64928.834469,
+    "vj": 64928.834469,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-06-30",
+    "value": 65006.27,
+    "now": false
+   },
+   {
+    "date": "2025-07-01",
+    "value": 65149.732039,
+    "vj": 65149.732039,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-07-02",
+    "value": 64641.914904,
+    "vj": 64641.914904,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-07-03",
+    "value": 64969.465989,
+    "vj": 64969.465989,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-07-04",
+    "value": 64816.625341,
+    "vj": 64816.625341,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-07-07",
+    "value": 64683.00956,
+    "vj": 64683.00956,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-07-08",
+    "value": 64273.471039,
+    "vj": 64273.471039,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-07-09",
+    "value": 63742.917806,
+    "vj": 63742.917806,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-07-10",
+    "value": 63584.209778,
+    "vj": 63584.209778,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-07-11",
+    "value": 63257.547998,
+    "vj": 63257.547998,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-07-14",
+    "value": 63822.883855,
+    "vj": 63822.883855,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-07-15",
+    "value": 64284.651257,
+    "vj": 64284.651257,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-07-16",
+    "value": 64185.350451,
+    "vj": 64185.350451,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-07-17",
+    "value": 64172.593499,
+    "vj": 64172.593499,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-07-18",
+    "value": 64024.886808,
+    "vj": 64024.886808,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-07-21",
+    "value": 63677.845082,
+    "vj": 63677.845082,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-07-22",
+    "value": 63975.325845,
+    "vj": 63975.325845,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-07-23",
+    "value": 64588.911703,
+    "vj": 64588.911703,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-07-24",
+    "value": 65236.234996,
+    "vj": 65236.234996,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-07-25",
+    "value": 65021.786858,
+    "vj": 65021.786858,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-07-28",
+    "value": 64886.704233,
+    "vj": 64886.704233,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-07-29",
+    "value": 65402.7449,
+    "vj": 65402.7449,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-07-30",
+    "value": 65475.79838,
+    "vj": 65475.79838,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-07-31",
+    "value": 65807.75,
+    "now": false
+   },
+   {
+    "date": "2025-08-01",
+    "value": 65563.99211,
+    "vj": 65563.99211,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-08-04",
+    "value": 65310.176483,
+    "vj": 65310.176483,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-08-05",
+    "value": 65104.556563,
+    "vj": 65104.556563,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-08-06",
+    "value": 64982.546806,
+    "vj": 64982.546806,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-08-07",
+    "value": 65244.117015,
+    "vj": 65244.117015,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-08-08",
+    "value": 65468.282676,
+    "vj": 65468.282676,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-08-11",
+    "value": 64820.61917,
+    "vj": 64820.61917,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-08-12",
+    "value": 64498.385073,
+    "vj": 64498.385073,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-08-13",
+    "value": 64536.994843,
+    "vj": 64536.994843,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-08-14",
+    "value": 64144.352186,
+    "vj": 64144.352186,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-08-15",
+    "value": 64438.192985,
+    "vj": 64438.192985,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-08-18",
+    "value": 63892.475205,
+    "vj": 63892.475205,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-08-19",
+    "value": 64352.069487,
+    "vj": 64352.069487,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-08-20",
+    "value": 64461.087817,
+    "vj": 64461.087817,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-08-21",
+    "value": 64382.349988,
+    "vj": 64382.349988,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-08-22",
+    "value": 64226.602797,
+    "vj": 64226.602797,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-08-25",
+    "value": 64635.067683,
+    "vj": 64635.067683,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-08-26",
+    "value": 65037.45501,
+    "vj": 65037.45501,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-08-27",
+    "value": 64836.969047,
+    "vj": 64836.969047,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-08-28",
+    "value": 64862.377212,
+    "vj": 64862.377212,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-08-29",
+    "value": 65070.407579,
+    "vj": 65070.407579,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-08-31",
+    "value": 65006.81,
+    "now": false
+   },
+   {
+    "date": "2025-09-01",
+    "value": 65051.164675,
+    "vj": 65051.164675,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-09-02",
+    "value": 64794.816127,
+    "vj": 64794.816127,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-09-03",
+    "value": 64804.699944,
+    "vj": 64804.699944,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-09-04",
+    "value": 65234.101429,
+    "vj": 65234.101429,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-09-05",
+    "value": 65415.60611,
+    "vj": 65415.60611,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-09-08",
+    "value": 65887.511326,
+    "vj": 65887.511326,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-09-09",
+    "value": 66269.973771,
+    "vj": 66269.973771,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-09-10",
+    "value": 66543.156264,
+    "vj": 66543.156264,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-09-11",
+    "value": 66131.322147,
+    "vj": 66131.322147,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-09-12",
+    "value": 65931.447131,
+    "vj": 65931.447131,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-09-15",
+    "value": 66525.100482,
+    "vj": 66525.100482,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-09-16",
+    "value": 66715.406233,
+    "vj": 66715.406233,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-09-17",
+    "value": 67270.956386,
+    "vj": 67270.956386,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-09-18",
+    "value": 67236.834854,
+    "vj": 67236.834854,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-09-19",
+    "value": 66991.487644,
+    "vj": 66991.487644,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-09-22",
+    "value": 66953.664227,
+    "vj": 66953.664227,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-09-23",
+    "value": 66978.949916,
+    "vj": 66978.949916,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-09-24",
+    "value": 66525.310717,
+    "vj": 66525.310717,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-09-25",
+    "value": 67220.211145,
+    "vj": 67220.211145,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-09-26",
+    "value": 66704.231034,
+    "vj": 66704.231034,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-09-29",
+    "value": 66457.382206,
+    "vj": 66457.382206,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-09-30",
+    "value": 66883.85,
+    "now": false
+   },
+   {
+    "date": "2025-10-01",
+    "value": 67216.45722,
+    "vj": 67216.45722,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-10-02",
+    "value": 66964.526712,
+    "vj": 66964.526712,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-10-03",
+    "value": 67511.293301,
+    "vj": 67511.293301,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-10-06",
+    "value": 67171.352331,
+    "vj": 67171.352331,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-10-07",
+    "value": 67257.529593,
+    "vj": 67257.529593,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-10-08",
+    "value": 66723.231425,
+    "vj": 66723.231425,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-10-09",
+    "value": 67352.874755,
+    "vj": 67352.874755,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-10-10",
+    "value": 66909.520976,
+    "vj": 66909.520976,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-10-13",
+    "value": 66854.881357,
+    "vj": 66854.881357,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-10-14",
+    "value": 67227.093392,
+    "vj": 67227.093392,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-10-15",
+    "value": 67672.647676,
+    "vj": 67672.647676,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-10-16",
+    "value": 67690.616646,
+    "vj": 67690.616646,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-10-17",
+    "value": 67464.355925,
+    "vj": 67464.355925,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-10-20",
+    "value": 67695.751079,
+    "vj": 67695.751079,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-10-21",
+    "value": 68100.233703,
+    "vj": 68100.233703,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-10-22",
+    "value": 67737.556399,
+    "vj": 67737.556399,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-10-23",
+    "value": 68067.229929,
+    "vj": 68067.229929,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-10-24",
+    "value": 68165.875373,
+    "vj": 68165.875373,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-10-27",
+    "value": 68490.415184,
+    "vj": 68490.415184,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-10-28",
+    "value": 68137.272371,
+    "vj": 68137.272371,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-10-29",
+    "value": 68524.152856,
+    "vj": 68524.152856,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-10-30",
+    "value": 68585.393753,
+    "vj": 68585.393753,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-10-31",
+    "value": 68690.64,
+    "now": false
+   },
+   {
+    "date": "2025-11-03",
+    "value": 68281.528744,
+    "vj": 68281.528744,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-11-04",
+    "value": 67734.930677,
+    "vj": 67734.930677,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-11-05",
+    "value": 67761.135578,
+    "vj": 67761.135578,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-11-06",
+    "value": 67981.69744,
+    "vj": 67981.69744,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-11-07",
+    "value": 67440.966753,
+    "vj": 67440.966753,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-11-10",
+    "value": 68022.709288,
+    "vj": 68022.709288,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-11-11",
+    "value": 68048.914189,
+    "vj": 68048.914189,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-11-12",
+    "value": 67748.012657,
+    "vj": 67748.012657,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-11-13",
+    "value": 68349.220794,
+    "vj": 68349.220794,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-11-14",
+    "value": 67964.709098,
+    "vj": 67964.709098,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-11-17",
+    "value": 67306.234194,
+    "vj": 67306.234194,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-11-18",
+    "value": 66882.117684,
+    "vj": 66882.117684,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-11-19",
+    "value": 67306.571,
+    "vj": 67306.571,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-11-20",
+    "value": 67598.274844,
+    "vj": 67598.274844,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-11-21",
+    "value": 67865.042323,
+    "vj": 67865.042323,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-11-24",
+    "value": 68321.369611,
+    "vj": 68321.369611,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-11-25",
+    "value": 68114.346159,
+    "vj": 68114.346159,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-11-26",
+    "value": 68033.471375,
+    "vj": 68033.471375,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-11-27",
+    "value": 68458.658114,
+    "vj": 68458.658114,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-11-28",
+    "value": 67818.181967,
+    "vj": 67818.181967,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-11-30",
+    "value": 67773.78,
+    "now": false
+   },
+   {
+    "date": "2025-12-01",
+    "value": 67619.823636,
+    "vj": 67619.823636,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-12-02",
+    "value": 67971.928793,
+    "vj": 67971.928793,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-12-03",
+    "value": 68054.867894,
+    "vj": 68054.867894,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-12-04",
+    "value": 68490.583216,
+    "vj": 68490.583216,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-12-05",
+    "value": 67721.285379,
+    "vj": 67721.285379,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-12-08",
+    "value": 67920.963376,
+    "vj": 67920.963376,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-12-09",
+    "value": 67736.936689,
+    "vj": 67736.936689,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-12-10",
+    "value": 67338.750635,
+    "vj": 67338.750635,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-12-11",
+    "value": 67151.790258,
+    "vj": 67151.790258,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-12-12",
+    "value": 67413.684448,
+    "vj": 67413.684448,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-12-15",
+    "value": 67251.051733,
+    "vj": 67251.051733,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-12-16",
+    "value": 67668.431492,
+    "vj": 67668.431492,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-12-17",
+    "value": 67828.379956,
+    "vj": 67828.379956,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-12-18",
+    "value": 67556.34257,
+    "vj": 67556.34257,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-12-19",
+    "value": 67789.633283,
+    "vj": 67789.633283,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-12-22",
+    "value": 67121.672469,
+    "vj": 67121.672469,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-12-23",
+    "value": 67349.829225,
+    "vj": 67349.829225,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-12-24",
+    "value": 67043.320982,
+    "vj": 67043.320982,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-12-25",
+    "value": 67054.384679,
+    "vj": 67054.384679,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-12-26",
+    "value": 67383.020316,
+    "vj": 67383.020316,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-12-29",
+    "value": 67536.492696,
+    "vj": 67536.492696,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-12-30",
+    "value": 68060.952139,
+    "vj": 68060.952139,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2025-12-31",
+    "value": 67914.33,
+    "now": false
+   },
+   {
+    "date": "2026-01-01",
+    "value": 68418.265992,
+    "vj": 68418.265992,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-01-02",
+    "value": 68060.430553,
+    "vj": 68060.430553,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-01-05",
+    "value": 68664.994902,
+    "vj": 68664.994902,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-01-06",
+    "value": 68962.839173,
+    "vj": 68962.839173,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-01-07",
+    "value": 68708.416306,
+    "vj": 68708.416306,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-01-08",
+    "value": 68778.899603,
+    "vj": 68778.899603,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-01-09",
+    "value": 68089.557196,
+    "vj": 68089.557196,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-01-12",
+    "value": 68435.956828,
+    "vj": 68435.956828,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-01-13",
+    "value": 68227.739578,
+    "vj": 68227.739578,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-01-14",
+    "value": 68316.558438,
+    "vj": 68316.558438,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-01-15",
+    "value": 68743.485067,
+    "vj": 68743.485067,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-01-16",
+    "value": 68828.636815,
+    "vj": 68828.636815,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-01-19",
+    "value": 69039.353285,
+    "vj": 69039.353285,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-01-20",
+    "value": 69711.243028,
+    "vj": 69711.243028,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-01-21",
+    "value": 69351.940744,
+    "vj": 69351.940744,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-01-22",
+    "value": 69160.592211,
+    "vj": 69160.592211,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-01-23",
+    "value": 68586.397136,
+    "vj": 68586.397136,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-01-26",
+    "value": 68116.497531,
+    "vj": 68116.497531,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-01-27",
+    "value": 67839.338566,
+    "vj": 67839.338566,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-01-28",
+    "value": 67576.114629,
+    "vj": 67576.114629,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-01-29",
+    "value": 67997.173879,
+    "vj": 67997.173879,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-01-30",
+    "value": 68328.755584,
+    "vj": 68328.755584,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-01-31",
+    "value": 68298.76,
+    "now": false
+   },
+   {
+    "date": "2026-02-02",
+    "value": 67723.361106,
+    "vj": 67723.361106,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-02-03",
+    "value": 68031.200725,
+    "vj": 68031.200725,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-02-04",
+    "value": 68385.245961,
+    "vj": 68385.245961,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-02-05",
+    "value": 67815.178854,
+    "vj": 67815.178854,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-02-06",
+    "value": 67877.321937,
+    "vj": 67877.321937,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-02-09",
+    "value": 68566.879017,
+    "vj": 68566.879017,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-02-10",
+    "value": 68582.083061,
+    "vj": 68582.083061,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-02-11",
+    "value": 69004.336589,
+    "vj": 69004.336589,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-02-12",
+    "value": 69678.154032,
+    "vj": 69678.154032,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-02-13",
+    "value": 70149.546867,
+    "vj": 70149.546867,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-02-16",
+    "value": 69711.833573,
+    "vj": 69711.833573,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-02-17",
+    "value": 69347.858187,
+    "vj": 69347.858187,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-02-18",
+    "value": 68961.880126,
+    "vj": 68961.880126,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-02-19",
+    "value": 69467.010396,
+    "vj": 69467.010396,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-02-20",
+    "value": 69705.9083,
+    "vj": 69705.9083,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-02-23",
+    "value": 70135.833818,
+    "vj": 70135.833818,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-02-24",
+    "value": 69775.525544,
+    "vj": 69775.525544,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-02-25",
+    "value": 70414.87213,
+    "vj": 70414.87213,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-02-26",
+    "value": 70136.707176,
+    "vj": 70136.707176,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-02-27",
+    "value": 70784.121409,
+    "vj": 70784.121409,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-02-28",
+    "value": 70836.73,
+    "now": false
+   },
+   {
+    "date": "2026-03-02",
+    "value": 70605.109782,
+    "vj": 70605.109782,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-03-03",
+    "value": 70792.569874,
+    "vj": 70792.569874,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-03-04",
+    "value": 70851.68103,
+    "vj": 70851.68103,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-03-05",
+    "value": 71102.215456,
+    "vj": 71102.215456,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-03-06",
+    "value": 70589.990489,
+    "vj": 70589.990489,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-03-09",
+    "value": 70652.910047,
+    "vj": 70652.910047,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-03-10",
+    "value": 70649.680291,
+    "vj": 70649.680291,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-03-11",
+    "value": 70284.139822,
+    "vj": 70284.139822,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-03-12",
+    "value": 70401.924777,
+    "vj": 70401.924777,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-03-13",
+    "value": 70529.977647,
+    "vj": 70529.977647,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-03-16",
+    "value": 70232.053338,
+    "vj": 70232.053338,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-03-17",
+    "value": 70746.619863,
+    "vj": 70746.619863,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-03-18",
+    "value": 70340.741157,
+    "vj": 70340.741157,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-03-19",
+    "value": 69848.318597,
+    "vj": 69848.318597,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-03-20",
+    "value": 69306.023307,
+    "vj": 69306.023307,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-03-23",
+    "value": 69208.323339,
+    "vj": 69208.323339,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-03-24",
+    "value": 69098.747321,
+    "vj": 69098.747321,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-03-25",
+    "value": 68414.168067,
+    "vj": 68414.168067,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-03-26",
+    "value": 68555.422542,
+    "vj": 68555.422542,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-03-27",
+    "value": 68657.072203,
+    "vj": 68657.072203,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-03-30",
+    "value": 68913.615299,
+    "vj": 68913.615299,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-03-31",
+    "value": 69303.5,
+    "now": false
+   },
+   {
+    "date": "2026-04-01",
+    "value": 69912.893968,
+    "vj": 69912.893968,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-04-02",
+    "value": 69745.593515,
+    "vj": 69745.593515,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-04-03",
+    "value": 70475.268772,
+    "vj": 70475.268772,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-04-06",
+    "value": 71094.036984,
+    "vj": 71094.036984,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-04-07",
+    "value": 71759.904484,
+    "vj": 71759.904484,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-04-08",
+    "value": 72485.179207,
+    "vj": 72485.179207,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-04-09",
+    "value": 71934.298789,
+    "vj": 71934.298789,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-04-10",
+    "value": 72500.42083,
+    "vj": 72500.42083,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-04-13",
+    "value": 72811.151594,
+    "vj": 72811.151594,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-04-14",
+    "value": 73099.306509,
+    "vj": 73099.306509,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-04-15",
+    "value": 73577.417851,
+    "vj": 73577.417851,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-04-16",
+    "value": 73559.002164,
+    "vj": 73559.002164,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-04-17",
+    "value": 73413.704386,
+    "vj": 73413.704386,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-04-20",
+    "value": 73128.896084,
+    "vj": 73128.896084,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-04-21",
+    "value": 73113.414087,
+    "vj": 73113.414087,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-04-22",
+    "value": 72525.129122,
+    "vj": 72525.129122,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-04-23",
+    "value": 72741.408633,
+    "vj": 72741.408633,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-04-24",
+    "value": 72173.659497,
+    "vj": 72173.659497,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-04-27",
+    "value": 71902.786223,
+    "vj": 71902.786223,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-04-28",
+    "value": 71280.030401,
+    "vj": 71280.030401,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-04-29",
+    "value": 70715.948378,
+    "vj": 70715.948378,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-04-30",
+    "value": 71470.56,
+    "now": false
+   },
+   {
+    "date": "2026-05-01",
+    "value": 71940.783726,
+    "vj": 71940.783726,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-05-04",
+    "value": 71351.411763,
+    "vj": 71351.411763,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-05-05",
+    "value": 72083.46732,
+    "vj": 72083.46732,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-05-06",
+    "value": 72390.13783,
+    "vj": 72390.13783,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-05-07",
+    "value": 72935.904074,
+    "vj": 72935.904074,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-05-08",
+    "value": 73078.287945,
+    "vj": 73078.287945,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-05-11",
+    "value": 72732.41225,
+    "vj": 72732.41225,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-05-12",
+    "value": 72907.066711,
+    "vj": 72907.066711,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-05-13",
+    "value": 73155.796844,
+    "vj": 73155.796844,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-05-14",
+    "value": 72972.541128,
+    "vj": 72972.541128,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-05-15",
+    "value": 73566.713256,
+    "vj": 73566.713256,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-05-18",
+    "value": 73520.807362,
+    "vj": 73520.807362,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-05-19",
+    "value": 74120.846869,
+    "vj": 74120.846869,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-05-20",
+    "value": 73421.99514,
+    "vj": 73421.99514,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-05-21",
+    "value": 73202.068299,
+    "vj": 73202.068299,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-05-22",
+    "value": 73320.249228,
+    "vj": 73320.249228,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-05-25",
+    "value": 73586.781316,
+    "vj": 73586.781316,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-05-26",
+    "value": 72937.802316,
+    "vj": 72937.802316,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-05-27",
+    "value": 72832.289384,
+    "vj": 72832.289384,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-05-28",
+    "value": 73142.627007,
+    "vj": 73142.627007,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-05-29",
+    "value": 73294.54537,
+    "vj": 73294.54537,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-05-31",
+    "value": 73334.35,
+    "now": false
+   },
+   {
+    "date": "2026-06-01",
+    "value": 73364.881615,
+    "vj": 73364.881615,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-06-02",
+    "value": 74000.486789,
+    "vj": 74000.486789,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-06-03",
+    "value": 73574.829613,
+    "vj": 73574.829613,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-06-04",
+    "value": 74101.154834,
+    "vj": 74101.154834,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-06-05",
+    "value": 74075.212918,
+    "vj": 74075.212918,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-06-08",
+    "value": 73735.555337,
+    "vj": 73735.555337,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-06-09",
+    "value": 73629.670369,
+    "vj": 73629.670369,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-06-10",
+    "value": 73604.461875,
+    "vj": 73604.461875,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-06-11",
+    "value": 73170.737051,
+    "vj": 73170.737051,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-06-12",
+    "value": 72869.028277,
+    "vj": 72869.028277,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-06-15",
+    "value": 72863.811354,
+    "vj": 72863.811354,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-06-16",
+    "value": 73258.853949,
+    "vj": 73258.853949,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-06-17",
+    "value": 73448.538246,
+    "vj": 73448.538246,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-06-18",
+    "value": 72736.846297,
+    "vj": 72736.846297,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-06-19",
+    "value": 73013.074448,
+    "vj": 73013.074448,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-06-22",
+    "value": 72951.383993,
+    "vj": 72951.383993,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-06-23",
+    "value": 73308.288618,
+    "vj": 73308.288618,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-06-24",
+    "value": 72744.748013,
+    "vj": 72744.748013,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-06-25",
+    "value": 72531.049938,
+    "vj": 72531.049938,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-06-26",
+    "value": 72226.407473,
+    "vj": 72226.407473,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-06-29",
+    "value": 71495.102281,
+    "vj": 71495.102281,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-06-30",
+    "value": 71685.52,
+    "now": false
+   },
+   {
+    "date": "2026-07-01",
+    "value": 71884.405412,
+    "vj": 71352.147348,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-07-02",
+    "value": 72895.189526,
+    "vj": 71830.673397,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-07-03",
+    "value": 73687.413736,
+    "vj": 72090.639542,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-07-06",
+    "value": 75290.325634,
+    "vj": 72096.777247,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-07-07",
+    "value": 76161.026051,
+    "vj": 72435.2196,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-07-08",
+    "value": 76556.468692,
+    "vj": 72298.404176,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-07-09",
+    "value": 76442.916121,
+    "vj": 71652.593541,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-07-10",
+    "value": 77430.230715,
+    "vj": 72107.65007,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-07-13",
+    "value": 79437.991831,
+    "vj": 72518.636992,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-07-14",
+    "value": 80373.233427,
+    "vj": 72921.620524,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-07-15",
+    "value": 81172.791862,
+    "vj": 73188.920895,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-07-16",
+    "value": 81919.543878,
+    "vj": 73403.414846,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-07-17",
+    "value": 81742.18355,
+    "vj": 72693.796453,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-07-18",
+    "value": 82198.500258,
+    "vj": 89117.855097,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-07-20",
+    "value": 84680.403486,
+    "vj": 90535.242196,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-07-21",
+    "value": 85655.237861,
+    "vj": 90977.818506,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-07-22",
+    "value": 86084.429973,
+    "vj": 90874.752554,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-07-23",
+    "value": 86171.061621,
+    "vj": 90429.126137,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-07-24",
+    "value": 87558.075425,
+    "vj": 91283.881877,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-07-27",
+    "value": 89031.235738,
+    "vj": 91160.267996,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-07-28",
+    "value": 88589.859362,
+    "vj": 90186.633555,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-07-29",
+    "value": 89295.523668,
+    "vj": 90360.039797,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-07-30",
+    "value": 89467.232326,
+    "vj": 89999.49039,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-07-31",
+    "value": 90145.76,
+    "now": false
+   },
+   {
+    "date": "2026-08-03",
+    "value": 90702.142932,
+    "vj": 90702.142932,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-08-04",
+    "value": 90918.001625,
+    "vj": 90918.001625,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-08-05",
+    "value": 91665.523419,
+    "vj": 91665.523419,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-08-06",
+    "value": 91794.725915,
+    "vj": 91794.725915,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-08-07",
+    "value": 92489.457338,
+    "vj": 92489.457338,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-08-10",
+    "value": 92885.966202,
+    "vj": 92885.966202,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-08-11",
+    "value": 92533.38234,
+    "vj": 92533.38234,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-08-12",
+    "value": 91882.263425,
+    "vj": 91882.263425,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-08-13",
+    "value": 91445.27178,
+    "vj": 91445.27178,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-08-14",
+    "value": 90832.282809,
+    "vj": 90832.282809,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-08-17",
+    "value": 91464.937668,
+    "vj": 91464.937668,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-08-18",
+    "value": 90556.427579,
+    "vj": 90556.427579,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-08-19",
+    "value": 90682.756569,
+    "vj": 90682.756569,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-08-20",
+    "value": 90809.077535,
+    "vj": 90809.077535,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-08-21",
+    "value": 91186.188871,
+    "vj": 91186.188871,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-08-24",
+    "value": 91254.168592,
+    "vj": 91254.168592,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-08-25",
+    "value": 90448.369751,
+    "vj": 90448.369751,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-08-26",
+    "value": 90034.887748,
+    "vj": 90034.887748,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-08-27",
+    "value": 89386.75067,
+    "vj": 89386.75067,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-08-28",
+    "value": 88704.142734,
+    "vj": 88704.142734,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-08-31",
+    "value": 89125.6,
+    "now": false
+   },
+   {
+    "date": "2026-09-01",
+    "value": 89563.330376,
+    "vj": 89563.330376,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-09-02",
+    "value": 89655.578634,
+    "vj": 89655.578634,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-09-03",
+    "value": 89512.398271,
+    "vj": 89512.398271,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-09-04",
+    "value": 90464.951116,
+    "vj": 90464.951116,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-09-07",
+    "value": 90361.161959,
+    "vj": 90361.161959,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-09-08",
+    "value": 90190.953295,
+    "vj": 90190.953295,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-09-09",
+    "value": 89479.422658,
+    "vj": 89479.422658,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-09-10",
+    "value": 89000.386952,
+    "vj": 89000.386952,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-09-11",
+    "value": 89150.671882,
+    "vj": 89150.671882,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-09-14",
+    "value": 88365.597423,
+    "vj": 88365.597423,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-09-15",
+    "value": 88509.193281,
+    "vj": 88509.193281,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-09-16",
+    "value": 89568.80976,
+    "vj": 89568.80976,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-09-17",
+    "value": 89272.400268,
+    "vj": 89272.400268,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-09-18",
+    "value": 88976.776357,
+    "vj": 88976.776357,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-09-21",
+    "value": 89155.366897,
+    "vj": 89155.366897,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-09-22",
+    "value": 88628.638668,
+    "vj": 88628.638668,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-09-23",
+    "value": 88341.795766,
+    "vj": 88341.795766,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-09-24",
+    "value": 88794.879867,
+    "vj": 88794.879867,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-09-25",
+    "value": 88951.649244,
+    "vj": 88951.649244,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-09-28",
+    "value": 88492.931747,
+    "vj": 88492.931747,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-09-29",
+    "value": 87994.802983,
+    "vj": 87994.802983,
+    "now": false,
+    "daily": true
+   },
+   {
+    "date": "2026-09-30",
+    "value": 86933.49,
+    "now": false
+   }
+  ]
+ },
+ "unusual": {
+  "status": "ok",
+  "data": [
+   {
+    "row": 322,
+    "date": "2026-12-17",
+    "merchant": "Wolt",
+    "amount": 412,
+    "kind": "big",
+    "reason": "פי 4 מקנייה רגילה בקטגוריה (בד״כ ₪100)"
+   },
+   {
+    "row": 309,
+    "date": "2026-12-10",
+    "merchant": "Steam",
+    "amount": 64,
+    "kind": "double",
+    "reason": "אולי חויב פעמיים: אותו סכום גם ב-9.12"
+   },
+   {
+    "row": 299,
+    "date": "2026-12-03",
+    "merchant": "Netflix",
+    "amount": 54.9,
+    "kind": "price",
+    "reason": "המחיר השתנה: ₪65 ← ₪55"
+   },
+   {
+    "row": 273,
+    "date": "2026-11-03",
+    "merchant": "Netflix",
+    "amount": 64.9,
+    "kind": "price",
+    "reason": "המחיר השתנה: ₪55 ← ₪65"
+   }
+  ]
+ },
+ "alerts": {
+  "status": "ok",
+  "data": [
+   {
+    "key": "x273",
+    "kind": "warn",
+    "title": "Netflix",
+    "sub": "המחיר השתנה: ₪55 ← ₪65 · 2026-11-03",
+    "amount": 64.9,
+    "date": "2026-11-03"
+   },
+   {
+    "key": "x299",
+    "kind": "warn",
+    "title": "Netflix",
+    "sub": "המחיר השתנה: ₪65 ← ₪55 · 2026-12-03",
+    "amount": 54.9,
+    "date": "2026-12-03"
+   },
+   {
+    "key": "x309",
+    "kind": "warn",
+    "title": "Steam",
+    "sub": "אולי חויב פעמיים: אותו סכום גם ב-9.12 · 2026-12-10",
+    "amount": 64,
+    "date": "2026-12-10"
+   },
+   {
+    "key": "x322",
+    "kind": "warn",
+    "title": "Wolt",
+    "sub": "פי 4 מקנייה רגילה בקטגוריה (בד״כ ₪100) · 2026-12-17",
+    "amount": 412,
+    "date": "2026-12-17"
+   },
+   {
+    "key": "sSpotify",
+    "kind": "info",
+    "title": "חידוש מנוי: Spotify",
+    "sub": "ב-2026-12-28",
+    "amount": 23.9,
+    "date": "2026-12-28"
+   },
+   {
+    "key": "u2",
+    "kind": "info",
+    "title": "חידוש ביטוח רכב",
+    "sub": "עד 2026-12-30",
+    "amount": 2350,
+    "date": "2026-12-30"
+   }
+  ]
+ },
+ "buy_months": {
+  "status": "ok",
+  "data": [
+   {
+    "month": "2026-12",
+    "count": 32,
+    "total": 3288.13
+   },
+   {
+    "month": "2026-11",
+    "count": 27,
+    "total": 2473.45
+   },
+   {
+    "month": "2026-10",
+    "count": 26,
+    "total": 2504.72
+   },
+   {
+    "month": "2026-09",
+    "count": 27,
+    "total": 2733.84
+   },
+   {
+    "month": "2026-08",
+    "count": 28,
+    "total": 3839.4
+   },
+   {
+    "month": "2026-07",
+    "count": 26,
+    "total": 2373.48
+   },
+   {
+    "month": "2026-06",
+    "count": 26,
+    "total": 2445.9
+   },
+   {
+    "month": "2026-05",
+    "count": 27,
+    "total": 2473.61
+   },
+   {
+    "month": "2026-04",
+    "count": 27,
+    "total": 2423.78
+   },
+   {
+    "month": "2026-03",
+    "count": 27,
+    "total": 2558.42
+   },
+   {
+    "month": "2026-02",
+    "count": 27,
+    "total": 2523.71
+   },
+   {
+    "month": "2026-01",
+    "count": 27,
+    "total": 2746.42
+   }
+  ]
+ },
+ "year_months": {
+  "status": "ok",
+  "data": [
+   {
+    "month": "2026-01"
+   },
+   {
+    "month": "2026-02"
+   },
+   {
+    "month": "2026-03"
+   },
+   {
+    "month": "2026-04"
+   },
+   {
+    "month": "2026-05"
+   },
+   {
+    "month": "2026-06"
+   },
+   {
+    "month": "2026-07"
+   },
+   {
+    "month": "2026-08"
+   },
+   {
+    "month": "2026-09"
+   },
+   {
+    "month": "2026-10"
+   },
+   {
+    "month": "2026-11"
+   },
+   {
+    "month": "2026-12"
+   }
+  ]
+ },
+ "year_cats": {
+  "status": "ok",
+  "data": [
+   {
+    "category": "Food & Drinks",
+    "total": 15916.72
+   },
+   {
+    "category": "Transport",
+    "total": 4695.37
+   },
+   {
+    "category": "Shopping",
+    "total": 4148.76
+   },
+   {
+    "category": "Other",
+    "total": 1295.47
+   },
+   {
+    "category": "Travel",
+    "total": 1215.4
+   },
+   {
+    "category": "Health",
+    "total": 1148.2
+   },
+   {
+    "category": "Bills",
+    "total": 1068
+   },
+   {
+    "category": "Subscriptions",
+    "total": 1010.5
+   },
+   {
+    "category": "Hobbies",
+    "total": 967.88
+   },
+   {
+    "category": "Going out",
+    "total": 918.56
+   }
+  ]
+ },
+ "year_summary": {
+  "status": "ok",
+  "data": [
+   {
+    "total": 32384.86,
+    "travel": 1215.4,
+    "hobbies": 967.88,
+    "travel_share": 0.03753,
+    "avg_everyday": 2449.966364
+   }
+  ]
+ },
+ "top_merchants": {
+  "status": "ok",
+  "data": [
+   {
+    "merchant": "Shufersal",
+    "total": 7909.16,
+    "count": 49,
+    "category": "Food & Drinks"
+   },
+   {
+    "merchant": "Wolt",
+    "total": 6571,
+    "count": 61,
+    "category": "Food & Drinks"
+   },
+   {
+    "merchant": "Paz Yellow",
+    "total": 3891.78,
+    "count": 24,
+    "category": "Transport"
+   },
+   {
+    "merchant": "AliExpress",
+    "total": 2788.96,
+    "count": 24,
+    "category": "Shopping"
+   },
+   {
+    "merchant": "Aroma",
+    "total": 1436.56,
+    "count": 36,
+    "category": "Food & Drinks"
+   },
+   {
+    "merchant": "Zara",
+    "total": 1359.8,
+    "count": 9,
+    "category": "Shopping"
+   },
+   {
+    "merchant": "Bit",
+    "total": 1295.47,
+    "count": 12,
+    "category": "Other"
+   },
+   {
+    "merchant": "Hotel Plaka",
+    "total": 1215.4,
+    "count": 1,
+    "category": "Travel"
+   },
+   {
+    "merchant": "Super-Pharm",
+    "total": 1148.2,
+    "count": 12,
+    "category": "Health"
+   },
+   {
+    "merchant": "Partner",
+    "total": 1068,
+    "count": 12,
+    "category": "Bills"
+   },
+   {
+    "merchant": "Steam",
+    "total": 967.88,
+    "count": 14,
+    "category": "Hobbies"
+   },
+   {
+    "merchant": "Yes Planet",
+    "total": 918.56,
+    "count": 12,
+    "category": "Going out"
+   },
+   {
+    "merchant": "Pango",
+    "total": 803.59,
+    "count": 36,
+    "category": "Transport"
+   },
+   {
+    "merchant": "Netflix",
+    "total": 723.7,
+    "count": 13,
+    "category": "Subscriptions"
+   },
+   {
+    "merchant": "Spotify",
+    "total": 286.8,
+    "count": 12,
+    "category": "Subscriptions"
+   }
+  ]
+ },
+ "subs_summary": {
+  "status": "ok",
+  "data": [
+   {
+    "per_month": 123.8,
+    "per_year": 1485.6,
+    "active": 3
+   }
+  ]
+ },
+ "ins_summary": {
+  "status": "ok",
+  "data": [
+   {
+    "per_month": 230,
+    "per_year": 2760,
+    "policies": 2
+   }
+  ]
+ },
+ "pension_rows": {
+  "status": "ok",
+  "data": [
+   {
+    "account": "Pension · Harel comprehensive",
+    "key": "harel",
+    "name": "הראל · פנסיה מקיפה",
+    "type": "Pension fund",
+    "value": 50000,
+    "updated": "2026-12-01",
+    "fee": 0.005,
+    "yearly": 0.0831,
+    "lower": false,
+    "inactive": false
+   },
+   {
+    "account": "Provident fund · Menora",
+    "key": "menora",
+    "name": "מנורה · קופת גמל",
+    "type": "Kupat gemel (inactive)",
+    "value": null,
+    "updated": "2026-09-01",
+    "fee": 0.0023,
+    "yearly": 0.1046,
+    "lower": false,
+    "inactive": true
+   },
+   {
+    "account": "Study fund · demo",
+    "key": "Study fund · demo",
+    "name": "Study fund · demo",
+    "type": "Keren hishtalmut",
+    "value": 9000,
+    "updated": "2026-12-01",
+    "fee": 0.0018,
+    "yearly": 0.0867,
+    "lower": false,
+    "inactive": false
+   }
+  ]
+ },
+ "pension_sum": {
+  "status": "ok",
+  "data": [
+   {
+    "total": 59000,
+    "updated": "2026-12-01"
+   }
+  ]
+ },
+ "trades_all": {
+  "status": "ok",
+  "data": [
+   {
+    "date": "2024-03-10",
+    "id": "TLX",
+    "key": "tlx",
+    "symbol": "TLX",
+    "kind": "buy",
+    "units": 12000,
+    "price": 2.7,
+    "currency": "ILS",
+    "total": 32400,
+    "sure": true,
+    "name": "TLX S&P 500"
+   },
+   {
+    "date": "2025-02-10",
+    "id": "TLX",
+    "key": "tlx",
+    "symbol": "TLX",
+    "kind": "buy",
+    "units": 8000,
+    "price": 3.45,
+    "currency": "ILS",
+    "total": 27600,
+    "sure": true,
+    "name": "TLX S&P 500"
+   },
+   {
+    "date": "2026-07-20",
+    "id": "LMGN",
+    "key": "lmgn",
+    "symbol": "LMGN",
+    "kind": "buy",
+    "units": 1000,
+    "price": 4.85,
+    "currency": "USD",
+    "total": 4850,
+    "sure": true,
+    "name": "LMGN"
+   },
+   {
+    "date": "2026-12-18",
+    "id": "ZCBR",
+    "key": "zcbr",
+    "symbol": "ZCBR",
+    "kind": "buy",
+    "units": 30,
+    "price": 56.5,
+    "currency": "USD",
+    "total": 1695,
+    "sure": true,
+    "name": "ZCBR"
+   }
+  ]
+ },
+ "trades": {
+  "status": "ok",
+  "data": [
+   {
+    "date": "2026-12-18",
+    "id": "ZCBR",
+    "key": "zcbr",
+    "symbol": "ZCBR",
+    "kind": "buy",
+    "units": 30,
+    "price": 56.5,
+    "currency": "USD",
+    "total": 1695,
+    "sure": true,
+    "name": "ZCBR"
+   },
+   {
+    "date": "2026-07-20",
+    "id": "LMGN",
+    "key": "lmgn",
+    "symbol": "LMGN",
+    "kind": "buy",
+    "units": 1000,
+    "price": 4.85,
+    "currency": "USD",
+    "total": 4850,
+    "sure": true,
+    "name": "LMGN"
+   },
+   {
+    "date": "2025-02-10",
+    "id": "TLX",
+    "key": "tlx",
+    "symbol": "TLX",
+    "kind": "buy",
+    "units": 8000,
+    "price": 3.45,
+    "currency": "ILS",
+    "total": 27600,
+    "sure": true,
+    "name": "TLX S&P 500"
+   },
+   {
+    "date": "2024-03-10",
+    "id": "TLX",
+    "key": "tlx",
+    "symbol": "TLX",
+    "kind": "buy",
+    "units": 12000,
+    "price": 2.7,
+    "currency": "ILS",
+    "total": 32400,
+    "sure": true,
+    "name": "TLX S&P 500"
+   }
+  ]
+ },
+ "health_status": {
+  "status": "ok",
+  "data": [
+   {
+    "key": "quick_log",
+    "name": "Quick money log",
+    "attempt": "2026-12-21 09:23",
+    "finished": "2026-12-21 09:24",
+    "success": "2026-12-21 09:24",
+    "status": "ok",
+    "error": "",
+    "every": 14,
+    "note": "3x a day",
+    "state": "ok"
+   },
+   {
+    "key": "daily_review",
+    "name": "Daily money review",
+    "attempt": "2026-12-20 23:37",
+    "finished": "2026-12-20 23:39",
+    "success": "2026-12-20 23:39",
+    "status": "no-change",
+    "error": "",
+    "every": 26,
+    "note": "nightly",
+    "state": "ok"
+   },
+   {
+    "key": "nw_snapshot",
+    "name": "Net worth snapshot",
+    "attempt": "2026-12-20 23:30",
+    "finished": "2026-12-20 23:30",
+    "success": "2026-12-20 23:30",
+    "status": "ok",
+    "error": "",
+    "every": 26,
+    "note": "daily",
+    "state": "ok"
+   },
+   {
+    "key": "bank_check",
+    "name": "Bank check",
+    "attempt": "2026-12-19 11:42",
+    "finished": "2026-12-19 11:42",
+    "success": "2026-12-19 11:42",
+    "status": "ok",
+    "error": "",
+    "every": 168,
+    "note": "weekly, from the Bank tab",
+    "state": "ok"
+   }
+  ]
+ }
+}

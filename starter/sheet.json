@@ -1,0 +1,162 @@
+{
+ "//": "Every tab a new owner's Sheet starts with, in order. The only place where the starter Sheet is described: tools/lib/sheet.mjs makes the file and compares an existing Sheet with it. hidden: there, but out of sight. book: found by heading, in any order; the other tabs are read by position. as: how the column shows what is typed in it.",
+ "version": 1,
+ "tabs": [
+  {
+   "name": "Transactions",
+   "columns": [{ "h": "Date", "as": "date" }, { "h": "Merchant" }, { "h": "What" }, { "h": "Amount", "as": "money" }, { "h": "Category" }, { "h": "Source" }, { "h": "Card", "as": "text" }, { "h": "Flag" }, { "h": "Month" }, { "h": "Ref", "as": "text" }, { "h": "Source id", "as": "text" }]
+  },
+  {
+   "name": "Income",
+   "columns": [{ "h": "Date", "as": "date" }, { "h": "From" }, { "h": "Amount", "as": "money" }, { "h": "Type" }, { "h": "Note" }]
+  },
+  {
+   "name": "Bank",
+   "columns": [{ "h": "Date", "as": "date" }, { "h": "Time", "as": "text" }, { "h": "What" }, { "h": "Amount", "as": "money" }, { "h": "In/Out" }, { "h": "Balance after", "as": "money" }, { "h": "Source" }, { "h": "Note" }]
+  },
+  {
+   "name": "Upcoming",
+   "columns": [{ "h": "Date", "as": "date" }, { "h": "What" }, { "h": "Amount", "as": "money" }, { "h": "In/Out" }, { "h": "Source" }, { "h": "Status" }, { "h": "Note" }]
+  },
+  {
+   "name": "Subscriptions",
+   "columns": [{ "h": "Service" }, { "h": "Price", "as": "money" }, { "h": "Billing" }, { "h": "Next renewal", "as": "date" }, { "h": "Per month", "as": "money" }, { "h": "Status" }, { "h": "Note" }]
+  },
+  {
+   "name": "Insurance",
+   "columns": [{ "h": "Policy" }, { "h": "Per month", "as": "money" }, { "h": "Source" }, { "h": "Updated", "as": "date" }, { "h": "Note" }]
+  },
+  {
+   "name": "Investments",
+   "columns": [{ "h": "Account" }, { "h": "Type" }, { "h": "Holding" }, { "h": "Value", "as": "money" }, { "h": "Updated", "as": "date" }, { "h": "Note" }, { "h": "Cost", "as": "money" }]
+  },
+  {
+   "name": "Accounts",
+   "book": true,
+   "columns": [{ "h": "Account ID", "as": "text" }, { "h": "Name" }, { "h": "Institution" }, { "h": "Type" }, { "h": "Group" }, { "h": "Currency" }, { "h": "Tax" }, { "h": "Detail" }, { "h": "Status" }, { "h": "Cost method" }, { "h": "Value", "as": "money" }, { "h": "As of", "as": "date" }, { "h": "Note" }]
+  },
+  {
+   "name": "Activity",
+   "book": true,
+   "columns": [{ "h": "Date", "as": "date" }, { "h": "Account", "as": "text" }, { "h": "Type" }, { "h": "Symbol", "as": "text" }, { "h": "Quantity" }, { "h": "Price" }, { "h": "Amount", "as": "money" }, { "h": "Currency" }, { "h": "Fee", "as": "money" }, { "h": "Tax", "as": "money" }, { "h": "Link", "as": "text" }, { "h": "Import", "as": "text" }, { "h": "Fingerprint", "as": "text" }, { "h": "Status" }, { "h": "Note" }, { "h": "Category" }, { "h": "Balance", "as": "money" }]
+  },
+  {
+   "name": "Positions",
+   "book": true,
+   "columns": [{ "h": "Account", "as": "text" }, { "h": "Date", "as": "date" }, { "h": "Symbol", "as": "text" }, { "h": "Quantity" }, { "h": "Price" }, { "h": "Currency" }, { "h": "Cost", "as": "money" }, { "h": "Value", "as": "money" }, { "h": "Import", "as": "text" }, { "h": "Status" }]
+  },
+  {
+   "name": "Securities",
+   "book": true,
+   "columns": [{ "h": "Symbol", "as": "text" }, { "h": "Name" }, { "h": "Type" }, { "h": "Currency" }, { "h": "Google symbol" }, { "h": "Price now" }, { "h": "Price date", "as": "date" }, { "h": "Typed price" }, { "h": "Typed date", "as": "date" }, { "h": "Ticker", "as": "text" }, { "h": "Exchange" }, { "h": "ISIN", "as": "text" }, { "h": "Former symbols", "as": "text" }, { "h": "Also in" }]
+  },
+  {
+   "name": "Debts",
+   "book": true,
+   "columns": [{ "h": "ID", "as": "text" }, { "h": "Name" }, { "h": "Type" }, { "h": "Currency" }, { "h": "Balance", "as": "money" }, { "h": "As of", "as": "date" }, { "h": "Cards", "as": "text" }, { "h": "Payment words" }, { "h": "Status" }, { "h": "Note" }]
+  },
+  {
+   "name": "Imports",
+   "book": true,
+   "hidden": true,
+   "columns": [{ "h": "Import", "as": "text" }, { "h": "Date", "as": "date" }, { "h": "File", "as": "text" }, { "h": "Kind" }, { "h": "Account", "as": "text" }, { "h": "Rows" }, { "h": "From", "as": "date" }, { "h": "To", "as": "date" }, { "h": "Left out" }, { "h": "Lines", "as": "text" }, { "h": "Signature", "as": "text" }]
+  },
+  {
+   "name": "Rates",
+   "book": true,
+   "hidden": true,
+   "columns": [{ "h": "Date", "as": "date" }]
+  },
+  {
+   "name": "Prices",
+   "book": true,
+   "hidden": true,
+   "columns": [{ "h": "Date", "as": "date" }]
+  },
+  {
+   "name": "Pension history",
+   "hidden": true,
+   "columns": [{ "h": "Date", "as": "date" }, { "h": "Value", "as": "money" }, { "h": "Deposited", "as": "money" }, { "h": "Source" }]
+  },
+  {
+   "name": "Watchlist",
+   "hidden": true,
+   "columns": [{ "h": "List" }, { "h": "Section" }, { "h": "Google symbol" }, { "h": "Label" }, { "h": "Name" }, { "h": "Price" }, { "h": "Change" }, { "h": "Change %" }, { "h": "52w low" }, { "h": "52w high" }, { "h": "Volume" }, { "h": "Market cap" }, { "h": "Currency" }, { "h": "Last 3 months (date:close)" }, { "h": "SMA 150" }, { "h": "vs SMA 150 %" }, { "h": "ATR 14" }, { "h": "SMA 150 (a month ago)" }, { "h": "Prev close" }, { "h": "Last trade" }, { "h": "Avg volume" }, { "h": "P/E" }, { "h": "Open" }, { "h": "Day high" }, { "h": "Day low" }, { "h": "EPS" }, { "h": "Beta" }]
+  },
+  {
+   "name": "Watchlist chart",
+   "hidden": true,
+   "columns": [{ "h": "Symbol" }]
+  },
+  {
+   "name": "Alert settings",
+   "hidden": true,
+   "columns": [{ "h": "Setting" }, { "h": "Value" }, { "h": "Note" }],
+   "rows": [
+    ["Near SMA %", 3],
+    ["Stop ATR multiple", 1.5],
+    ["Paused", "FALSE"],
+    ["Lists", "all"]
+   ]
+  },
+  {
+   "name": "Health",
+   "hidden": true,
+   "columns": [{ "h": "Key", "as": "text" }, { "h": "Name", "as": "text" }, { "h": "Last attempt", "as": "text" }, { "h": "Last finished", "as": "text" }, { "h": "Last success", "as": "text" }, { "h": "Status", "as": "text" }, { "h": "Error", "as": "text" }, { "h": "Expected every (hours)", "as": "text" }, { "h": "Note", "as": "text" }]
+  },
+  {
+   "name": "Live prices",
+   "hidden": true,
+   "columns": [{ "h": "Holding" }, { "h": "Ticker" }, { "h": "Units" }, { "h": "Price at last report" }, { "h": "Price now" }, { "h": "Currency" }, { "h": "At report" }, { "h": "Now" }, { "h": "Change" }]
+  },
+  {
+   "name": "Portfolio history",
+   "hidden": true,
+   "columns": [{ "h": "Date", "as": "date" }, { "h": "Value" }]
+  },
+  {
+   "name": "Price history",
+   "hidden": true,
+   "columns": [{ "h": "Date", "as": "date" }, { "h": "Close" }, { "h": "" }, { "h": "Date", "as": "date" }, { "h": "Close" }]
+  },
+  {
+   "name": "Earlier history",
+   "hidden": true,
+   "columns": [{ "h": "Date", "as": "date" }, { "h": "Amount" }, { "h": "Confidence" }, { "h": "What" }, { "h": "Source" }]
+  },
+  {
+   "name": "Lots",
+   "hidden": true,
+   "columns": [{ "h": "Date", "as": "date" }, { "h": "Holding" }, { "h": "Action" }, { "h": "Units" }, { "h": "Price per unit" }, { "h": "Currency" }, { "h": "Total" }, { "h": "Total 2" }]
+  },
+  {
+   "name": "Holdings",
+   "hidden": true,
+   "columns": [{ "h": "Code" }, { "h": "Symbol" }, { "h": "Name" }, { "h": "Type" }, { "h": "Currency" }, { "h": "Price source" }, { "h": "Units" }, { "h": "Status" }]
+  },
+  {
+   "name": "Ledger",
+   "hidden": true,
+   "columns": [{ "h": "Date", "as": "date" }, { "h": "Settled" }, { "h": "Event" }, { "h": "Symbol" }, { "h": "Name" }, { "h": "Units" }, { "h": "Price" }, { "h": "Currency" }, { "h": "Cash 1" }, { "h": "Cash 2" }, { "h": "Fee" }, { "h": "Rate" }, { "h": "Status" }, { "h": "Source" }, { "h": "Note" }, { "h": "Code" }, { "h": "Id" }]
+  },
+  {
+   "name": "Statements",
+   "hidden": true,
+   "columns": [{ "h": "Period end", "as": "date" }, { "h": "Status" }, { "h": "Note" }, { "h": "File" }]
+  },
+  {
+   "name": "Statement positions",
+   "hidden": true,
+   "columns": [{ "h": "Period end", "as": "date" }, { "h": "Code" }, { "h": "Symbol" }, { "h": "Name" }, { "h": "Units" }, { "h": "Price" }, { "h": "Currency" }, { "h": "Value" }, { "h": "Cost" }, { "h": "Rate" }, { "h": "Id" }]
+  },
+  {
+   "name": "Market data",
+   "hidden": true,
+   "columns": [{ "h": "Date", "as": "date" }]
+  },
+  {
+   "name": "Fund prices",
+   "hidden": true,
+   "columns": [{ "h": "Date", "as": "date" }, { "h": "Symbol" }, { "h": "Price" }, { "h": "Index" }, { "h": "Status" }, { "h": "Source" }, { "h": "Note" }]
+  }]
+}

@@ -1,0 +1,341 @@
+{
+ "cash": {
+  "status": "ok",
+  "data": [
+   {
+    "month": "2026-01",
+    "label": "ינואר 2026",
+    "income": 0,
+    "expense": 0,
+    "saving": null,
+    "known": false
+   },
+   {
+    "month": "2026-02",
+    "label": "פברואר 2026",
+    "income": 0,
+    "expense": 0,
+    "saving": null,
+    "known": false
+   },
+   {
+    "month": "2026-03",
+    "label": "מרץ 2026",
+    "income": 0,
+    "expense": 0,
+    "saving": null,
+    "known": false
+   },
+   {
+    "month": "2026-04",
+    "label": "אפריל 2026",
+    "income": 0,
+    "expense": 0,
+    "saving": null,
+    "known": false
+   },
+   {
+    "month": "2026-05",
+    "label": "מאי 2026",
+    "income": 0,
+    "expense": 0,
+    "saving": null,
+    "known": false
+   },
+   {
+    "month": "2026-06",
+    "label": "יוני 2026",
+    "income": 0,
+    "expense": 0,
+    "saving": null,
+    "known": false
+   },
+   {
+    "month": "2026-07",
+    "label": "יולי 2026",
+    "income": 0,
+    "expense": 0,
+    "saving": null,
+    "known": false
+   },
+   {
+    "month": "2026-08",
+    "label": "אוגוסט 2026",
+    "income": 0,
+    "expense": 0,
+    "saving": null,
+    "known": false
+   },
+   {
+    "month": "2026-09",
+    "label": "ספטמבר 2026",
+    "income": 0,
+    "expense": 0,
+    "saving": null,
+    "known": false
+   },
+   {
+    "month": "2026-10",
+    "label": "אוקטובר 2026",
+    "income": 0,
+    "expense": 0,
+    "saving": null,
+    "known": false
+   },
+   {
+    "month": "2026-11",
+    "label": "נובמבר 2026",
+    "income": 0,
+    "expense": 0,
+    "saving": null,
+    "known": false
+   },
+   {
+    "month": "2026-12",
+    "label": "דצמבר 2026",
+    "income": 0,
+    "expense": 0,
+    "saving": null,
+    "known": false
+   }
+  ]
+ },
+ "cash_sum": {
+  "status": "ok",
+  "data": [
+   {
+    "income": 0,
+    "expense": 0,
+    "saving": null,
+    "months": 0
+   }
+  ]
+ },
+ "spend_now": {
+  "status": "ok",
+  "data": [
+   {
+    "month": "2026-12",
+    "spent": 0,
+    "prev": 0,
+    "change": null
+   }
+  ]
+ },
+ "spend_cats": {
+  "status": "ok",
+  "data": []
+ },
+ "earn_now": {
+  "status": "ok",
+  "data": [
+   {
+    "total": 0,
+    "count": 0
+   }
+  ]
+ },
+ "income_now": {
+  "status": "ok",
+  "data": []
+ },
+ "earn_days": {
+  "status": "ok",
+  "data": [
+   {
+    "day": 1,
+    "cum": 0,
+    "amount": 0,
+    "from": ""
+   }
+  ]
+ },
+ "bills": {
+  "status": "ok",
+  "data": []
+ },
+ "recent": {
+  "status": "ok",
+  "data": []
+ },
+ "bank_now": {
+  "status": "ok",
+  "data": []
+ },
+ "bank_moves": {
+  "status": "ok",
+  "data": []
+ },
+ "portfolio": {
+  "status": "ok",
+  "data": [
+   {
+    "open": [],
+    "closed": [],
+    "dust": [],
+    "issues": [],
+    "missing": [],
+    "rates": {
+     "ILS": 1
+    },
+    "statement": null
+   }
+  ]
+ },
+ "holdings": {
+  "status": "ok",
+  "data": []
+ },
+ "worth": {
+  "status": "ok",
+  "data": [
+   {
+    "total": null,
+    "complete": false,
+    "missing": [
+     "עו״ש"
+    ],
+    "missing_inv": [],
+    "excellence": 0,
+    "last_report": null,
+    "last_date": null,
+    "change": null
+   }
+  ]
+ },
+ "pf_line": {
+  "status": "ok",
+  "data": []
+ },
+ "unusual": {
+  "status": "ok",
+  "data": []
+ },
+ "alerts": {
+  "status": "ok",
+  "data": []
+ },
+ "buy_months": {
+  "status": "ok",
+  "data": []
+ },
+ "year_months": {
+  "status": "ok",
+  "data": [
+   {
+    "month": "2026-01"
+   },
+   {
+    "month": "2026-02"
+   },
+   {
+    "month": "2026-03"
+   },
+   {
+    "month": "2026-04"
+   },
+   {
+    "month": "2026-05"
+   },
+   {
+    "month": "2026-06"
+   },
+   {
+    "month": "2026-07"
+   },
+   {
+    "month": "2026-08"
+   },
+   {
+    "month": "2026-09"
+   },
+   {
+    "month": "2026-10"
+   },
+   {
+    "month": "2026-11"
+   },
+   {
+    "month": "2026-12"
+   }
+  ]
+ },
+ "year_cats": {
+  "status": "ok",
+  "data": []
+ },
+ "year_summary": {
+  "status": "ok",
+  "data": [
+   {
+    "total": 0,
+    "travel": 0,
+    "hobbies": 0,
+    "travel_share": 0,
+    "avg_everyday": 0
+   }
+  ]
+ },
+ "top_merchants": {
+  "status": "ok",
+  "data": []
+ },
+ "subs_summary": {
+  "status": "ok",
+  "data": [
+   {
+    "per_month": 0,
+    "per_year": 0,
+    "active": 0
+   }
+  ]
+ },
+ "ins_summary": {
+  "status": "ok",
+  "data": [
+   {
+    "per_month": 0,
+    "per_year": 0,
+    "policies": 0
+   }
+  ]
+ },
+ "pension_rows": {
+  "status": "ok",
+  "data": []
+ },
+ "pension_sum": {
+  "status": "ok",
+  "data": [
+   {
+    "total": 0,
+    "updated": ""
+   }
+  ]
+ },
+ "trades_all": {
+  "status": "ok",
+  "data": []
+ },
+ "trades": {
+  "status": "ok",
+  "data": []
+ },
+ "health_status": {
+  "status": "ok",
+  "data": [
+   {
+    "key": "bank_check",
+    "name": "Bank check",
+    "attempt": "",
+    "finished": "",
+    "success": "",
+    "status": "",
+    "error": "",
+    "every": 168,
+    "note": "weekly, from the Bank tab",
+    "state": "never"
+   }
+  ]
+ }
+}

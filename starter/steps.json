@@ -1,0 +1,40 @@
+{
+  "en": {
+    "tab": "Start here",
+    "title": "Set up your Arnak",
+    "intro": "Seven short steps, once, on a computer. This copy is yours: only you can open it.",
+    "terms": "Arnak is free and provided as is, without any warranty. You use it at your own responsibility. As far as the law allows, its maker takes no responsibility for lost or wrong data, or for anything else that results from using it.",
+    "steps": [
+      ["Open Extensions, then Apps Script", "It's in the menu at the top of this Sheet. A new browser tab opens. Keep this one open too, and come back to it for each next step."],
+      ["Press Deploy, then New deployment", "The page is full of code. You don't need to read or change any of it."],
+      ["Press Deploy", "Everything is already filled in. \"Only myself\" means that nobody else can open your Arnak."],
+      ["Press Authorize access", "A small window opens. Choose your Google account there."],
+      ["On Google's warning: Advanced, then Go to Arnak", "Google shows this because it hasn't reviewed Arnak. Continue only if you trust the person who gave you this Sheet."],
+      ["Press Allow", "If Google shows boxes, tick all of them and press Continue. Arnak can use this Sheet and see your email address, nothing else in your account."],
+      ["Open the link under Web app", "This is your Arnak. Bookmark it, and open it from there from now on."]
+    ],
+    "after": [
+      ["On your phone", "Send yourself the link and open it with the same Google account. Then: Share → Add to Home Screen."],
+      ["Lost the link?", "In the menu at the top of this Sheet: Arnak → Open Arnak."]
+    ]
+  },
+  "he": {
+    "tab": "מתחילים כאן",
+    "title": "מקימים את הארנק שלך",
+    "intro": "שבעה צעדים קצרים, פעם אחת, במחשב. העותק הזה שלך, ורק לך יש גישה אליו.",
+    "terms": "ארנק ניתן בחינם וכמות שהוא, בלי אחריות מכל סוג. השימוש בו הוא באחריותכם. ככל שהחוק מאפשר, מי שמפתח את ארנק לא אחראי לנתונים שאבדו או שגויים, ולא לכל דבר אחר שיקרה בעקבות השימוש.",
+    "steps": [
+      ["פותחים את Extensions ואז Apps Script", "בתפריט שלמעלה, בגיליון הזה (בעברית: \"תוספים\"). תיפתח לשונית חדשה. משאירים גם את הלשונית הזאת פתוחה, וחוזרים אליה לפני כל צעד."],
+      ["לוחצים על Deploy ואז על New deployment", "הדף מלא בקוד. לא צריך לקרוא או לשנות בו כלום."],
+      ["לוחצים על Deploy", "הכול כבר מוגדר. Only myself פירושו שאף אחד אחר לא יכול לפתוח את הארנק שלך."],
+      ["לוחצים על Authorize access", "נפתח חלון קטן. בוחרים בו את חשבון Google שלך."],
+      ["באזהרה של Google: לוחצים על Advanced ואז על Go to Arnak", "האזהרה מופיעה כי Google לא בדקה את ארנק. ממשיכים רק אם סומכים על מי ששלח לך את הגיליון. בעברית הכפתור נקרא \"מתקדם\" או \"הגדרות מתקדמות\"."],
+      ["לוחצים על Allow", "אם מופיעות תיבות סימון, מסמנים את כולן ולוחצים על Continue. ארנק יכול להשתמש בגיליון הזה ולראות את כתובת המייל שלך, ושום דבר אחר בחשבון."],
+      ["פותחים את הקישור שמתחת ל-Web app", "זה הארנק שלך. כדאי לשמור את הקישור במועדפים, ומעכשיו נכנסים דרכו."]
+    ],
+    "after": [
+      ["בטלפון", "שולחים לעצמך את הקישור ופותחים אותו עם אותו חשבון Google. אחר כך: שיתוף ← הוספה למסך הבית."],
+      ["הקישור הלך לאיבוד?", "בתפריט שלמעלה, בגיליון הזה: Arnak ← Open Arnak."]
+    ]
+  }
+}

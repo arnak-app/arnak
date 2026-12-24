@@ -1,0 +1,5 @@
+id,name,institution,type,currency,tax
+northway-individual,Northway Brokerage · individual,Northway Brokerage,Brokerage account,USD,taxable
+northway-roth,Northway · Roth IRA,Northway Brokerage,Roth IRA,USD,tax-free growth
+keystone-401k,Keystone Retirement · 401(k),Keystone Retirement,401(k),USD,tax-deferred
+harbourline-uk,Harbourline UK · account from London,Harbourline,Brokerage account,GBP,taxable
