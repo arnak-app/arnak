@@ -20,7 +20,7 @@ The last part, in Hebrew, word for word: ארנק ניתן בחינם וכמות
 Arnak itself asks for name, country, language and currency.
 
 ## 3. The ready-made Sheet
-**Address: not public yet.** Until it stands here, say so and use [the files](install-files.md). Never use a Sheet from anywhere else.
+**Address:** https://docs.google.com/spreadsheets/d/14g1DH2szbXEerEQBFCHbmbF4z0gCGgypgO6ufAuzU04/copy Never use a Sheet from anywhere else.
 
 Give one step at a time, and wait. Buttons may be in another language; pictures are in the first tabs of the Sheet.
 

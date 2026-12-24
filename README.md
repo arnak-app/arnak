@@ -47,7 +47,7 @@ It lives in a Google Sheet in your own Google Drive, and the page that shows it 
 
 ## Set it up
 
-You need an AI, a Google account and a computer. Your AI guides you through seven short steps in your own Google account. **Never give an AI your passwords or codes.** No AI has done a whole setup with this guide yet, so check each step yourself.
+You need an AI, a Google account and a computer. Your AI guides you through seven short steps in your own Google account. **The Google Sheet you copy already has the whole dashboard and its calculations inside,** so after those steps you only add your own data. **Never give an AI your passwords or codes.** No AI has done a whole setup with this guide yet, so check each step yourself.
 
 **With an AI that can run programs on your computer,** such as Claude Code, Codex, Cursor or Gemini CLI, install the skill. This needs [Node.js](https://nodejs.org) 22.20 or newer, a free program:
 
@@ -72,8 +72,7 @@ Then say: **Set up Arnak for me.** In Hebrew: **תקים לי את ארנק.**
 
 Copy the ready-made Google Sheet and follow [the same seven steps](docs/setup.md#copy-the-ready-made-sheet). They are in the Sheet too, with pictures.
 
-<!-- RELEASE: replace the next line with the address of the shared Sheet, ending in /copy. Don't publish this page without it. -->
-*The Sheet's address will be added at release.*
+**[Copy the ready-made Sheet](https://docs.google.com/spreadsheets/d/14g1DH2szbXEerEQBFCHbmbF4z0gCGgypgO6ufAuzU04/copy)**
 
 </details>
 
@@ -83,15 +82,13 @@ Copy the ready-made Google Sheet and follow [the same seven steps](docs/setup.md
 
 ### Your responsibility
 
-Arnak is free and provided as is, without any warranty. You use it at your own responsibility. As far as the law allows, its maker takes no responsibility for lost or wrong data, or for anything else that results from using it.
+Arnak is free and provided as is, without any warranty. You use it at your own responsibility. As far as the law allows, its maker takes no responsibility for lost or wrong data, or for anything else that results from using it. [Terms](https://arnak-app.github.io/terms/) · [Privacy](https://arnak-app.github.io/privacy/)
 
 <div dir="rtl">
 
-ארנק ניתן בחינם וכמות שהוא, בלי אחריות מכל סוג. השימוש בו הוא באחריותכם. ככל שהחוק מאפשר, מי שמפתח את ארנק לא אחראי לנתונים שאבדו או שגויים, ולא לכל דבר אחר שיקרה בעקבות השימוש.
+ארנק ניתן בחינם וכמות שהוא, בלי אחריות מכל סוג. השימוש בו הוא באחריותכם. ככל שהחוק מאפשר, מי שמפתח את ארנק לא אחראי לנתונים שאבדו או שגויים, ולא לכל דבר אחר שיקרה בעקבות השימוש. [תנאי שימוש](https://arnak-app.github.io/he/terms/) · [פרטיות](https://arnak-app.github.io/he/privacy/)
 
 </div>
-
-<!-- RELEASE: once the Terms page exists, link it here in both languages. -->
 
 ## Good to know before you start
 
@@ -106,9 +103,7 @@ Arnak is free and provided as is, without any warranty. You use it at your own r
 
 ### Optional bank tool
 
-A separate extension can read your transactions from some Israeli bank and card websites, using your own login. It isn't part of the setup, and Arnak works fully without it. Your login details stay in the Claude app's settings on your computer, but your balances and transactions are sent to Claude. The tool is unofficial: no bank or card company has approved it, your agreement with them may not allow it, and they may block your access. The code is here to read. Use it only for your own accounts. If you choose to use it, you do so at your own responsibility. [What it is](bank-extension/README.md)
-
-<!-- RELEASE: once the Terms page exists, end the notice with: ", as set out in the Terms", linked to that page. -->
+A separate extension can read your transactions from some Israeli bank and card websites, using your own login. It isn't part of the setup, and Arnak works fully without it. Your login details stay in the Claude app's settings on your computer, but your balances and transactions are sent to Claude. The tool is unofficial: no bank or card company has approved it, your agreement with them may not allow it, and they may block your access. The code is here to read. Use it only for your own accounts. If you choose to use it, you do so at your own responsibility, as set out in the [Terms](https://arnak-app.github.io/terms/). [What it is](bank-extension/README.md)
 
 ## Make it yours
 
