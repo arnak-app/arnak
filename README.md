@@ -23,7 +23,22 @@
 
 </div>
 
-**The dashboard starts empty. You add your own data:** import files from your bank, card or broker, or type balances yourself. It doesn't connect to your bank by itself.
+**The dashboard starts empty, and you add your own data.** It doesn't connect to your bank by itself.
+
+## Two ways to add your data
+
+| Straight into the app | Through your AI |
+|---|---|
+| Have a **CSV or Excel file** from your bank, card or broker? Press **Import** in Arnak. You can also type a balance. | Have a **PDF, a scan or another document**? Give it to your AI. It turns it into a file for Arnak and shows you every line first. |
+| The file doesn't pass through an AI. | Your AI, and the company behind it, see the document. [How it works](docs/agent/import-pdf.md) |
+
+Either way, nothing from a file is saved until you press **Add** in Arnak. Not every bank or document will work, so compare the totals with the original.
+
+<div dir="rtl">
+
+**שתי דרכים להכניס נתונים:** קובץ CSV או Excel מעלים ישר לארנק. PDF, סריקה או מסמך אחר נותנים לסוכן ה-AI שלכם: הוא הופך אותם לקובץ שארנק יודע לקרוא, ומראה לכם כל שורה לפני שמוסיפים אותה.
+
+</div>
 
 ## Your data stays with you
 
@@ -93,7 +108,6 @@ Arnak is free and provided as is, without any warranty. You use it at your own r
 ## Good to know before you start
 
 - **Files from banks and brokers:** CSV and Excel (`.xlsx`). Arnak reads the headings and asks when it isn't sure. It was tested with invented files only, so **no bank, card company or broker is promised to work**. Compare the first totals with your bank.
-- **Only have a PDF?** Your own AI can turn it into a file Arnak can import, and show you every line first. It then sees your statement. [How](docs/agent/import-pdf.md)
 - **Missing isn't zero.** Arnak shows "—" for what it doesn't know, and marks a total as partial.
 - **Tried on** Chrome on Windows and on an iPhone. Not yet on Android, Mac, iPad or Firefox. It needs an internet connection.
 - **Asking an AI about your money** is optional and off. If you switch it on, the AI company gets what the AI reads. [Exactly what it can see](docs/ask.md#permissions)
