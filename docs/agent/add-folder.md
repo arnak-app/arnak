@@ -12,7 +12,7 @@
 **"Create my Arnak documents folders in Google Drive":** a private folder `Arnak documents`, and in it an empty one for each name in their message. No names? `Bank`, `Credit cards`, `Investments`, `Pension and savings`; in Hebrew `מסמכים לארנק` with `בנק`, `כרטיסי אשראי`, `השקעות`, `פנסיה וחסכונות`. **Search first:** the main folder is there? Add only the names it lacks, and leave everything in it alone. Compare names yourself: Drive also finds similar ones. Two are the same: ask. Give them the link. You can't make folders? Give them the names. The document says what it is, not its folder.
 
 ## 1. What is new?
-List every file, also in the folders inside. Drive gives the list in parts, even a short one: go on until there are no more. Don't open them yet. Read the tab `Imports`. A file is known by its Signature, `drive:` and the file's ID; older rows only by File, its name.
+List every file, also in the folders inside. Drive gives the list in parts, even a short one: read on to the end. Don't open them yet. Read the tab `Imports`. A file is known by its Signature, `drive:` and the file's ID; older rows only by File, its name.
 
 | In `Imports` | Do |
 |---|---|
@@ -26,7 +26,7 @@ List every file, also in the folders inside. Drive gives the list in parts, even
 Nothing new? Say so and stop.
 
 ## 2. Ask once
-Name the new documents. Then, for all together: "To add these I have to read them, so the company behind me receives what is in them: names, amounts, perhaps account numbers. Is that all right?" Go on only after a yes, and leave out what they name.
+Name the new documents. Then, for all: "To add these I have to read them, so the company behind me receives what is in them: names, amounts, perhaps account numbers. Is that all right?" Go on only after a yes, and leave out what they name.
 
 ## 3. One document at a time
 See first which account and period each one covers. Then the oldest period first, and finish one before you open the next:
@@ -38,15 +38,16 @@ See first which account and period each one covers. Then the oldest period first
 
 **Don't stop at a problem.** Doesn't add up, unreadable, a line in doubt, an account you can't place: leave it out, note the question, go on with the next.
 
-A CSV or Excel file: the same rules. Not a statement (contract, payslip, insurance policy): add nothing. Only a balance (often a pension): tell them the balance and its date, to type into Arnak.
+CSV or Excel: the same rules. Not a statement (contract, payslip, insurance policy): add nothing. Only a balance (often a pension): tell them the balance and its date, to type into Arnak.
 
-Many documents? Stop after about ten, report, and offer to go on. `Imports` remembers where you were.
+Many? Stop after about ten, report, and offer to go on. `Imports` remembers where you were.
 
 ## 4. One short report
 - **Added:** document, account, period, number of lines, and whether the statement's total confirms it.
 - **Not added:** document and why: known already, no statement, or a question.
 - **A month missing** between two statements of an account: name it.
-- Your questions, all together, numbered.
-- What wasn't added isn't remembered: it comes up again next time. They can take such files out of the folder.
+- Your questions, numbered.
+- What wasn't added comes up again next time, unless they take it out of the folder.
+- The first time, say once: more history is better, 2 to 4 years back if they have it (optional).
 
-Each document can be undone by itself, in Arnak: **Add your data → Added data**.
+Undo one document, in Arnak: **Add your data → Added data**.

@@ -30,13 +30,14 @@
 Give your AI a statement (PDF, photo, Excel or CSV), or a whole Google Drive folder, and say: **Add this data to my Arnak dashboard in Google Sheets.** In Arnak, **Add your data** gives you a message to copy.
 
 - It checks the lines against the statement's own total, and asks about what is unclear. You can undo what was added.
+- **More history is better:** the last 2 to 4 years, if you have them. You can start with one statement and add older ones later.
 - **It must be able to edit your Google Sheet.** [How to connect it](docs/agent/connect-sheet.md). Without such an AI, you can type balances in Arnak, but not bring in statements.
 - Your AI, and the company behind it, see the document. A balance you type in Arnak doesn't pass through an AI.
 - **Tried only with Claude and invented statements.** Not every bank or document will work, so compare the totals with the original.
 
 <div dir="rtl">
 
-**ה-AI שלכם מכניס את הנתונים.** נותנים לו דף חשבון (PDF, צילום, אקסל או CSV), או תיקייה שלמה ב-Google Drive, וכותבים: **תוסיף את הנתונים האלה לדשבורד של ארנק ב-Google Sheets.** הוא בודק את השורות מול הסכום שבדף, ושואל על מה שלא ברור. צריכה להיות לו גישת עריכה לגיליון, והוא והחברה שמפעילה אותו רואים את המסמך. אפשר לבטל מה שנוסף. בלי AI כזה אפשר להקליד בארנק יתרות, אבל לא להכניס דפי חשבון.
+**ה-AI שלכם מכניס את הנתונים.** נותנים לו דף חשבון (PDF, צילום, אקסל או CSV), או תיקייה שלמה ב-Google Drive, וכותבים: **תוסיף את הנתונים האלה לדשבורד של ארנק ב-Google Sheets.** הוא בודק את השורות מול הסכום שבדף, ושואל על מה שלא ברור. צריכה להיות לו גישת עריכה לגיליון, והוא והחברה שמפעילה אותו רואים את המסמך. אפשר לבטל מה שנוסף. כדאי להוסיף כמה שיותר היסטוריה, 2 עד 4 שנים אחורה אם יש, ואפשר להוסיף מסמכים ישנים גם אחר כך. בלי AI כזה אפשר להקליד בארנק יתרות, אבל לא להכניס דפי חשבון.
 
 </div>
 

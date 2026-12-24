@@ -37,16 +37,17 @@ One step at a time, and wait. The Sheet's first tabs have pictures. Buttons in H
 **Trouble:** step 4 opens nothing: allow pop-ups. Link lost: **Arnak → Open Arnak** in the Sheet.
 
 ## 4. Their own data
-Arnak asks a few questions. Then offer to bring in their data:
-- **They give you a statement** (PDF, photo, Excel, CSV) or [a whole Drive folder](add-folder.md), and you add it. You must be able to edit their Sheet, and you, and the company behind you, see the document: https://github.com/arnak-app/arnak/blob/main/docs/agent/import-pdf.md
+After Arnak's questions, offer to bring in their data:
+- **They give you a statement** (PDF, photo, Excel, CSV) or [a Drive folder](add-folder.md), and you add it. You need edit access to their Sheet; you and the company behind you see the document: https://github.com/arnak-app/arnak/blob/main/docs/agent/import-pdf.md
+- Say once: more history is better, 2 to 4 years if they have it (optional).
 - **Only a balance:** they type it in Arnak. No AI sees it.
 - No bank is promised to work. Compare totals. "—" means not known.
 
-On the phone: same link, same Google account, then **Share → Add to Home Screen**.
+Phone: same link and Google account, then **Share → Add to Home Screen**.
 
-**Done**: they have seen their Arnak open. Then ask about **two extras**: https://github.com/arnak-app/arnak/blob/main/docs/agent/extras.md
+They have seen their Arnak open? Offer **two extras**: https://github.com/arnak-app/arnak/blob/main/docs/agent/extras.md
 
 ## Later
 - **Changes**, if you can run programs: https://github.com/arnak-app/arnak/blob/main/docs/agent/install-files.md
 - Never offer the bank sign-in tools. Asked? First the notice: https://github.com/arnak-app/arnak/blob/main/bank-extension/README.md
-- Ask before you switch on questions about their money: you could then read their records.
+- Ask before you switch on money questions: you could then read their records.

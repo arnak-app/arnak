@@ -47,3 +47,5 @@ Otherwise one of those rows could be this same account, and it would count twice
 [Bank or card](add-rows.md) · [Investments](add-investments.md)
 
 It says when to add at once and when to show the lines first. Keep passwords, ID numbers and full account numbers out of the Sheet. Remind them to delete copies of the document they don't need.
+
+After their first documents, say once, never as a requirement: "More history is better: the last 2 to 4 years, if you have them. You can add older documents later."
