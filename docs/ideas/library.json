@@ -3,7 +3,7 @@
   "en": "Work only in my own copy. Ask me what you need, show me a picture before you build, and don't change any existing total. If something is missing, show it as missing, not as zero.",
   "he": "עבוד רק על העותק האישי שלי. אם חסר לך מידע, שאל אותי. לפני ביצוע השינויים, הצג לי תצוגה מקדימה. אל תשנה סכומים קיימים. אם נתון חסר, ציין שהוא חסר ואל תציג אפס."
  },
- "for_ai": "Read first: docs/agent/personalize.md",
+ "for_ai": "Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md",
  "own": {
   "en": "I want my Arnak to help me with: ________. Look at what it can already show, tell me what is ready and what you'd have to build, and suggest the simplest version first.",
   "he": "אני רוצה להשתמש בארנק כדי: ________. בדוק מה כבר קיים, הסבר מה צריך לבנות, והצע קודם את הפתרון הפשוט ביותר."
@@ -30,7 +30,8 @@
    },
    "start": "months",
    "check": "Rent and standing orders are bank lines without a category: match them by their words. The groups and \"Everything else\" must add up to the spending on the Summary.",
-   "tried": null
+   "tried": null,
+   "screen": "x-household"
   },
   {
    "id": "goal",
@@ -53,7 +54,8 @@
    },
    "start": "goal",
    "check": "One account per goal. If two goals share an account, ask how the money is divided; never count it for both.",
-   "tried": null
+   "tried": null,
+   "screen": "x-goal"
   },
   {
    "id": "trip",
@@ -76,7 +78,8 @@
    },
    "start": "period",
    "check": "Payments marked out are kept with the owner's choices, not in the Sheet.",
-   "tried": null
+   "tried": null,
+   "screen": "x-trip"
   },
   {
    "id": "pets",
@@ -99,7 +102,8 @@
    },
    "start": "months",
    "check": "Insurance that is in the Insurance tab and also paid by card counts once: use the purchase.",
-   "tried": null
+   "tried": null,
+   "icon": "pet"
   },
   {
    "id": "giving",
@@ -122,7 +126,8 @@
    },
    "start": "months",
    "check": "A year whose records start halfway is marked partial.",
-   "tried": null
+   "tried": null,
+   "icon": "gift"
   },
   {
    "id": "real-estate",
@@ -158,7 +163,8 @@
     ]
    },
    "check": "Kind is value, rent or cost. Rent and costs that passed through the bank are already in Income and spending: show them, don't add them again. A value older than a year is shown with its date. The loan is the one in the Debts tab.",
-   "tried": null
+   "tried": null,
+   "icon": "home"
   },
   {
    "id": "mortgage",
@@ -198,7 +204,8 @@
    },
    "start": "loan",
    "check": "A variable or index-linked part has no certain future: show it at today's rate and say so. Keep the bank's yearly figures in the Sheet too, in a second tab \"My bank schedule\": Year | Part | Interest | Principal. Ask whether an extra payment shortens the loan or lowers the payment: the starting point calculates only the first. The balance in net worth stays the one of the Debts tab. Never show a schedule that wasn't compared with the bank's.",
-   "tried": null
+   "tried": null,
+   "screen": "x-loan"
   },
   {
    "id": "work",
@@ -238,7 +245,8 @@
    },
    "start": "payslips",
    "check": "Gross less tax and deductions must equal net; name a payslip where it doesn't, and leave its net out of the total. There can be several payslips a month, and a bonus in the bank without a payslip: say so. The tab is never added to Income.",
-   "tried": null
+   "tried": null,
+   "icon": "work"
   },
   {
    "id": "benefits",
@@ -271,7 +279,8 @@
     ]
    },
    "check": "Vested shares that are already in a broker account count there only. Without a price, show the number of shares and \"—\" for the value.",
-   "tried": null
+   "tried": null,
+   "icon": "up"
   },
   {
    "id": "freelancing",
@@ -310,7 +319,8 @@
     ]
    },
    "check": "A paid invoice is already in Income: never add it. Amounts in different currencies are shown apart.",
-   "tried": null
+   "tried": null,
+   "icon": "doc"
   },
   {
    "id": "family",
@@ -347,7 +357,8 @@
     ]
    },
    "check": "Both sides must add up to the shared total. A repayment between the two is neither income nor spending: ask how it appears in the bank, and suggest passThrough.",
-   "tried": null
+   "tried": null,
+   "icon": "person"
   },
   {
    "id": "vehicle",
@@ -384,7 +395,8 @@
     ]
    },
    "check": "Cost per distance needs two meter readings: use only the payments between them. One reading gives \"—\".",
-   "tried": null
+   "tried": null,
+   "icon": "Transport"
   },
   {
    "id": "education",
@@ -421,7 +433,8 @@
     ]
    },
    "check": "Kind is tuition, books or scholarship. If somebody else pays the tuition through the owner's account, check passThrough first. The loan is the one in the Debts tab.",
-   "tried": null
+   "tried": null,
+   "icon": "Studies"
   },
   {
    "id": "health-costs",
@@ -460,7 +473,8 @@
     ]
    },
    "check": "What came back can be less than what was claimed: use Returned for it. A refund already in Income isn't added again.",
-   "tried": null
+   "tried": null,
+   "icon": "Health"
   },
   {
    "id": "big-purchases",
@@ -492,7 +506,8 @@
     ]
    },
    "check": "These are purchases already counted: they add nothing to spending, and nothing to net worth.",
-   "tried": null
+   "tried": null,
+   "icon": "Shopping"
   },
   {
    "id": "side-business",
@@ -523,7 +538,8 @@
     ]
    },
    "check": "Side is in or out. The Summary still holds both: say so to the owner once, don't change it. A payment that fits two rows is asked about, not guessed.",
-   "tried": null
+   "tried": null,
+   "icon": "coin"
   },
   {
    "id": "caring-for-a-parent",
@@ -557,7 +573,8 @@
     ]
    },
    "check": "The payment itself is already spending. Money that comes back may look like income in the bank: ask how the owner wants it treated.",
-   "tried": null
+   "tried": null,
+   "icon": "person"
   },
   {
    "id": "retirement-date",
@@ -588,7 +605,8 @@
     ]
    },
    "check": "No assumption of your own: one that is empty gives \"—\". Spending of a year with missing months isn't a yearly spending.",
-   "tried": null
+   "tried": null,
+   "icon": "calendar"
   }
  ]
 }

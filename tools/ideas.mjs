@@ -3,7 +3,7 @@
 //   node tools/ideas.mjs ID         what an AI needs to build one idea, in a few lines
 //   node tools/ideas.mjs add ID     puts its starting point and the shared parts in app/personal/extra.js, so nothing is read or copied by hand
 //   node tools/ideas.mjs try FOLDER [en|he]   your own pages over an invented household, to look at before anything real is touched
-//   node tools/ideas.mjs --write    makes docs/ideas.md and docs/ideas.he.md again after a change of the library
+//   node tools/ideas.mjs --write    makes docs/ideas.md, docs/ideas.he.md and what the app itself needs of them (app/explore/kit.js, ideas.js) again after a change here
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
 const DOCS = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'docs');
 export const LANGS = ['en', 'he'], load = () => JSON.parse(fs.readFileSync(path.join(DOCS, 'ideas', 'library.json'), 'utf8'));
@@ -25,6 +25,11 @@ export function brief(L, id) {
   const x = L.ideas.find((i) => i.id === id); if (!x) return null;
   return [x.name.en + ' (' + x.label + '): ' + x.shows.en, 'Start: node tools/ideas.mjs add ' + x.id + (x.start ? '   (docs/ideas/' + x.start + '.js)' : '   No page of this kind is ready: build it from the parts in docs/agent/ideas-design.md'), ...(x.tab ? ['Tab: "' + x.tab.name + '", first row: ' + x.tab.columns.map((c) => c.split(': ')[0]).join(' | '), 'Read it with: My.tab(\'' + x.tab.name + '\', { ' + x.tab.columns.map((c) => { const [n, k] = c.split(': '); return (/^\w+$/.test(n) ? n : '\'' + n + '\'') + ': \'' + k + '\''; }).join(', ') + ' })'] : []), 'Take care: ' + x.check].join('\n');
 }
+/* what the app's own page Explore needs: the shared parts under another name, so that an owner's older copy of them never meets them, and the ideas that aren't a screen of Arnak */
+export const inApp = (L) => ({
+  'kit.js': '/* The parts of docs/ideas (shared.js and look.js) for the screens of Arnak itself. Made by tools/ideas.mjs --write: change them there. */\n' + ['shared', 'look'].map((f) => idea(f).replaceAll('window.My', 'window.ArnakKit')).join('\n'),
+  'ideas.js': '/* Ideas for the owner\'s own AI. Made by tools/ideas.mjs --write from docs/ideas/library.json: change them there. */\nwindow.ARNAK_EXPLORE = ' + JSON.stringify({ frame: L.frame, for_ai: L.for_ai, ideas: Object.fromEntries(L.ideas.filter((x) => !x.screen).map((x) => [x.id, { icon: x.icon, name: x.name, shows: x.shows, prompt: x.prompt }])) }, null, 1) + ';\n',
+});
 const idea = (f) => fs.readFileSync(path.join(DOCS, 'ideas', f + '.js'), 'utf8').trim() + '\n', first = (f) => idea(f).split('\n')[0];
 /* the starting point of an idea goes above what the owner already has. A part that is there is never put in twice, and never replaced */
 export function add(L, id, root = path.join(DOCS, '..')) {
@@ -50,7 +55,7 @@ export async function tryOut(folder, lang = '', root = path.join(DOCS, '..')) {
 }
 if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) {
   const L = load(), a = process.argv[2];
-  if (a === '--write') for (const l of LANGS) fs.writeFileSync(path.join(DOCS, page.file(l)), page(L, l));
+  if (a === '--write') { for (const l of LANGS) fs.writeFileSync(path.join(DOCS, page.file(l)), page(L, l)); const made = inApp(L); for (const f in made) fs.writeFileSync(path.join(DOCS, '../app/explore', f), made[f]); }
   else if (a === 'add' || a === 'try') try { if (a === 'add') console.log(add(L, process.argv[3])); else if (!process.argv[3]) throw new Error('Usage: node tools/ideas.mjs try EMPTY_FOLDER [en|he]'); else console.log('Open ' + await tryOut(process.argv[3], process.argv[4])); } catch (e) { console.error(e.message); process.exitCode = 1; }
   else if (!a) console.log(L.ideas.map((x) => x.id.padEnd(22) + x.label.padEnd(7) + x.shows.en).join('\n'));
   else { const t = brief(L, a); if (!t) { console.error('No idea called ' + a + '. The list: node tools/ideas.mjs'); process.exitCode = 1; } else console.log(t); }

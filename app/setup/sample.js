@@ -7,8 +7,10 @@
   /* what is only true of the sample stays out of the saved choices */
   const HOLD = ['dismissed', 'greetSeen', 'greetLast'], mine = {}, get = ST.get, set = ST.set; ST.get = (k, d) => (on && HOLD.includes(k) ? mine[k] ?? d : get(k, d)); ST.set = (k, v) => { if (on && HOLD.includes(k)) mine[k] = v; else set(k, v); };
 
+  /* invented amounts are written in dollars; about how much more of the owner's currency makes them look natural */
+  const rate = (cur) => ({ USD: 1, ILS: 3.6, GBP: 0.8, EUR: 0.9, JPY: 150, INR: 85, SEK: 10, NOK: 10, DKK: 7, PLN: 4, CZK: 23, HUF: 360, KRW: 1350, TWD: 32, THB: 34, TRY: 35, UAH: 41, RUB: 90, PHP: 57, VND: 25000, IDR: 16000, MXN: 18, ZAR: 18, BRL: 5, ARS: 1000, CLP: 950, COP: 4200, EGP: 49, KES: 129, NGN: 1550 }[cur] || 1);
   function make() {
-    const T = window.ArnakText, S = window.ARNAK_SETUP_TEXT[T.lang].sample, cur = T.currency, FX = { USD: 1, ILS: 3.6, GBP: 0.8, EUR: 0.9, JPY: 150, INR: 85, SEK: 10, NOK: 10, DKK: 7, PLN: 4, CZK: 23, HUF: 360, KRW: 1350, TWD: 32, THB: 34, TRY: 35, UAH: 41, RUB: 90, PHP: 57, VND: 25000, IDR: 16000, MXN: 18, ZAR: 18, BRL: 5, ARS: 1000, CLP: 950, COP: 4200, EGP: 49, KES: 129, NGN: 1550 }[cur] || 1;
+    const T = window.ArnakText, S = window.ARNAK_SETUP_TEXT[T.lang].sample, cur = T.currency, FX = rate(cur);
     const a = (v) => (v * FX).toFixed(2).replace('.', T.read.decimal === ',' ? ',' : '.'), today = window.$today(), base = Date.parse(today + 'T00:00:00Z'), day = (back) => new Date(base - back * 864e5).toISOString().slice(0, 10), Y = +today.slice(0, 4), M = +today.slice(5, 7), D = +today.slice(8);
     const at = (ago, d) => { const x = new Date(Date.UTC(Y, M - 1 - ago, d)).toISOString().slice(0, 10); return x <= today ? x : ''; }, w = (n) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };          // w: always the same "chance"
     const SHOPS = [[S[0], 'Food & Drinks', 62, 4], [S[1], 'Food & Drinks', 6, 5], [S[2], 'Transport', 41, 2], [S[3], 'Shopping', 24, 1], [S[4], 'Going out', 48, 2], [S[5], 'Health', 19, 1], [S[6], 'Hobbies', 57, 1], [S[7], 'Bills', 94, 1]], SUBS = [[S[8], 8, 6], [S[9], 11, 12], [S[10], 3, 18]];
@@ -30,7 +32,7 @@
   let tabs = null; const rows = (range) => { tabs = tabs || make(); const m = /^'?([^'!]+)'?!([A-Z]+)/.exec(range); return JSON.parse(JSON.stringify((m && m[2] === 'A' && tabs[m[1]]) || [])); }, no = async () => { throw Object.assign(new Error('sample'), { code: 'sample' }); };
   const sample = { watch(range, w) { let go = true; Promise.resolve().then(() => { if (go && on) w.data(rows(range), Date.now()); }); return () => { go = false; }; }, read: async (range) => ({ rows: rows(range), at: Date.now() }), refresh() {}, write: no, append: no };
   if (on) { P.sheets = async (...x) => (on ? sample : real.apply(P, x)); if (from) P.from = () => (on ? 0 : from()); }
-  window.ArnakSample = { on: () => on, rows, onStop: (f) => heard.push(f),
+  window.ArnakSample = { on: () => on, rate, rows, onStop: (f) => heard.push(f),
     /* back to the owner's own Sheet, in place: every tab is read again */
     stop() { if (!on) return; on = false; const A = window.ArnakData; for (const id in A.answers) delete A.answers[id]; try { localStorage.removeItem('arnak.tabs'); } catch (e) { /* nothing kept */ } if (!window.__TOUR) window.ArnakFirst.set({ start: null }); window.dash.setParams({}); A.start(); heard.forEach((f) => f()); } };
 })();

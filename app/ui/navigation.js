@@ -1,6 +1,6 @@
 /* ---------- navigation (listener only: sets hidden and class) ---------- */
 (function () {
-  for (const m of window.ArnakModules.LIST) if (m.own) { const p = document.createElement('section'), b = document.createElement('div'); p.className = 'mn-page'; p.id = m.id; p.hidden = true; p.setAttribute('aria-label', m.name); b.className = 'my-page'; p.append(b); document.querySelector('.mn-main').append(p); }
+  for (const m of [...window.ArnakModules.LIST, { id: 'explore', name: $t('explore.menu'), own: true }]) if (m.own) { const p = document.createElement('section'), b = document.createElement('div'); p.className = 'mn-page'; p.id = m.id; p.hidden = true; p.setAttribute('aria-label', m.name); b.className = 'my-page'; p.append(b); document.querySelector('.mn-main').append(p); }
   function go(id) {
     if (!window.ArnakModules.active(id)) id = 'summary';
     document.querySelectorAll('.mn-page').forEach((s) => { s.hidden = s.id !== id; });

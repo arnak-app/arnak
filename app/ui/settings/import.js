@@ -3,6 +3,8 @@
    What the file holds and what is written is decided in app/import/. Here it is shown and asked. Every line of the file is in one of the lists, and nothing is added while a question is open. */
 (function () {
   'use strict';
+  /* The owner's AI adds the documents: the page says how, and keeps what was added with its undo. Reading a file in the app itself is switched off; fileImport: true in the personal settings brings its screens back */
+  const FILES = !!window.ARNAK_ME.fileImport, TITLE = () => $t(FILES ? 'import.title' : 'add.title');
   const I = window.ArnakImport, D = window.ArnakImportFormats, B = window.ArnakRecords, K = window.ArnakSettingsUI.kit, S = I.S, { el, line, group, link, fact, seg, flip, pages, go } = K, T = window.ArnakText, ltr = (t) => '\u2066' + t + '\u2069', own = (t) => '\u2068' + t + '\u2069';          // own: a name in any language keeps its own direction
   const N = new Intl.NumberFormat(T.lang === 'he' ? 'he' : 'en-US', { maximumFractionDigits: 8 }), money = (v, c) => { if (v == null) return '—'; let f; try { f = new Intl.NumberFormat('en-US', { style: 'currency', currency: c, currencyDisplay: 'narrowSymbol' }).format(Math.abs(v)); } catch (e) { f = c + ' ' + N.format(Math.abs(v)); } return ltr((v < 0 ? '−' : '') + f); };
   const day = (d) => (d ? T.short(d, true) : '—'), kinds = () => (S.map && S.map.kind === 'positions' ? 'holdings' : 'moves'), type = (t) => $t('import.type.' + t), many = (n) => $t('import.' + kinds(), { n }), P = () => S.plan;
@@ -14,10 +16,51 @@
   /* a row that opens a list: one page serves all of them */
   const listed = (view, label, n, lv) => { const b = el('button', 'st-row st-link'); b.type = 'button'; b.dataset.k = 'go-imp_list' + view; b.append(el('span', 'st-t', label), el('span', 'st-v' + (lv ? ' l' + lv : ''), N.format(n)), el('i', 'st-go')); b.onclick = () => { S.view = view; S.more = 100; go('imp_list', 'go-imp_list' + view); }; return b; };
   const why = (r) => $t('import.why.' + ({ quote: 'columns', repeated: 'repeated', unknown: 'unreadable' }[r.why] || r.why)) + (r.what && !['columns', 'quote', 'direction'].includes(r.why) && !(r.why === 'missing') ? ' · ' + ltr(r.what) : '');
-  const ERR = ['excel', 'pdf', 'page', 'binary', 'empty', 'table', 'open', 'read', 'tab', 'heading', 'gap', 'lost', 'changed', 'dates', 'permission', 'write', 'undo', 'gone', 'many'], error = (e) => $t('import.err.' + (ERR.includes(e.id) ? e.id : 'write'), { tab: e.tab || '', row: e.row || '', n: e.n || '', rows: (e.rows || []).slice(0, 8).join(', ') });
+  const ERR = ['excel', 'pdf', 'page', 'binary', 'empty', 'table', 'open', 'read', 'tab', 'heading', 'gap', 'lost', 'changed', 'dates', 'permission', 'write', 'undo', 'gone', 'many', 'unknown'], error = (e) => $t('import.err.' + (ERR.includes(e.id) ? e.id : 'write'), { tab: e.tab || '', row: e.row || '', n: e.n || '', rows: (e.rows || []).slice(0, 8).join(', ') });
 
   /* ---------- the first page: three tabs ---------- */
   const IC = { file: K.svg('<path d="M12 15.500V5M7.500 9.500L12 5l4.500 4.500M5 15v3.500h14V15"/>'), bank: K.svg('<rect x="3.500" y="6" width="17" height="12.500" rx="2.500"/><path d="M3.500 10.500h17M7 15h4"/>'), investments: K.icon.inv, retirement: K.svg('<path d="M4 11l8-6 8 6M6 10v9h12v-9"/><path d="M12 12v4"/>'), custom: K.svg('<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M10 10v9"/>') }, icon = (n) => { const i = el('span', 'imp-ic'); i.innerHTML = IC[n]; return i; };
+  /* ---------- the page without files: three steps for the owner's own AI ---------- */
+  const GUIDE = 'https://github.com/arnak-app/arnak/blob/main/docs/agent/', ASK = { sort: 'add-and-sort', folder: 'add-folder' };
+  /* to the clipboard. Some browsers refuse inside Google's frame: then the older way, and at last the text itself, selected */
+  async function copy(text, after, done) {
+    try { await navigator.clipboard.writeText(text); done(true); return; } catch (e) { /* below */ } const t = el('textarea', 'imp-ta'); t.readOnly = true; t.dir = 'auto'; t.setAttribute('aria-label', $t('add.copyThis')); t.value = text; const old = after.parentNode.querySelector('textarea'); if (old) old.remove(); after.after(t); t.focus(); t.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (x) { /* it stays selected */ } if (ok) t.remove(); done(ok);
+  }
+  const guided = (text, k) => text + ' ' + $t('add.guide') + ' ' + GUIDE + ASK[k] + '.md';
+  function message(k) {
+    const q = el('div', 'imp-say'), said = el('span', '', $t('add.say.' + k)), b = button($t('add.copy'), () => copy(guided($t('add.say.' + k), k), q, (ok) => { if (ok) { b.textContent = $t('add.copied'); b.focus(); } else { const n = el('small', '', $t('add.selected')); n.setAttribute('role', 'status'); q.replaceWith(n); } }), 'pri', 'add-copy'); b.setAttribute('aria-live', 'polite'); said.dir = 'auto'; q.append(said, b); return q;
+  }
+  /* empty folders in Google Drive, one for each kind the owner chose in the first setup and an AI can add. The owner's AI makes them: the app has no access to Drive, and says so. The names stay the same in every message: the AI compares them to see what is missing */
+  const FOLDERS = [['bank', 'bank'], ['cards', 'cards'], ['invest', 'invest'], ['pension', 'pension', 'savings']];
+  const folders = () => { const F = window.ArnakFirst, mine = F && F.on() ? F.track() : [], l = FOLDERS.filter(([, ...k]) => k.some((x) => mine.includes(x))); return (l.length ? l : FOLDERS).map(([n]) => $t('add.folder.' + n)); };
+  function maker() {
+    const box = el('div', 'imp-make'), tree = el('div', 'imp-tree'), list = el('ul'), names = folders(), said = el('p', 'imp-told'), b = button($t('add.make'), () => copy(guided($t('add.say.make', { list: names.join(', ') }), 'folder'), said, (ok) => { said.textContent = $t(ok ? 'add.madeCopied' : 'add.madeSelected'); said.classList.add('on'); if (ok) b.focus(); }), 'pri', 'add-make'), icon1 = () => { const i = el('i'); i.innerHTML = K.svg('<path d="M3.500 7.500a2 2 0 0 1 2-2h4l2 2.500h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>'); return i; };
+    said.setAttribute('role', 'status'); const root = el('b'); root.append(icon1(), $t('add.folder.root')); list.append(...names.map((n) => { const i = el('li'); i.append(icon1(), n); return i; })); tree.append(root, list); box.append(tree, b, said); return box;
+  }
+  const connect = () => { const a = el('a', '', $t('add.connect')); a.href = GUIDE + 'connect-sheet.md'; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; };
+  function steps(b, l) {
+    const o = el('ol', 'imp-steps');
+    o.append(...l.map(([t, ...more]) => { const i = el('li'); i.append(el('b', '', $t(t))); i.append(...more.map((m) => (typeof m === 'string' ? el('small', '', $t(m)) : m))); return i; })); b.append(o);
+  }
+  const seen = () => el('p', 'imp-note', $t('add.sees'));
+  /* a small drawn chat: what the owner sends, and what comes back. Drawn, so that it fits every AI and both languages */
+  const DRAW = { copy: '<rect x="8.500" y="8.500" width="11" height="11" rx="2.500"/><path d="M15.500 8.500v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/>', clip: '<path d="M19 11.500l-7.200 7.200a4.200 4.200 0 0 1-6-6l7.700-7.700a2.800 2.800 0 0 1 4 4l-7.600 7.600a1.400 1.400 0 0 1-2-2l6.700-6.700"/>', send: '<path d="M12 19V5.500M6 11.500l6-6 6 6"/>', check: '<path d="M5.500 12.500l4.200 4.200 8.800-9.200"/>', doc: '<path d="M7 3.500h6.500L18 8v12.500H7z"/><path d="M13.500 3.500V8H18M9.800 12.500h5.400M9.800 16h5.400"/>', photo: '<rect x="4" y="5" width="16" height="14" rx="2.500"/><circle cx="9" cy="10" r="1.500"/><path d="M4.500 17l5-4 3.500 2.500 3-2.500 3.500 3"/>', table: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M4 14.500h16M10 5v14"/>' };
+  const drawn = (k) => { const i = el('i'); i.innerHTML = K.svg(DRAW[k]); return i; };
+  function chat() {
+    const c = el('div', 'imp-chat'), me = el('div', 'me'), files = el('div', 'f'), ai = el('div', 'ai'), tick = el('span', 'ok'); c.setAttribute('role', 'img'); c.setAttribute('aria-label', $t('add.chat.label'));
+    files.append(...[['doc', 'PDF'], ['photo', $t('add.chat.photo')], ['table', 'Excel']].map(([k, t]) => { const f = el('span', k); f.append(drawn(k), t); return f; })); me.append(files, el('p', '', $t('add.chat.me'))); tick.append(drawn('check')); ai.append(tick, el('p', '', $t('add.chat.ai'))); c.append(me, ai); return c;
+  }
+  function mine(b) {
+    const text = $t('add.say.sort', { list: folders().join(', ') }), box = el('div', 'imp-make'), told = el('p', 'imp-told'), what = el('details', 'imp-what'), go1 = button($t('add.copyIt'), () => copy(guided(text, 'sort'), told, (ok) => { told.textContent = $t(ok ? 'add.sortCopied' : 'add.selected'); told.classList.add('on'); if (ok) go1.focus(); }), 'pri', 'add-copy'); told.setAttribute('role', 'status'); what.append(el('summary', '', $t('add.what')), el('p', '', text)); box.append(go1, told, what);
+    const o = el('ol', 'imp-steps ic'), step = (k, t, ...more) => { const i = el('li'), x = drawn(k); x.setAttribute('aria-hidden', 'true'); i.append(x, el('b', '', $t(t)), ...more.map((m) => (typeof m === 'string' ? el('small', '', $t(m)) : m))); return i; }; o.append(step('copy', 'add.s1', box), step('clip', 'add.s2', 'add.s2s', 'add.history'), step('send', 'add.s3', 'add.s3s'));
+    const n = el('p', 'imp-note', $t('add.can') + ' '); n.append(connect());
+    b.append(chat(), o, group(null, [opens('go-imp_folder', $t('add.many'), $t('add.manySub'), '', 0, () => go('imp_folder', 'go-imp_folder')), past().length ? opens('go-imp_past', $t('add.past'), $t('add.pastSub'), '', 0, () => { S.more = 0; go('imp_past', 'go-imp_past'); }) : null]), n, seen());
+  }
+  if (!FILES) {
+    pages.imp_folder = { up: 'imp', read: true, name: () => $t('add.folder'), fill(b) { const p = el('div', 'imp-panel'); steps(p, [['add.makeH', maker()], ['add.put', 'add.putS'], ['add.sendH', message('folder')]]); const n = el('p', 'imp-note', $t('add.drive') + ' '); n.append(connect()); p.append(n, seen()); b.append(p); } };
+    pages.imp_past = { up: 'imp', read: true, name: () => $t('add.past'), live: () => LIVE(), fill: (b) => earlier(b) };
+  }
   /* what a file can be for. A kind of file belongs here only when it can really be imported */
   const PURPOSES = ['bank', 'investments', 'retirement', 'custom'], TABS = ['import', 'history', 'formats'];
   const tabRows = (id) => { const d = dash.data(id); return d.status === 'ok' ? d.data : []; }, past = () => (tabRows('b_imports').length ? I.history({ Imports: tabRows('b_imports'), Activity: tabRows('b_activity'), Positions: tabRows('b_positions') }) : []);
@@ -42,7 +85,7 @@
   const opens = (k, title, sub, value, lv, f) => { const r = el('button', 'st-row st-link'), t = el('div', 'st-t'); r.type = 'button'; r.dataset.k = k; t.append(el('span', '', title), el('small', '', sub)); r.append(t); if (value) r.append(el('span', 'st-v' + (lv ? ' l' + lv : ''), value)); r.append(el('i', 'st-go')); r.onclick = f; return r; };
   const used = (x) => [x.account ? named(x.account) : '', x.used ? ltr(day(x.used)) : ''].filter(Boolean).join(' · ') || ltr(x.header.slice(0, 4).join(' · '));
   function first(b) {
-    if (S.error) b.append(info(error(S.error), true)); b.append(zone(), bar(button($t('import.paste'), to('imp_paste'), 'imp-quiet', 'go-imp_paste')));
+    if (S.error) { b.append(info(error(S.error), true)); if (S.error.id === 'unknown' && S.held) b.append(bar(button($t('import.byHand'), () => I.byHand(), '', 'by-hand'))); } b.append(zone(), bar(button($t('import.paste'), to('imp_paste'), 'imp-quiet', 'go-imp_paste')));
     const f = I.formats().slice(0, 3); if (f.length) b.append(group($t('import.recent'), f.map((x, i) => opens('recent' + i, ltr(x.name), used(x), '', 0, () => start('', x))))); b.append(cards()); const q = K.prices('imp'); if (q) b.append(group(null, [q]));
   }
   const state = (h) => (h.state === 'undone' ? $t('import.undone') : h.state === 'part' ? $t('import.partOf', { a: N.format(h.live + h.cancelled), b: N.format(h.rows) }) : $t('import.countRows', { n: h.live }));
@@ -142,7 +185,7 @@
   function stopped(b) { b.append(info(error(S.error), true), group(null, [fact($t('import.written'), S.done == null ? '—' : N.format(S.done) + ' / ' + N.format(S.total))]), bar(button($t('import.goOn'), () => I.resume(), 'pri', 'goon'), button($t('import.otherFile'), I.reset, '', 'other'))); }
   const LIVE = () => [S.step, S.done, past().map((h) => h.live + '/' + h.cancelled), tabRows('b_activity').length, window.ArnakPrices.missing().length].join();
   /* a file that is open stays where it was when another tab, or another section of the settings, is looked at */
-  pages.imp = { read: true, name: () => $t('import.title'), live: LIVE, fill(b) { const p = el('div', 'imp-panel'), t = S.tab || 'import'; p.id = 'imp-panel'; p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', 'imp-tab-' + t); b.append(tabs(), p); (t === 'history' ? earlier : t === 'formats' ? formats : { review, sheets, stopped, done: finished, reading: progress, writing: progress }[S.step] || first)(p); } };
+  pages.imp = { read: true, name: TITLE, live: LIVE, fill(b) { if (!FILES) { const p = el('div', 'imp-panel'); p.id = 'imp-panel'; mine(p); b.append(p); return; } const p = el('div', 'imp-panel'), t = S.tab || 'import'; p.id = 'imp-panel'; p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', 'imp-tab-' + t); b.append(tabs(), p); (t === 'history' ? earlier : t === 'formats' ? formats : { review, sheets, stopped, done: finished, reading: progress, writing: progress }[S.step] || first)(p); } };
 
   /* ---------- pasted text ---------- */
   pages.imp_paste = { up: 'imp', read: true, name: () => $t('import.paste'), fill(b) { const t = el('textarea', 'imp-ta'), ok = button($t('import.continue'), async () => { const v = S.text; S.text = ''; I.paste(v); S.tab = 'import'; K.back(); }, 'pri', 'paste-ok'); t.dir = 'auto'; t.dataset.k = 'imp-text'; t.value = S.text || ''; t.spellcheck = false; t.setAttribute('aria-label', $t('import.csvText')); t.placeholder = 'Date,Type,Symbol,Quantity,Price,Amount'; ok.disabled = !t.value.trim(); t.oninput = () => { S.text = t.value; ok.disabled = !t.value.trim(); }; b.append(t, bar(ok)); } };
@@ -182,7 +225,7 @@
     if (cash() && open.length > 1) b.append(bar(button($t('import.allCount'), () => { for (const k of open) S.map.types[k] = k[0] === '+' ? 'income' : 'spending'; I.again(); K.stay(); }, '', 'all-count'))); b.append(group(null, Object.keys(w).sort((a, z) => !!w[a].type - !!w[z].type || w[z].n - w[a].n).map((k, i) => select('t' + i, w[k].label ? $t(k[0] === '+' ? 'import.cameIn' : 'import.wentOut') + ' · ' + own(w[k].label) : ltr(k), [...(w[k].type ? [] : [['', $t('import.pick')]]), ...opts], w[k].type, (v) => { S.map.types[k] = v; I.again(); }, $t('import.times', { n: N.format(w[k].n) }))))); } };
 
   /* ---------- one earlier import, and undo ---------- */
-  pages.imp_old = { up: 'imp', read: true, name: () => $t('import.anImport'), live: LIVE, fill(b) {
+  pages.imp_old = { up: FILES ? 'imp' : 'imp_past', read: true, name: () => $t(FILES ? 'import.anImport' : 'add.past'), live: LIVE, fill(b) {
     const h = past().find((x) => x.id === S.old); if (!h) return; if (S.oldError) b.append(info(error(S.oldError), true)); b.append(group(null, [fact($t('import.file'), h.file === '—' ? $t('import.pasted') : ltr(h.file)), fact($t('import.account'), named(h.account)), fact($t('import.addedOn'), day(h.date)), h.from ? fact($t('import.period'), day(h.from) + ' – ' + day(h.to)) : null, fact($t('import.written'), state(h), null, h.state === 'part' ? 1 : 0), h.left ? fact($t('import.notAdded'), N.format(h.left), ltr(h.lines), 1) : null]));
     if (h.live) { const u = button(S.undoing ? $t('import.undoing') : S.sure ? $t('import.undoSure', { n: N.format(h.live) }) : $t('import.undo'), async () => { if (!S.sure) { S.sure = true; K.stay(); return; } S.undoing = true; S.oldError = null; K.stay(); try { await I.undo(h.id); } catch (e) { S.oldError = e.problem || { id: 'write' }; } S.undoing = S.sure = false; if (S.step === 'done') I.reset(); K.stay(); }, S.sure ? 'imp-danger' : '', 'do-undo'); u.disabled = !!S.undoing; b.append(bar(u)); }
   } };
@@ -190,8 +233,8 @@
   let asked = null; I.onChange(() => { if (!/^imp/.test(K.at())) return; if (S.step === 'review' && S.purpose === 'custom' && S.map !== asked) { asked = S.map; S.tab = 'import'; if (K.at() === 'imp') { go('imp_cols', 'go-imp_cols'); return; } } K.stay(); });
 
   /* ---------- the ways in: the toolbar, and the pages a file belongs to ---------- */
-  const way = (cls, purpose, label) => { const b = el('button', cls), t = $t('import.title'); b.type = 'button'; b.innerHTML = K.icon.imp; if (label) b.append(el('span', '', label)); else { b.setAttribute('aria-label', t); b.title = t; } b.onclick = () => enter(purpose); return b; };
+  const way = (cls, purpose, label) => { const b = el('button', cls), t = TITLE(); b.type = 'button'; b.innerHTML = K.icon.imp; if (label) b.append(el('span', '', label)); else { b.setAttribute('aria-label', t); b.title = t; } b.onclick = () => enter(purpose); return b; };
   function enter(purpose) { if (S.step === 'home') { S.purpose = purpose || ''; S.prefer = null; S.error = null; } S.tab = 'import'; if (matchMedia('(max-width:640px)').matches) window.ArnakSettingsUI.phone('imp', true); else window.ArnakSettingsUI.open('imp'); }
-  if (I.can()) { const bell = document.getElementById('bell'); bell.before(way('mn-bell imp-way d-only', '')); for (const [q, p] of [['#portfolio .pf-hd', 'investments'], ['#pen-k1', 'retirement']]) { const h = document.querySelector(q); if (h) h.append(way('imp-here d-only', p, $t('import.short'))); } }
-  window.ArnakImportUI = { enter, can: I.can, phone: (page) => { const p = { stocks: 'investments', pension: 'retirement', bank: 'bank' }[page]; return p && I.can() ? way('imp-here', p, $t('import.title')) : ''; }, icon: K.icon.imp };
+  if (I.can()) { const bell = document.getElementById('bell'); bell.before(way('mn-bell imp-way d-only', '')); for (const [q, p] of [['#portfolio .pf-hd', 'investments'], ['#pen-k1', 'retirement']]) { const h = document.querySelector(q); if (h) h.append(way('imp-here d-only', p, $t(FILES ? 'import.short' : 'add.short'))); } }
+  window.ArnakImportUI = { enter, title: TITLE, can: I.can, phone: (page) => { const p = { stocks: 'investments', pension: 'retirement', bank: 'bank' }[page]; return p && I.can() ? way('imp-here', p, TITLE()) : ''; }, icon: K.icon.imp };
 })();

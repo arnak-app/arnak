@@ -14,8 +14,8 @@ compatibility: Setting up needs a computer with a browser and a Google account. 
 | They want | Do |
 |---|---|
 | Arnak of their own | Ask first: **"Do you already use Arnak anywhere?"** No: [set it up](docs/agent/install.md). It starts with what to tell them. No command is needed |
-| To add data | Two ways; tell them both. **Straight into Arnak:** a CSV or Excel file with **Import**, or a typed balance; no AI sees it. **Through you:** a PDF, a scan or another document. [Read and check it](docs/agent/import-pdf.md), then add it to their Sheet if you can edit it ([bank, card](docs/agent/add-rows.md), [investments](docs/agent/add-investments.md)), and ask about what is unclear; otherwise make a file for **Import**. You, and the company behind you, see it |
-| To ask an AI about their money | In Arnak: **Settings → Data & upkeep → Answers for Claude**. Off until they switch it on; Claude can then read their records. Other AIs: not checked |
+| To add data | They give you a statement: PDF, scan, photo, Excel or CSV. You need [edit access to their Google Sheet](docs/agent/connect-sheet.md). [Read and check it](docs/agent/import-pdf.md), then add it ([bank, card](docs/agent/add-rows.md), [investments](docs/agent/add-investments.md)), and ask about what is unclear. Many documents: they put them in one Drive folder, and you [add what is new](docs/agent/add-folder.md); or they attach them, and you [add and file them](docs/agent/add-and-sort.md). You, and the company behind you, see them. Only a balance: they type it in Arnak |
+| To ask an AI about their money | In Arnak: **Settings → Money assistant**. Off until they switch it on; Claude can then read their records. Other AIs: not checked |
 | Stock alerts in Telegram, or Apple Pay purchases added by their iPhone | [Ask, then set it up with them](docs/agent/extras.md). After a new setup, ask about both yourself. The bot's token never comes into the chat |
 | Something changed or added | Open **their** folder and follow its `AGENTS.md`. No folder yet, only the Sheet: [make one](docs/agent/install-files.md#a-copy-of-the-ready-made-sheet) |
 | A newer version | [Upgrade](docs/agent/upgrade.md) |

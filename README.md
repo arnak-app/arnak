@@ -25,18 +25,18 @@
 
 **The dashboard starts empty, and you add your own data.** It doesn't connect to your bank by itself.
 
-## Two ways to add your data
+## Your AI adds your data
 
-| Straight into the app | Through your AI |
-|---|---|
-| Have a **CSV or Excel file** from your bank, card or broker? Press **Import** in Arnak. You can also type a balance. | Have a **PDF, a scan or a photo of a statement**? Give it to your AI. If it can edit your Google Sheet, it adds the lines of your statement for you and asks about unclear ones. Otherwise it makes a file for Import. |
-| The file doesn't pass through an AI. | Your AI, and the company behind it, see the document. [How it works](docs/agent/import-pdf.md) |
+Give your AI a statement (PDF, photo, Excel or CSV), or a whole Google Drive folder, and say: **Add this data to my Arnak dashboard in Google Sheets.** In Arnak, **Add your data** gives you a message to copy.
 
-With Import, nothing is saved until you press **Add**. What your AI added can be undone in Arnak, under **Import history**. Not every bank or document will work, so compare the totals with the original.
+- It checks the lines against the statement's own total, and asks about what is unclear. You can undo what was added.
+- **It must be able to edit your Google Sheet.** [How to connect it](docs/agent/connect-sheet.md). Without such an AI, you can type balances in Arnak, but not bring in statements.
+- Your AI, and the company behind it, see the document. A balance you type in Arnak doesn't pass through an AI.
+- **Tried only with Claude and invented statements.** Not every bank or document will work, so compare the totals with the original.
 
 <div dir="rtl">
 
-**שתי דרכים להכניס נתונים:** קובץ CSV או Excel מעלים ישר לארנק. PDF, סריקה או צילום של דף חשבון נותנים לסוכן ה-AI שלכם: אם הוא יכול לערוך את הגיליון שלכם, הוא מוסיף את השורות מהדף ושואל על מה שלא ברור. אם לא, הוא מכין קובץ שמייבאים לארנק.
+**ה-AI שלכם מכניס את הנתונים.** נותנים לו דף חשבון (PDF, צילום, אקסל או CSV), או תיקייה שלמה ב-Google Drive, וכותבים: **תוסיף את הנתונים האלה לדשבורד של ארנק ב-Google Sheets.** הוא בודק את השורות מול הסכום שבדף, ושואל על מה שלא ברור. צריכה להיות לו גישת עריכה לגיליון, והוא והחברה שמפעילה אותו רואים את המסמך. אפשר לבטל מה שנוסף. בלי AI כזה אפשר להקליד בארנק יתרות, אבל לא להכניס דפי חשבון.
 
 </div>
 
@@ -45,7 +45,7 @@ With Import, nothing is saved until you press **Add**. What your AI added can be
 It lives in a Google Sheet in your own Google Drive, and the page that shows it opens only for your Google account. There is no Arnak account and no Arnak server, and the people who make Arnak can't see your data.
 
 - Someone else can see the Sheet only if you share it, or if they get into your Google account.
-- An AI sees what you show it or let it open. Arnak itself runs without one.
+- An AI sees what you show it or let it open. If you connect it to Google Sheets, it can open your other Sheets too, not only Arnak's. You can switch that off again, and looking at your dashboard needs no AI.
 
 ## What you see
 
@@ -85,9 +85,9 @@ Then say: **Set up Arnak for me.** In Hebrew: **תקים לי את ארנק.**
 <details>
 <summary><b>No AI? You can also do it by hand</b></summary>
 
-Copy the ready-made Google Sheet and follow [the same seven steps](docs/setup.md#copy-the-ready-made-sheet). They are in the Sheet too, with pictures.
+Copy the ready-made Google Sheet and follow [the same seven steps](docs/setup.md#copy-the-ready-made-sheet). They are in the Sheet too, with pictures. Without an AI you type your balances in Arnak; bringing in statements needs one.
 
-**[Copy the ready-made Sheet](https://docs.google.com/spreadsheets/d/1GQNPbpuNwQxW4L_9c1hEVELrtcfgXhpyrHFU9HI44G4/copy)**
+**[Copy the ready-made Sheet](https://docs.google.com/spreadsheets/d/1OSUTRgsNoKxm4wdetee1buLF1lH6pgXOYdGbZK_qV7Y/copy)**
 
 </details>
 
@@ -107,7 +107,7 @@ Arnak is free and provided as is, without any warranty. You use it at your own r
 
 ## Good to know before you start
 
-- **Files from banks and brokers:** CSV and Excel (`.xlsx`). Arnak reads the headings and asks when it isn't sure. It was tested with invented files only, so **no bank, card company or broker is promised to work**. Compare the first totals with your bank.
+- **Statements from banks, cards and brokers:** your AI reads them, and it can make mistakes. This was tested with invented statements only, so **no bank, card company or broker is promised to work**. Compare the first totals with your bank.
 - **Missing isn't zero.** Arnak shows "—" for what it doesn't know, and marks a total as partial.
 - **Tried on** Chrome on Windows and on an iPhone. Not yet on Android, Mac, iPad or Firefox. It needs an internet connection.
 - **Asking an AI about your money** is optional and off. If you switch it on, the AI company gets what the AI reads. [Exactly what it can see](docs/ask.md#permissions)
@@ -131,9 +131,11 @@ A separate extension can read your transactions from some Israeli bank and card 
 
 ## Make it yours
 
-Your own AI can change your Arnak: *hide the pension page*, *add a card for our trip*, *use my colors*. Changes are kept in a folder that an upgrade doesn't replace. [Ideas to start from](docs/ideas.md)
+**Explore**, in Arnak's menu, has four screens you can add with one button: household costs, a goal, a trip and a mortgage. You can remove them again.
 
-This needs [the skill](#set-it-up) and an AI that can write files on your computer. Arnak was built and tested with Claude; the others can install the skill, but haven't changed an Arnak yet.
+For anything else, your own AI can change your Arnak: *hide the pension page*, *add a card for our trip*, *use my colors*. Changes are kept in a folder that an upgrade doesn't replace. [Ideas to start from](docs/ideas.md)
+
+Changes by an AI need [the skill](#set-it-up) and an AI that can write files on your computer. Arnak was built and tested with Claude; the others can install the skill, but haven't changed an Arnak yet.
 
 ## Already use Arnak?
 

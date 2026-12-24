@@ -144,6 +144,8 @@ Skip this section and the app simply doesn't offer that fund. How prices are che
 The file names in these older steps are those of their release. [Where each file is now](../tools/moved-files.json). For a customized copy use [the upgrade guide](agent/upgrade.md).
 Use [the upgrade guide](upgrading.md) first. The checklist below assumes a verified Stage C baseline, completed staging, backups and deployment approval. For customized copies publish only the reviewed private merge.
 
+**To 2026.12.8 (from 2026.12.7):** app files only, no new tab or permission. The older setup: choosing files in the app is off unless `fileImport: true` is in `personal/settings.js`.
+
 **To 2026.12.7 (from 2026.12.6):** app files only, no new tab or permission.
 
 **To 2026.12.6 (from 2026.12.5 or earlier):** files moved into folders and private choices live in `personal/`, so don't copy file by file. Follow [the upgrade guide](agent/upgrade.md); [what to look at first](upgrading.md#coming-from-2026125-or-earlier).

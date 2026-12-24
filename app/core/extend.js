@@ -19,7 +19,7 @@
       window.dash.onData(() => { if (box.offsetWidth) paint(c, box); }); document.addEventListener('mn:go', () => paint(c, box));
     },
     /* what fills a page listed in settings.js (pages: [{ id: 'my-…', name, icon }]): draw(box, M, data) */
-    page(id, draw) { const p = document.getElementById(id); if (!p || !/^my-/.test(id)) return; const box = p.querySelector('.my-page'); PAGES[id] = draw; const go = () => { if (!p.hidden) safe(id, () => { box.replaceChildren(); draw(box, window.MN, (x) => window.dash.data(x)); }); }; window.dash.onData(go); document.addEventListener('mn:go', go); },
+    page(id, draw) { const p = document.getElementById(id); if (!p || !/^(my-|x-|explore$)/.test(id)) return; const box = p.querySelector('.my-page'); PAGES[id] = draw; const go = () => { if (!p.hidden) safe(id, () => { box.replaceChildren(); draw(box, window.MN, (x) => window.dash.data(x)); }); }; window.dash.onData(go); document.addEventListener('mn:go', go); },
     items: (page) => (CARDS[page] || []).map((c) => ({ ...c.item })),
     /* the phone: a page of the owner's own, or own cards under a stock page */
     phone(id) {

@@ -56,7 +56,9 @@ The first row holds the headings below. Columns may be in any order; other colum
 
 ## Importing files
 
-With the book on, Import appears in the toolbar, in Settings, and on the Investments and Pension pages. It takes a CSV file (chosen, dropped or pasted) with movements or holdings from a broker, or the movements of a bank account or card, when the file has headings. It shows what is new, what the Sheet has already and what can't be read, and asks what it can't be sure of. "After this import" shows the cash and shares the account will hold, to compare with the broker, and the net worth and every account before and after. Then it adds rows. No AI takes part and the file isn't sent anywhere except as rows to the owner's own Sheet.
+With the book on, **Add your data** appears in the toolbar, in Settings, and on the Bank, Investments and Pension pages. It says how the owner's own AI [adds their documents](agent/import-pdf.md). **Added data**, at its bottom, lists what came in, with undo.
+
+**Reading files in the app itself is off.** `fileImport: true` in `personal/settings.js` turns that page into Import. The rest of this section is about it; the notes on tabs, undo, prices and bank rows hold for what an AI adds as well. It takes a CSV file (chosen, dropped or pasted) with movements or holdings from a broker, or the movements of a bank account or card, when the file has headings. It shows what is new, what the Sheet has already and what can't be read, and asks what it can't be sure of. "After this import" shows the cash and shares the account will hold, to compare with the broker, and the net worth and every account before and after. Then it adds rows. No AI takes part and the file isn't sent anywhere except as rows to the owner's own Sheet.
 
 - **Tabs needed:** `Accounts`, `Activity`, `Positions` and `Imports`, with the headings above, also when empty. The app never creates a tab. `Securities` is filled when it exists. In a Claude artifact the page needs the Sheets tool `append_values` as well.
 - The `Date` columns must be in date format, headings too: Google gives new rows the look of the row above. If dates come back as numbers the app stops, says so, and sends nothing twice.
@@ -66,7 +68,7 @@ With the book on, Import appears in the toolbar, in Settings, and on the Investm
 - **Stopped halfway:** Continue, or import the same file again. Only what is missing is added.
 - **Undo** writes `cancelled` in Status. Nothing is deleted. The same file can be imported again afterwards.
 - A line that was left out stays in Notifications until its file is imported completely or undone.
-- **New securities have no price**, and their value is missing until you choose a source: Import or Settings → Investments → Prices. The last price in the files is shown there, and never used by itself.
+- **New securities have no price**, and their value is missing until you choose a source: Settings → Investments → Prices. The last price in the files is shown there, and never used by itself.
   - **Google Finance:** Look up shows the name, price, currency and day before you use it. Another currency is refused; pence and agorot are converted. Google names no currency for mutual funds: only its markets `MUTF` (US), `MUTF_CA` and `MUTF_IN` are accepted. Looking up writes a question in the security's own empty `Price now` cell and takes it out again.
   - **Your own price**, with its day. An older one is used and marked old. After 35 days (one monthly statement to the next) it still counts, but the total is marked partial and names it.
   - A price that your Sheet already works out in its own way is left alone.
@@ -82,7 +84,7 @@ With the book on, Import appears in the toolbar, in Settings, and on the Investm
   - Change an imported row through its import: undo it, or edit `Activity`. The assistant doesn't edit it.
   - A card or bank that already updates itself in Transactions or Bank should stay that way. Use files for the others.
 - Excel: `.xlsx`. A file with several sheets asks which one; hidden sheets aren't offered. Old `.xls` files must be saved as `.xlsx` first.
-- **Not yet:** PDF files. The owner's own AI can turn one into a CSV first: [how](agent/import-pdf.md). **No broker's, bank's or card's format has been checked with a real export.** Adding one: [import](agent/import.md).
+- **Not yet:** PDF files. The owner's own AI adds one: [how](agent/import-pdf.md). **No broker's, bank's or card's format has been checked with a real export.** Adding one: [import](agent/import.md).
 
 ## Rules it keeps
 

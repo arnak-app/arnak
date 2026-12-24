@@ -1,7 +1,7 @@
 /* ---------- the first setup: "the wallet" ----------
    One question at a time; what the owner tracks slides into a wallet, which opens into the app.
-   Used by apps-script/app/loader.js before the app is there (a new Sheet), and by Settings → Your setup for later changes. It saves nothing itself: the caller gives save() and finish().
-   ArnakSetup.open({ mode: 'new' | 'owner' | 'edit', step, was, lock, save(progress), finish(answers, start), tour(answers), shut() }) → { leave(), again(url), close() } */
+   Used by apps-script/app/loader.js before the app is there (a new Sheet), and by the tour. Later changes are made in Settings → Profile (ui/settings/profile.js). It saves nothing itself: the caller gives save() and finish().
+   ArnakSetup.open({ mode: 'new' | 'owner', step, was, save(progress), finish(answers, start), tour(answers) }) → { leave(), again(url), close() } */
 (function () {
   'use strict';
   const TEXT = window.ARNAK_SETUP_TEXT, MONEY = window.ARNAK_COUNTRIES, IDEAS = window.ARNAK_IDEAS, LAST = 4;
@@ -37,10 +37,10 @@
     let S = fresh(lang0), resume = 0, dir = 1, shown = '', deck = null, busy = false, error = '', end = '', url = '', picked = false;
     if (was.country && /^[A-Z]{2}$/.test(was.country)) { S.country = was.country; S.currency = MONEY[was.country] || S.currency; picked = true; } if (/^[A-Z]{3}$/.test(was.currency)) S.currency = was.currency; if (typeof was.name === 'string') S.name = was.name; if (was.track) S.track = only(was.track, ORDER); if (was.ideas) S.ideas = only(was.ideas, Object.keys(IDEAS)); S.hide = !!was.hide;
     if (o.step) S.step = o.step; else if (o.mode === 'new' && was.step > 0) resume = Math.min(was.step, LAST);
-    const owner = o.mode === 'owner', edit = o.mode === 'edit', t = (k, v = {}) => Object.keys(v).reduce((s, x) => s.replace('{' + x + '}', v[x]), TEXT[S.language][k]);
+    const owner = o.mode === 'owner', t = (k, v = {}) => Object.keys(v).reduce((s, x) => s.replace('{' + x + '}', v[x]), TEXT[S.language][k]);
 
     const host = document.createElement('div'); host.id = 'arnak-setup'; host.style.cssText = 'position:fixed;inset:0;z-index:2147483000'; const root = host.attachShadow({ mode: 'open' }), one = (s, r = root) => r.querySelector(s), before = document.activeElement;
-    root.innerHTML = `<style>${window.ARNAK_SETUP_LOOK}</style><div id="b"${edit ? ' role="dialog" aria-modal="true"' : ''}><div id="flow"><div id="ask"></div><div id="wal" aria-hidden="true"><div class="lin"></div><div id="deck"></div><div class="poc"><div class="emb"><svg viewBox="-720 -640 1240 1040" width="100"><path transform="rotate(-15)" d="${MARK}" fill="currentColor"/></svg></div><div id="who"></div></div></div></div></div>`;
+    root.innerHTML = `<style>${window.ARNAK_SETUP_LOOK}</style><div id="b"><div id="flow"><div id="ask"></div><div id="wal" aria-hidden="true"><div class="lin"></div><div id="deck"></div><div class="poc"><div class="emb"><svg viewBox="-720 -640 1240 1040" width="100"><path transform="rotate(-15)" d="${MARK}" fill="currentColor"/></svg></div><div id="who"></div></div></div></div></div>`;
     document.documentElement.append(host); const hold = (on) => { if (document.body) document.body.inert = on; }; hold(true);
 
     /* ---------- the questions ---------- */
@@ -52,13 +52,13 @@
       0: () => owner ? `<h1>${t('ownH')}</h1><p class="lead">${t('ownS')}</p>${facts([['check', 'o1'], ['check', 'o2'], ['check', 'o3']])}<div class="acts">${go('next', 'next')}</div>`
         : resume ? `<h1>${t('resumeH')}${S.name.trim() ? ', ' + esc(S.name.trim()) : ''}</h1><p class="lead">${t('kept')}</p><div class="acts">${go('next', 'resume')}${alt('over', 'over')}</div>`
         : `<h1>${t('welcome')}</h1><p class="lead">${t('welcomeS')}</p>${facts([['sheet', 'f1'], ['cloud', 'f2'], ['key', 'f3']])}<div class="acts">${go('next', 'start')}${o.tour ? alt('tour', 'tour') : ''}</div>`,
-      1: () => { const N = names(), cur = (N.cur.find((x) => x[0] === S.currency) || [0, S.currency])[1]; return `<h1>${t('youH')}</h1><p class="say">${t('s1')} <span class="fill nm"><span aria-hidden="true" id="q-size">${esc(S.name) || t('nameP')}</span><input id="q-name" autocomplete="given-name" enterkeyhint="next" maxlength="40" aria-label="${t('name')}" placeholder="${t('nameP')}" value="${esc(S.name)}"></span>, <span class="ln">${t('s2')} ${fill('q-land', t('country'), N.land, S.country)}</span> <span class="ln">${t('s3')} ${o.lock ? `<span class="fixed">${esc(cur)}</span>` : fill('q-cur', t('cur'), N.cur, S.currency)}${t('s4')}</span></p>${o.lock ? `<p class="note">${esc(t('lockCur', { c: cur }))}</p>` : ''}${edit ? '' : langs()}`; },
+      1: () => { const N = names(); return `<h1>${t('youH')}</h1><p class="say">${t('s1')} <span class="fill nm"><span aria-hidden="true" id="q-size">${esc(S.name) || t('nameP')}</span><input id="q-name" autocomplete="given-name" enterkeyhint="next" maxlength="40" aria-label="${t('name')}" placeholder="${t('nameP')}" value="${esc(S.name)}"></span>, <span class="ln">${t('s2')} ${fill('q-land', t('country'), N.land, S.country)}</span> <span class="ln">${t('s3')} ${fill('q-cur', t('cur'), N.cur, S.currency)}${t('s4')}</span></p>${langs()}`; },
       2: () => `<h1>${t('trackH')}</h1><p class="lead">${t('trackS')}</p><div class="cardz">${ORDER.map((k) => { const on = S.track.includes(k); return `<button type="button" class="cd" data-do="track:${k}" aria-pressed="${on}" style="--c:${KIND[k]}">${ico(k, 22)}<span>${t(k)}</span><em>${ico(on ? 'check' : 'plus', 16)}</em></button>`; }).join('')}</div>`,
-      3: () => `<h1>${t('miyH')}</h1>${edit ? '' : `<div class="ready"><div><h2>${t('today')}</h2><p>${t('todayS')}</p></div><button type="button" class="sw" role="switch" data-do="hide" aria-checked="${S.hide}"><span>${t('hide')}</span><i></i></button></div>`}<div class="soon"><h2>${t('ai')}</h2><p>${t('aiS')}</p></div><div class="blank">${Object.keys(IDEAS).map((k) => { const on = S.ideas.includes(k); return `<button type="button" class="bl" data-do="idea:${k}" aria-pressed="${on}">${ico(k, 22)}<b>${esc(IDEAS[k].name[S.language])}</b><small>${esc(IDEAS[k].shows[S.language])}</small><em>${ico(on ? 'check' : 'plus', 15)}<span>${t(on ? 'saved' : 'saveIdea')}</span></em></button>`; }).join('')}</div>`,
+      3: () => `<h1>${t('miyH')}</h1><div class="ready"><div><h2>${t('today')}</h2><p>${t('todayS')}</p></div><button type="button" class="sw" role="switch" data-do="hide" aria-checked="${S.hide}"><span>${t('hide')}</span><i></i></button></div><div class="soon"><h2>${t('ai')}</h2><p>${t('aiS')}</p></div><div class="blank">${Object.keys(IDEAS).map((k) => { const on = S.ideas.includes(k); return `<button type="button" class="bl" data-do="idea:${k}" aria-pressed="${on}">${ico(k, 22)}<b>${esc(IDEAS[k].name[S.language])}</b><small>${esc(IDEAS[k].shows[S.language])}</small><em>${ico(on ? 'check' : 'plus', 15)}<span>${t(on ? 'saved' : 'saveIdea')}</span></em></button>`; }).join('')}</div>`,
       4: () => `<h1>${t('dataH')}</h1><div class="ways">${[['import', 'imp'], ['manual', 'man'], ['demo', 'demo'], ['empty', 'empty']].map(([d, k]) => `<button type="button" class="way" data-do="data:${d}"><i>${ico(k, 24)}</i><span><b>${t(k)}</b><small>${t(k + 'S')}</small></span></button>`).join('')}</div>`,
     };
-    const head = () => S.step === 0 ? `<header>${mark(40)}${owner ? '' : langs()}</header>` : `<header><button type="button" class="bk" data-do="back" aria-label="${t(edit ? 'close' : 'back')}">${ico('back')}</button><div class="thr"${edit || owner ? '' : ` role="progressbar" aria-valuemin="1" aria-valuemax="${LAST}" aria-valuenow="${S.step}" aria-label="${t('stepOf', { a: S.step, b: LAST })}"`}>${edit || owner ? '' : [1, 2, 3, 4].map((n) => `<i class="${n <= S.step ? 'on' : ''}"></i>`).join('')}</div>${edit || owner ? '<span class="bk"></span>' : `<button type="button" class="skip" data-do="skip">${t('skip')}</button>`}</header>`;
-    const foot = () => (edit ? go('save', 'save') : owner && S.step ? go('save', 'openA') : S.step > 0 && S.step < LAST ? go('next', 'next') : ''), note = () => (edit || owner ? '' : S.step === 2 ? 'later' : S.step === 3 ? 'noai' : '');
+    const head = () => S.step === 0 ? `<header>${mark(40)}${owner ? '' : langs()}</header>` : `<header><button type="button" class="bk" data-do="back" aria-label="${t('back')}">${ico('back')}</button><div class="thr"${owner ? '' : ` role="progressbar" aria-valuemin="1" aria-valuemax="${LAST}" aria-valuenow="${S.step}" aria-label="${t('stepOf', { a: S.step, b: LAST })}"`}>${owner ? '' : [1, 2, 3, 4].map((n) => `<i class="${n <= S.step ? 'on' : ''}"></i>`).join('')}</div>${owner ? '<span class="bk"></span>' : `<button type="button" class="skip" data-do="skip">${t('skip')}</button>`}</header>`;
+    const foot = () => (owner && S.step ? go('save', 'openA') : S.step > 0 && S.step < LAST ? go('next', 'next') : ''), note = () => (owner ? '' : S.step === 2 ? 'later' : S.step === 3 ? 'noai' : '');
 
     /* the cards in the wallet stay the same elements, so they can slide */
     function wallet() {
@@ -74,37 +74,37 @@
     const who = () => { one('#who').textContent = S.step === 0 && !resume && !end ? '' : S.name.trim(); };
     function draw() {
       const b = one('#b'), ask = one('#ask'), key = [S.step, S.language, resume, end].join(), active = root.activeElement, keep = active && active.dataset.do, same = key === shown;
-      b.lang = S.language; b.dir = S.language === 'he' ? 'rtl' : 'ltr'; b.className = 's' + (end ? 0 : S.step) + (edit ? ' ed' : '') + (busy ? ' busy' : '') + (end === 'opening' ? ' opening' : '');
+      b.lang = S.language; b.dir = S.language === 'he' ? 'rtl' : 'ltr'; b.className = 's' + (end ? 0 : S.step) + (busy ? ' busy' : '') + (end === 'opening' ? ' opening' : '');
       const y = one('.body') ? one('.body').scrollTop : 0, x = one('.blank') ? one('.blank').scrollLeft : 0;
       if (end) ask.innerHTML = `<header>${mark(40)}</header><div class="body in" role="status"><div class="mid0"><h1 tabindex="-1">${t(end === 'opening' ? 'opening' : 'ownH')}</h1>${end === 'opening' ? '' : `<div class="acts"><a class="go" target="_top" href="${esc(url)}">${t('openA')}</a></div>`}</div></div>`;
       else ask.innerHTML = head() + `<div class="body${same ? '' : ' in'}"><div class="mid0">${Q[S.step]()}${foot() ? `<div class="acts">${foot()}</div>` : ''}<p class="err" role="alert">${error}</p>${note() ? `<p class="note">${t(note())}</p>` : ''}</div></div>`;
       ask.style.setProperty('--d', dir * (S.language === 'he' ? -1 : 1)); const first = !shown; shown = key;
       if (same) { one('.body').scrollTop = y; if (one('.blank')) one('.blank').scrollLeft = x; if (keep) { const f = one(`[data-do="${keep}"]`); if (f) f.focus({ preventScroll: true }); } }
-      else if (!first || edit) { const h = one('h1'); h.tabIndex = -1; h.focus({ preventScroll: true }); }
+      else if (!first) { const h = one('h1'); h.tabIndex = -1; h.focus({ preventScroll: true }); }
       wallet(); who();
     }
     const answers = () => ({ name: S.name.trim(), country: S.country, currency: S.currency, language: S.language, timeZone: S.timeZone, track: [...S.track], ideas: [...S.ideas], hide: S.hide }), progress = () => { if (o.mode === 'new' && o.save) { const { timeZone, ...a } = answers(); o.save({ v: 1, step: S.step, ...a }); } };
     /* the last button: the answers are saved first, and only then the wallet closes. Not saved: it says so and stays */
-    async function finish(start) { if (busy) return; busy = true; error = ''; draw(); try { await o.finish(answers(), start); busy = false; if (!edit && !url) { end = 'opening'; draw(); } } catch (e) { console.warn('[arnak] setup', e); busy = false; error = t('failed'); draw(); } }
+    async function finish(start) { if (busy) return; busy = true; error = ''; draw(); try { await o.finish(answers(), start); busy = false; if (!url) { end = 'opening'; draw(); } } catch (e) { console.warn('[arnak] setup', e); busy = false; error = t('failed'); draw(); } }
     const flip = (a, k) => { const i = a.indexOf(k); if (i < 0) a.push(k); else a.splice(i, 1); };
     const move = (n) => { dir = n; error = ''; if (n > 0 && S.step === 0 && resume) { S.step = resume; resume = 0; } else S.step = Math.max(0, S.step + n); draw(); progress(); };
     const ACT = {
-      next: () => move(1), back: () => (edit ? shut() : move(-1)), save: () => finish(''), skip: () => finish('empty'), data: (k) => finish(k), over() { S = fresh(S.language); resume = 0; picked = false; draw(); progress(); }, async tour() { if (busy) return; busy = true; draw(); await o.tour(answers()); busy = false; if (!host.isConnected) return; end = 'opening'; draw(); },
+      next: () => move(1), back: () => move(-1), save: () => finish(''), skip: () => finish('empty'), data: (k) => finish(k), over() { S = fresh(S.language); resume = 0; picked = false; draw(); progress(); }, async tour() { if (busy) return; busy = true; draw(); await o.tour(answers()); busy = false; if (!host.isConnected) return; end = 'opening'; draw(); },
       track(k) { flip(S.track, k); S.track = ORDER.filter((x) => S.track.includes(x)); draw(); }, idea(k) { flip(S.ideas, k); draw(); }, hide() { S.hide = !S.hide; draw(); },
       lang(l) { S.language = l; if (!picked && o.mode === 'new') { S.country = l === 'he' ? 'IL' : G.country; S.currency = MONEY[S.country]; } draw(); },
     };
     root.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b || busy) return; const [a, x] = b.dataset.do.split(/:(.*)/); ACT[a](x); });
-    root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && edit) shut(); if (e.key === 'Enter' && e.target.id === 'q-name') { e.preventDefault(); if (edit || owner) finish(''); else move(1); } if (edit) e.stopPropagation(); });
+    root.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'q-name') { e.preventDefault(); if (owner) finish(''); else move(1); } });
     root.addEventListener('input', (e) => { if (e.target.id !== 'q-name') return; S.name = e.target.value.slice(0, 40); one('#q-size').textContent = S.name || t('nameP'); who(); });
-    root.addEventListener('change', (e) => { const i = e.target.id; if (i === 'q-land') { S.country = e.target.value; picked = true; if (!o.lock) S.currency = MONEY[S.country] || S.currency; } else if (i === 'q-cur') { S.currency = e.target.value; picked = true; } else return; draw(); const f = one('#' + i); if (f) f.focus({ preventScroll: true }); });
+    root.addEventListener('change', (e) => { const i = e.target.id; if (i === 'q-land') { S.country = e.target.value; picked = true; S.currency = MONEY[S.country] || S.currency; } else if (i === 'q-cur') { S.currency = e.target.value; picked = true; } else return; draw(); const f = one('#' + i); if (f) f.focus({ preventScroll: true }); });
     const gone = () => { hold(false); host.remove(); window.dispatchEvent(new Event('resize')); };
-    function shut() { gone(); if (before && before.isConnected) before.focus({ preventScroll: true }); if (o.shut) o.shut(); }
+    function shut() { gone(); if (before && before.isConnected) before.focus({ preventScroll: true }); }
     draw();
     return { host, root, close: shut, hold: () => hold(true),
       /* the app is ready underneath: the cards rise out of the wallet and it opens */
       leave: () => new Promise((ok) => { if (calm()) { gone(); ok(); return; } one('#b').classList.add('leaving'); setTimeout(() => { gone(); ok(); }, 920); }),
-      /* a page that can't open itself again: one button does it */
-      again(u) { url = u; end = 'again'; draw(); } };
+      /* a page that can't open itself again: one button does it. The saving is over here, so the button must be free to tap */
+      again(u) { url = u; end = 'again'; busy = false; draw(); } };
   }
   window.ArnakSetup = { open, guess, menus, pages, KIND, ORDER, ico, mark, glyph };
 })();

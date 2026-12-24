@@ -1,6 +1,6 @@
 # Files from banks and brokers
 
-The app reads CSV and Excel (.xlsx) without AI. No [PDF](import-pdf.md). **No broker is supported yet:** no real export was checked. Say so.
+Off by default: [AIs add documents](import-pdf.md). With `fileImport: true` in `personal/settings.js` the app reads CSV and Excel. No real export was checked: **no broker is supported.** Say so.
 
 ## Before writing a format
 Try the file first:
@@ -50,9 +50,9 @@ Every line ends in one list the owner can open. What isn't certain is asked, and
 
 | Part | File |
 |---|---|
-| To cells; Excel | `import/file.js`; `import/excel.js` |
-| Columns, words, remembered formats | `import/formats.js`; words in `rules/import-words.js` |
+| To cells; Excel | `import/file.js`; `excel.js` |
+| Columns, words, formats | `import/formats.js`; `rules/import-words.js` |
 | What is new, the same, doubtful, unreadable | `import/plan.js` |
 | Balances after it; prices | `import/after.js`; `import/prices.js` |
-| Reading and writing the Sheet, continue, undo | `import/run.js` |
+| Reading, writing, undo | `import/run.js` |
 | Screens | `ui/settings/import.js`, `styles/import.css` |

@@ -27,6 +27,7 @@ Load order is the order in `app/index.html`. Files share global names, so keep t
 | List of pages, menu | `core/modules.js`, `ui/navigation.js`, `ui/settings/menu-editor.js` |
 | Settings: list, screens | `core/settings.js`, `ui/settings/settings.js` |
 | First setup ("the wallet") | `setup/setup.js`, `setup/look.js`, words in `text/setup.js`, saved ideas in `text/ideas.js`; later name and country: `setup/me.js` |
+| Settings → Profile (name, country, currency), Menu and layout → What you track and the Settings entry in the menu | `ui/settings/profile.js`, for every owner |
 | First dashboard of a new owner | `core/first.js` (what is tracked, what is there), `ui/first-steps.js`, `styles/first-steps.css`; sample data: `setup/sample.js` |
 | Mark in the menu | `ui/logo.js`; an owner's own letter or picture there stays |
 | Saved choices | `core/state.js` |

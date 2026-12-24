@@ -48,9 +48,15 @@
   const NUM = ['quantity', 'price', 'amount', 'in', 'out', 'fee', 'tax', 'value', 'cost', 'average', 'balance'], day = (v) => String(v).replace(/,?\s+\d{1,2}:\d\d.*$/, '');
   /* the order of the date and the decimal mark, when the column itself settles them */
   function look(lines, m) { const d = cellsOf(lines, m, ['date']).map(day); m.order = R.order(d); m.mixed = !m.order && d.some((v) => /^\d{1,2}[/.\-]\d{1,2}[/.\-]\d/.test(v)) && ['DMY', 'MDY'].every((x) => d.some((v) => R.date(v) && R.date(v, x) !== R.date(v))); if (m.order === 'YMD') m.order = ''; m.decimal = R.decimal(cellsOf(lines, m, NUM)); return m; }
+  /* is this a statement at all? 'yes': its columns are known and hold days and amounts. 'maybe': nothing is known, but one column holds days and another amounts, so the owner may name them. '' = something else: a list of people, a timetable */
+  function statement(file, m) {
+    const rows = linesOf(file, m).filter((l, i) => i > m.head && !l.broken && !l.other && l.cells.filter(Boolean).length > 1), isDay = (v) => ['', 'DMY', 'MDY'].some((o) => R.date(day(v), o || undefined)), isSum = (v) => /\d/.test(v) && !isDay(v) && !/[:@]|\d-\d/.test(v) && (String(v).match(/\p{L}/gu) || []).length < 4 && ['.', ','].some((d) => R.number(v, { decimal: d }) != null);
+    if (m.kind) { const has = (fs, ok) => { const l = cellsOf(linesOf(file, m), m, fs); return !l.length || l.some(ok); }; return !rows.length || ((m.kind === 'positions' || has(['date'], isDay)) && has(m.kind === 'positions' ? ['quantity'] : ['amount', 'in', 'out', 'price', 'quantity'], isSum)) ? 'yes' : ''; }
+    const most = (i, ok) => { const l = rows.map((r) => r.cells[i]).filter(Boolean); return l.length > 0 && l.length >= rows.length / 3 && l.filter(ok).length >= l.length * 0.6; }, cols = [...Array(file.width).keys()]; return rows.length && cols.some((i) => most(i, isDay)) && cols.some((i) => most(i, isSum)) ? 'maybe' : '';
+  }
   const HASH = (s) => '#' + F.hash(String(s)), coded = (t) => Object.fromEntries(Object.entries(t || {}).map(([k, v]) => [k[0] === '#' ? k : HASH(k), v]));          // a bank's descriptions can hold names of people
   /* what is worth keeping for the next file. Account numbers of the file are kept only as a code */
   const remember = (m, name) => ({ name, kind: m.kind, header: m.header, columns: m.columns, order: m.order, decimal: m.decimal, types: m.kind === 'cash' ? coded(m.types) : { ...m.types }, amountIs: m.amountIs, account: m.account === '+' ? '' : m.account, accounts: Object.fromEntries(Object.entries(m.accounts || {}).filter(([, v]) => v !== '+').map(([k, v]) => [k[0] === '#' ? k : HASH(k), v])) });
-  const API = { FIELDS, MANY, NUM, add, list: () => ADDED.slice(), detect, guess, look, linesOf, at, cellsOf, day, typeOf, baseOf, wordOf, remember, code: HASH };
+  const API = { FIELDS, MANY, NUM, add, list: () => ADDED.slice(), detect, statement, guess, look, linesOf, at, cellsOf, day, typeOf, baseOf, wordOf, remember, code: HASH };
   if (node) module.exports = API; else root.ArnakImportFormats = API;
 })(typeof window !== 'undefined' ? window : globalThis);

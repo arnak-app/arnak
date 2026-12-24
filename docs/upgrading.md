@@ -139,7 +139,7 @@ If a custom change has no clear equivalent, leave the affected feature pending. 
 ## 3. Plan dependencies in order
 
 - **Map.** The finer coasts, twelve flags and the opening view of 2026.12.5 left the release: they were one owner's. `tools/upgrade-stage.mjs` keeps them in `personal/maps.js` for an installation that had them. By hand: see that file in `app/personal.example/`.
-- **Import.** Off until the owner uses the [investment book](book.md#importing-files). It needs four tabs and the Sheets tool `append_values`; ask before adding either.
+- **Add your data.** Shown when the owner uses the [investment book](book.md#importing-files). It needs four tabs and the Sheets tool `append_values`; ask before adding either.
 - **Optional bank tools.** Only when the owner asks, after [the notice](../bank-extension/README.md). Keep existing imports and customizations. Use [Arnak Bank](../bank-extension/standard/README.md) for Hapoalim, Isracard and Amex. Use [Extra Banks](../bank-extension/extra-banks/README.md) only for listed additional providers such as Leumi, Discount, Max or Cal. Ask for provider names only. Get approval before installation or fetching. Leave unsupported providers manual and verify duplicates before changing any automation.
 
 
@@ -156,6 +156,7 @@ Apply only missing steps. Read historical guides as references. Merge script cha
 
 7. **2026.12.6.** The app's files moved into folders and private choices into `personal/`. Read [coming from 2026.12.5 or earlier](#coming-from-2026125-or-earlier) and let the [upgrade tools](agent/upgrade.md) carry them over.
 8. **2026.12.7.** App files only. The map leaves the menu when `places` in the settings has no place.
+9. **2026.12.8.** App files only. Add your data takes the place of Import: the owner's AI adds documents. Does the owner choose files in the app today? Tell them, and set `fileImport: true` in `personal/settings.js` if they want to keep it. Earlier imports and their undo stay either way.
 
 Present a proposed file and schema change list, custom decisions, required permissions, expected numeric differences, verification and rollback. Obtain explicit approval for staging and backup. Keep deployment separately gated.
 

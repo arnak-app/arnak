@@ -1,13 +1,13 @@
 # Roadmap
 
-**Now: the first public release, 2026.12.7, is out.** Faults, reliability and clearer steps come before new features.
+**Now: 2026.12.8, the second public release, is out.** Faults, reliability and clearer steps come before new features.
 
 ## In the first public release
 - A ready-made Google Sheet to copy, in seven steps, alone or guided by your own AI.
 - For an AI that can run programs: a skill that installs, changes and upgrades Arnak.
 - Arnak as a private page of the owner's own Google Sheet.
 - A short first setup, in English and Hebrew.
-- Accounts in several currencies, debts, returns, and import of CSV and Excel files.
+- Accounts in several currencies, debts, and returns. The owner's own AI adds bank, card and broker documents.
 - Optional, off until switched on: asking an AI about the figures.
 
 ## Not done yet
@@ -19,7 +19,7 @@
 ## Later, not promised
 - Installing Arnak like an app, by signing in with Google. A test worked on a computer. On an iPhone it asked to sign in again, so it is set aside.
 - Support for named banks and brokers, one at a time, each after a check with a real file whose details were removed.
-- PDF files in Import itself. In a trial, wrong amounts could pass the check, so it stays off.
+- Reading files in the app itself, without an AI. The code for CSV and Excel is there, off since 2026.12.8, because choosing a file wasn't clear enough. With PDF files wrong amounts could pass the check in a trial.
 - Several accounts in the older Bank and Ledger tabs ([proposal](accounts-proposal.md)).
 
 ## Done before
@@ -34,3 +34,4 @@
 | 2026.12.5 (2026-12-22) | larger and smaller households, second accounts, long histories, removed pages | `compatibility.md` |
 | 2026.12.6 (2026-12-24) | importing bank, card and broker files, investments in many accounts and currencies, running in the owner's own Google Sheet, a first setup, own pages | `../CHANGELOG.md` |
 | 2026.12.7 (2026-12-24) | a new copy shows only what it has: alerts, data lines and the map | `../CHANGELOG.md` |
+| 2026.12.8 (2026-12-24) | the owner's AI adds the documents, the Explore page, the profile in Settings, the money assistant's own page, Hebrew setup steps | `../CHANGELOG.md` |

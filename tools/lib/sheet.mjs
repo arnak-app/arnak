@@ -53,7 +53,7 @@ export function workbook({ currency = '', setup = '', before = [], more = [] } =
   };
   tabs.forEach((t, i) => { files[`xl/worksheets/sheet${i + 1}.xml`] = worksheet(t, NS); if (!t.pictures) return;
     files[`xl/worksheets/_rels/sheet${i + 1}.xml.rels`] = `<Relationships xmlns="${PR}"><Relationship Id="rId1" Type="${R}/drawing" Target="../drawings/drawing${i + 1}.xml"/></Relationships>`; files[`xl/drawings/drawing${i + 1}.xml`] = drawing(t.pictures);
-    files[`xl/drawings/_rels/drawing${i + 1}.xml.rels`] = `<Relationships xmlns="${PR}">${t.pictures.map((p, n) => `<Relationship Id="rId${n + 1}" Type="${R}/image" Target="../media/${path.basename(p.file)}"/>`).join('')}</Relationships>`; for (const p of t.pictures) files['xl/media/' + path.basename(p.file)] ??= fs.readFileSync(p.file); });
+    files[`xl/drawings/_rels/drawing${i + 1}.xml.rels`] = `<Relationships xmlns="${PR}">${t.pictures.map((p, n) => `<Relationship Id="rId${n + 1}" Type="${R}/image" Target="../media/${i + 1}-${path.basename(p.file)}"/>`).join('')}</Relationships>`; for (const p of t.pictures) files[`xl/media/${i + 1}-${path.basename(p.file)}`] = fs.readFileSync(p.file); });
   return zip(files);
 }
 

@@ -45,7 +45,7 @@ Add a "Household" page to my Arnak from my existing purchases and bank lines. Sh
 
 Work only in my own copy. Ask me what you need, show me a picture before you build, and don't change any existing total. If something is missing, show it as missing, not as zero.
 
-Read first: docs/agent/personalize.md
+Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md
 Arnak idea: household
 ```
 
@@ -62,7 +62,7 @@ Add a card to my Summary for one savings goal. Ask me for its name, amount, date
 
 Work only in my own copy. Ask me what you need, show me a picture before you build, and don't change any existing total. If something is missing, show it as missing, not as zero.
 
-Read first: docs/agent/personalize.md
+Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md
 Arnak idea: goal
 ```
 
@@ -79,7 +79,7 @@ Add a page for a trip. Ask me for the dates, my budget and what I paid before I 
 
 Work only in my own copy. Ask me what you need, show me a picture before you build, and don't change any existing total. If something is missing, show it as missing, not as zero.
 
-Read first: docs/agent/personalize.md
+Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md
 Arnak idea: trip
 ```
 
@@ -96,7 +96,7 @@ Add a page for my pet's costs, from my existing purchases. Ask me which shops an
 
 Work only in my own copy. Ask me what you need, show me a picture before you build, and don't change any existing total. If something is missing, show it as missing, not as zero.
 
-Read first: docs/agent/personalize.md
+Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md
 Arnak idea: pets
 ```
 
@@ -113,7 +113,7 @@ Add a page for my donations, from my existing purchases and bank lines. Ask me w
 
 Work only in my own copy. Ask me what you need, show me a picture before you build, and don't change any existing total. If something is missing, show it as missing, not as zero.
 
-Read first: docs/agent/personalize.md
+Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md
 Arnak idea: giving
 ```
 
@@ -130,7 +130,7 @@ Add a page for a property I own. Create a tab in my Sheet for its value with a d
 
 Work only in my own copy. Ask me what you need, show me a picture before you build, and don't change any existing total. If something is missing, show it as missing, not as zero.
 
-Read first: docs/agent/personalize.md
+Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md
 Arnak idea: real-estate
 ```
 
@@ -147,7 +147,7 @@ Add a mortgage page. Ask me for each part of the loan: balance, rate, type and e
 
 Work only in my own copy. Ask me what you need, show me a picture before you build, and don't change any existing total. If something is missing, show it as missing, not as zero.
 
-Read first: docs/agent/personalize.md
+Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md
 Arnak idea: mortgage
 ```
 
@@ -164,7 +164,7 @@ Add a "Work" page. Create a tab where each payslip is one row: gross, tax, other
 
 Work only in my own copy. Ask me what you need, show me a picture before you build, and don't change any existing total. If something is missing, show it as missing, not as zero.
 
-Read first: docs/agent/personalize.md
+Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md
 Arnak idea: work
 ```
 
@@ -181,7 +181,7 @@ Add a page for my employee shares. Create a tab for each vesting: grant, date, n
 
 Work only in my own copy. Ask me what you need, show me a picture before you build, and don't change any existing total. If something is missing, show it as missing, not as zero.
 
-Read first: docs/agent/personalize.md
+Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md
 Arnak idea: benefits
 ```
 
@@ -198,7 +198,7 @@ Add a page for my freelance work. Create a tab for invoices: client, amount, cur
 
 Work only in my own copy. Ask me what you need, show me a picture before you build, and don't change any existing total. If something is missing, show it as missing, not as zero.
 
-Read first: docs/agent/personalize.md
+Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md
 Arnak idea: freelancing
 ```
 
@@ -215,7 +215,7 @@ Add a "Family" page that splits shared costs between two people. Ask me for the 
 
 Work only in my own copy. Ask me what you need, show me a picture before you build, and don't change any existing total. If something is missing, show it as missing, not as zero.
 
-Read first: docs/agent/personalize.md
+Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md
 Arnak idea: family
 ```
 
@@ -232,7 +232,7 @@ Add a page for my car. Create a tab for the distance on the meter, fuel and serv
 
 Work only in my own copy. Ask me what you need, show me a picture before you build, and don't change any existing total. If something is missing, show it as missing, not as zero.
 
-Read first: docs/agent/personalize.md
+Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md
 Arnak idea: vehicle
 ```
 
@@ -249,7 +249,7 @@ Add an "Education" page. Ask me for my terms and tuition and keep them in a new 
 
 Work only in my own copy. Ask me what you need, show me a picture before you build, and don't change any existing total. If something is missing, show it as missing, not as zero.
 
-Read first: docs/agent/personalize.md
+Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md
 Arnak idea: education
 ```
 
@@ -266,7 +266,7 @@ Add a page for money I am waiting to get back from my health insurance. Create a
 
 Work only in my own copy. Ask me what you need, show me a picture before you build, and don't change any existing total. If something is missing, show it as missing, not as zero.
 
-Read first: docs/agent/personalize.md
+Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md
 Arnak idea: health-costs
 ```
 
@@ -283,7 +283,7 @@ Add a page for my big purchases. Create a tab for items: what, date, price, end 
 
 Work only in my own copy. Ask me what you need, show me a picture before you build, and don't change any existing total. If something is missing, show it as missing, not as zero.
 
-Read first: docs/agent/personalize.md
+Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md
 Arnak idea: big-purchases
 ```
 
@@ -300,7 +300,7 @@ Add a page for my side business. Create a tab that lists which shops, clients an
 
 Work only in my own copy. Ask me what you need, show me a picture before you build, and don't change any existing total. If something is missing, show it as missing, not as zero.
 
-Read first: docs/agent/personalize.md
+Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md
 Arnak idea: side-business
 ```
 
@@ -317,7 +317,7 @@ Add a page for costs I pay for a parent. Create a tab: what for, amount, who sho
 
 Work only in my own copy. Ask me what you need, show me a picture before you build, and don't change any existing total. If something is missing, show it as missing, not as zero.
 
-Read first: docs/agent/personalize.md
+Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md
 Arnak idea: caring-for-a-parent
 ```
 
@@ -334,7 +334,7 @@ Add a page that compares my savings with my yearly spending. Ask me for every as
 
 Work only in my own copy. Ask me what you need, show me a picture before you build, and don't change any existing total. If something is missing, show it as missing, not as zero.
 
-Read first: docs/agent/personalize.md
+Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md
 Arnak idea: retirement-date
 ```
 
@@ -351,7 +351,7 @@ I want my Arnak to help me with: ________. Look at what it can already show, tel
 
 Work only in my own copy. Ask me what you need, show me a picture before you build, and don't change any existing total. If something is missing, show it as missing, not as zero.
 
-Read first: docs/agent/personalize.md
+Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md
 ```
 
 </details>

@@ -37,12 +37,18 @@
     const text = document.getElementById('ask-skill').textContent.trim().replace('PASTE_THE_ADDRESS_OF_YOUR_SHEET', () => S.look.sheet);
     try { await navigator.clipboard.writeText(text); say('answersCopied'); } catch (x) { let t = b.parentNode.querySelector('textarea'); if (!t) { t = el('textarea', 'mn-inp'); t.readOnly = true; t.rows = 6; t.dir = 'ltr'; t.style.width = '100%'; t.setAttribute('aria-label', $t('settings.answersCopy')); b.after(t); } t.value = text; t.focus(); t.select(); say('answersSelected'); }
   };
-  pages.answers = { up: 'data', read: true, name: () => $t('settings.answers'), live: () => JSON.stringify(S), fill(b) {
-    if (S.error) b.append(info(S.error, true)); b.append(group(null, [flip($t('settings.answersPrepare'), null, S.on, turn, S.busy)], $t('settings.answersNote')));
-    if (S.on) { const l = S.look, ok = l && !S.error && /^CURRENT/.test(l.status), r = button($t('settings.answersRenew'), () => renew(true), '', 'ans-renew'); r.disabled = S.busy; b.append(group(null, [fact($t('settings.answersState'), S.busy ? $t('settings.answersBusy') : !l || !l.status ? $t('settings.answersNotYet') : ok ? $t('settings.answersCurrent') : $t('settings.answersOld'), null, S.busy || ok ? 0 : 1), l && l.prepared ? fact($t('settings.answersPrepared'), ltr(l.prepared)) : null]), bar(r)); }
-    const part = (title, keys, ...more) => { const g = el('section', 'st-g'); g.append(el('h4', '', $t('settings.' + title)), ...keys.map((k) => el('p', 'st-note', $t('settings.' + k))), ...more); b.append(g); };
-    if (S.on) { const c = bar(button($t('settings.answersCopy'), copy, 'pri', 'ans-copy')); c.style.marginTop = '12px'; part('answersAsk', ['answersSteps'], c); }
-    part('answersAccess', ['answersNoMore', 'answersReach', 'answersBlock', 'answersOne']); part('answersRemove', ['answersGone']);
+  const para = (k) => el('p', 'st-note', $t('settings.' + k)), part = (title, ...more) => { const g = el('section', 'st-g'); g.append(el('h4', '', $t('settings.' + title)), ...more); return g; };
+  pages.answers = { read: true, name: () => $t('settings.answers'), live: () => JSON.stringify(S), fill(b) {
+    if (S.error) b.append(info(S.error, true)); const asks = el('ul', 'st-asks'); asks.append(...[$t('settings.answersAsk1'), $t('settings.answersAsk2'), $t('settings.answersAsk3'), $t('settings.answersAsk4')].map((x) => el('li', '', x)));
+    b.append(el('h4', 'st-title', $t('settings.answersTitle')), el('p', 'st-lead', $t('settings.answersIntro')), asks, group(null, [flip($t('settings.answersPrepare'), null, S.on, turn, S.busy)], $t('settings.answersNote')));
+    const steps = el('ol', 'st-steps'), how = part('answersAsk', steps); steps.append(...[$t('settings.answersStep1'), $t('settings.answersStep2'), $t('settings.answersStep3')].map((x) => el('li', '', x))); b.append(how);
+    if (S.on) {
+      const l = S.look, ok = l && !S.error && /^CURRENT/.test(l.status), r = button($t('settings.answersRenew'), () => renew(true), '', 'ans-renew'), c = bar(button($t('settings.answersCopy'), copy, 'pri', 'ans-copy')); r.disabled = S.busy; c.style.marginTop = '12px';
+      how.append(c);
+      b.append(group(null, [fact($t('settings.answersState'), S.busy ? $t('settings.answersBusy') : !l || !l.status ? $t('settings.answersNotYet') : ok ? $t('settings.answersCurrent') : $t('settings.answersOld'), null, S.busy || ok ? 0 : 1), l && l.prepared ? fact($t('settings.answersPrepared'), ltr(l.prepared)) : null]), bar(r));
+    }
+    b.append(group(null, [K.link('answersmore')], $t('settings.answersReach')), para('answersAdvice'));
   } };
-  K.answers = () => K.link('answers', S.on ? $t('settings.answersOn') : $t('settings.answersOff'));
+  pages.answersmore = { up: 'answers', read: true, name: () => $t('settings.answersMore'), fill(b) { b.append(part('answersAccess', ...['answersNoMore', 'answersReach', 'answersBlock', 'answersOne'].map(para)), part('answersRemove', para('answersGone'))); } };
+  K.section('answers', '<path d="M20 11.500a7.500 7.500 0 0 1-11 6.600L4 19.500l1.400-4.600A7.500 7.500 0 1 1 20 11.500z"/><path d="M9 11.500h6"/>');
 })();

@@ -13,8 +13,10 @@ var MAY_WRITE = [/^(Imports|Securities|Accounts|Activity|Positions|Prices|Rates|
 var TAGS = { 'viewport': 'width=device-width,initial-scale=1,viewport-fit=cover', 'apple-mobile-web-app-capable': 'yes', 'mobile-web-app-capable': 'yes', 'theme-color': '#0B0B0D', 'apple-mobile-web-app-status-bar-style': 'black', 'color-scheme': 'dark' };
 
 function onOpen() {
-  SpreadsheetApp.getUi().createMenu('Arnak').addItem('Open Arnak', 'menuOpen').addSeparator().addItem('Go back to the previous version', 'menuBack').addToUi();
+  var he = hebrew_(); SpreadsheetApp.getUi().createMenu(he ? 'ארנק' : 'Arnak').addItem(he ? 'פתיחת ארנק' : 'Open Arnak', 'menuOpen').addSeparator().addItem(he ? 'חזרה לגרסה הקודמת' : 'Go back to the previous version', 'menuBack').addToUi();
 }
+/* the language of the person's Google account */
+function hebrew_() { try { return /^(he|iw)/i.test(Session.getActiveUserLocale()); } catch (e) { return false; } }
 function own_() {
   var a = Session.getActiveUser().getEmail(), e = Session.getEffectiveUser().getEmail();
   if (!a || a !== e) throw new Error('This Arnak is private');
@@ -337,8 +339,8 @@ function index_make_(ss, rows) {
 }
 
 /* ---------- the menu in the Sheet ---------- */
-function menuOpen() { var u = url_(); SpreadsheetApp.getUi().alert(u ? 'Your private address:\n\n' + u : 'Not online yet: Extensions → Apps Script → Deploy → New deployment → Web app → Only myself.'); }
-function menuBack() { var ui = SpreadsheetApp.getUi(); if (ui.alert('Go back to the previous version? Your data and choices stay as they are.', ui.ButtonSet.OK_CANCEL) !== ui.Button.OK) return; try { ui.alert('Now on version ' + apiBack().version); } catch (e) { ui.alert(e.message); } }
+function menuOpen() { var u = url_(), he = hebrew_(); SpreadsheetApp.getUi().alert(u ? (he ? 'הכתובת הפרטית שלך:' : 'Your private address:') + '\n\n' + u : he ? 'הארנק עוד לא פורסם. פותחים את "תוספים", בוחרים Apps Script, ושם: לפריסה, פריסה חדשה, אפליקציית אינטרנט, רק לי.' : 'Not online yet: Extensions → Apps Script → Deploy → New deployment → Web app → Only myself.'); }
+function menuBack() { var ui = SpreadsheetApp.getUi(), he = hebrew_(); if (ui.alert(he ? 'לחזור לגרסה הקודמת? הנתונים והבחירות שלך יישארו כמו שהם.' : 'Go back to the previous version? Your data and choices stay as they are.', ui.ButtonSet.OK_CANCEL) !== ui.Button.OK) return; try { ui.alert((he ? 'הגרסה עכשיו: ' : 'Now on version ') + apiBack().version); } catch (e) { ui.alert(e.message); } }
 
 /* ---------- the page of a Sheet that has no app yet ---------- */
 var FIRST = '<!DOCTYPE html><html lang="en"><head><style>html,body{margin:0;background:#0B0B0D;color:#eee;font:17px/1.5 system-ui,sans-serif}main{max-width:420px;margin:0 auto;padding:18vh 24px}h1{font-size:28px}label,a{display:block;margin-top:24px;padding:16px;border-radius:14px;background:#fff;color:#0B0B0D;font-weight:600;text-align:center;text-decoration:none;cursor:pointer}input{position:absolute;opacity:0;width:1px}label:focus-within{outline:3px solid #7aa2ff}p{color:#a9a9b2}</style></head><body><main><h1>One file to go</h1><p id="t" role="status">Choose the file “Arnak app.txt”. It is copied into this Sheet, and tabs that are missing are added. Nothing you already have is changed.</p><label id="l">Choose the file<input id="f" type="file"></label></main><script>var U=__URL__,g=function(i){return document.getElementById(i)};g("f").onchange=function(e){var f=e.target.files[0];if(!f)return;g("l").style.display="none";g("t").textContent="Installing. This takes about a minute. Keep the page open.";f.text().then(function(x){google.script.run.withSuccessHandler(function(){g("t").textContent="Arnak is installed.";var a=document.createElement("a");a.href=U;a.target="_top";a.textContent="Open Arnak";document.querySelector("main").append(a)}).withFailureHandler(function(m){g("t").textContent=m.message;g("l").style.display="";g("f").value=""}).apiInstall(x)})};</scr' + 'ipt></body></html>';

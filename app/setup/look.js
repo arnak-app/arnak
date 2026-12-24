@@ -52,8 +52,7 @@ h1{font-size:clamp(34px,4vw,52px);line-height:1.08;letter-spacing:-.03em;font-we
 @media(min-width:641px) and (max-height:700px){.s0 #flow{--pv:20vh;--pk:70px}.s2 #flow{--pv:9vh;--pk:80px}#flow{--pv:14vh}}
 
 .mn-seg{display:flex;gap:2px}.mn-seg button{border:0;background:none;padding:0 14px;cursor:pointer}
-.err{min-height:0;margin:14px 0 0;font-size:15px;color:#ffb4b4}.err:empty{display:none}.fixed{color:#fff;font-weight:650}.busy .acts,.busy .ways{opacity:.5;pointer-events:none}a.go{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
-.ed #flow{--pv:14vh}.ed .thr{visibility:hidden}
+.err{min-height:0;margin:14px 0 0;font-size:15px;color:#ffb4b4}.err:empty{display:none}.busy .acts,.busy .ways{opacity:.5;pointer-events:none}a.go{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .opening .body>*{animation:none}.opening .lead{animation:pulse 1.4s ease-in-out infinite alternate}@keyframes pulse{to{opacity:.55}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 `;

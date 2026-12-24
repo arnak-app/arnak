@@ -99,7 +99,7 @@
       /* a new owner sees only what reports in their Sheet; a line that was never set up isn't a missing report */
       const has = (k) => !window.ArnakFirst.on() || of(k), upd = [has('quick_log') && fact($t('settings.purchases'), last('quick_log'), null, lv('quick_log')), has('bank_check') && fact($t('settings.bankAndCards'), last('bank_check'), null, lv('bank_check')), (wait || has('statements')) && fact($t('settings.investmentStatements'), wait === 1 ? $t('settings.1WaitingForApproval') : wait ? $t('settings.waitingForApproval', { x: wait }) : last('statements'), wait ? $t('settings.approveThemInTheSheets') : null, wait ? 1 : lv('statements')), has('backup') && fact($t('settings.backup'), last('backup'), null, lv('backup'))].filter(Boolean);
       b.append(group(null, [link('health', c ? $t('settings.toReview', { x: c }) : $t('settings.allGood'), c ? window.mnHealth.level() : 0)]), ...(upd.length ? [group($t('common.lastUpdated'), upd)] : []),
-        group($t('settings.aboutArnak'), [link('news', $t('settings.version', { x: ltr(window.ARNAK_VERSION.v) })), window.ArnakSettingsUI.kit.update ? window.ArnakSettingsUI.kit.update() : null, window.ArnakSettingsUI.kit.answers ? window.ArnakSettingsUI.kit.answers() : null])); } },
+        group($t('settings.aboutArnak'), [link('news', $t('settings.version', { x: ltr(window.ARNAK_VERSION.v) })), window.ArnakSettingsUI.kit.update ? window.ArnakSettingsUI.kit.update() : null])); } },
     health: { up: 'data', read: true, name: () => $t('settings.dataStatus'), live: () => J(health()) + dash.data('health_status').status + sick(), fill(b) {
       const list = health(), iss = window.mnHealth.issues(); const none = list && !list.length && dash.data('health_status').status === 'ok'; if (!list || (!list.length && !none)) { b.append(empty(list ? $t('common.loading') : $t('settings.couldntReadTheDataStatus'), !list)); return; }
       if (iss.length) b.append(group($t('settings.needsAttention'), [link('issues', String(iss.length), 1)]));
@@ -189,5 +189,6 @@
   const V = ['inv.range', 'inv.fund', 'inv.unit'], seen = V.map((k) => C.get(k)); ST.ready.then(() => { mark(); if (used) return; first(); V.forEach((k, i) => { if (C.get(k) !== seen[i]) document.dispatchEvent(new CustomEvent('mn:settings', { detail: k })); }); });
   window.ArnakSettingsUI = { open, phone, eye,
     /* for pages kept in a file of their own (import.js) */
-    kit: { el, line, group, link, fact, seg, flip, empty, icon: IC, svg, pages: PAGES, go, back: goBack, at: () => (where ? at : ''), stay: () => { if (where) show('stay'); } } };
+    kit: { /* another section of the settings, with its own place in the side list and on the phone: first, or before Data */
+      section(id, icon, first) { if (TOP.includes(id)) return; IC[id] = svg(icon); if (first) { TOP.unshift(id); if (!where && at === 'general') at = id; } else TOP.splice(TOP.indexOf('data'), 0, id); }, el, line, group, link, fact, seg, flip, empty, icon: IC, svg, pages: PAGES, go, back: goBack, at: () => (where ? at : ''), stay: () => { if (where) show('stay'); } } };
 })();

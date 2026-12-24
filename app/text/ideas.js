@@ -71,4 +71,4 @@ window.ARNAK_IDEAS = {
   }
  }
 };
-window.ARNAK_IDEAS_AI = "Read first: docs/agent/personalize.md";
+window.ARNAK_IDEAS_AI = "Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md";

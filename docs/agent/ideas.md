@@ -1,6 +1,8 @@
 # Build an idea from Make It Yours
 
-The owner chose an idea, or has one of their own. Everything goes in `app/personal/` and stays there in an upgrade. Don't open `docs/ideas.md` or `docs/ideas/library.json`: they are for people.
+The owner chose an idea, or has one of their own. Everything goes in `app/personal/` and stays there in an upgrade. Household, a goal, a trip and a mortgage are screens of Arnak already: Explore in the menu, "Add to my Arnak". Build those only for what they can't do. Don't open `docs/ideas.md` or `docs/ideas/library.json`: they are for people.
+
+**First, the owner's folder.** Go on in the Arnak folder of an earlier change (with `arnak.json`): a new one would take the earlier screens away. No folder and a copied ready-made Sheet: [make one from it](install-files.md). Afterwards the app file goes in through Settings, Data & upkeep, Update Arnak.
 
 1. `node tools/ideas.mjs ID` prints what this idea needs. The ID is in the prompt, after "Arnak idea". Without an ID: `node tools/ideas.mjs` lists them.
 2. **Ask** only what the prompt says to ask, in one message. Say what is ready in Arnak and what you will build.

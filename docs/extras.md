@@ -1,19 +1,18 @@
 # Extras: what works in your copy
 
-Checked in the code of 2026.12.7. **The copied Sheet** is the [normal setup](../README.md#set-it-up). **The older setup** is a page inside Claude, with scripts and Claude tasks that were added to the Sheet by hand.
+Checked in the code of 2026.12.8. **The copied Sheet** is the [normal setup](../README.md#set-it-up). **The older setup** is a page inside Claude, with scripts and Claude tasks that were added to the Sheet by hand.
 
 ## Works in the copied Sheet
 | What | How |
 |---|---|
-| Bank, card and broker files (CSV, Excel) | **Import** in Arnak. [Details](book.md#importing-files) |
-| A PDF, scan or photo of a statement | Your own AI adds its lines to the Sheet if it can edit it, and asks about unclear ones, or it makes a file for Import. [Details](agent/import-pdf.md) |
+| Bank, card and broker statements (PDF, photo, CSV, Excel) | **Add your data** in Arnak says how your own AI adds them. It must be able to edit your Sheet, and it asks about unclear lines. [Details](agent/import-pdf.md) |
 | Balances of accounts, savings, pension and loans | Type them in the first setup, or under **Next steps** on Summary |
 | Subscriptions, insurance, upcoming payments | Type them in the Sheet: [below](#type-it-in-the-sheet) |
 | Purchases and income without a file | Type them in the Sheet: [below](#type-it-in-the-sheet) |
 | Watchlist | On a computer: Investments, **+**. Prices come from Google Finance |
 | Comparing your investments with a fund | It needs past prices in the hidden tab `Prices`. [Details](book.md#returns) |
 | Moving cards, the menu, hidden amounts, English or Hebrew | In Arnak: drag a card, or open Settings |
-| Asking Claude about your figures | **Settings → Data & upkeep → Answers for Claude**. Off until you switch it on. [What it can see](ask.md) |
+| Asking Claude about your figures | **Settings → Money assistant**. Off until you switch it on. [What it can see](ask.md) |
 
 ## Needs more setup
 | What | What it takes |

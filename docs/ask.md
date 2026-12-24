@@ -1,9 +1,9 @@
-# Answers for Claude (optional)
+# Money assistant (optional)
 
 The owner asks about their money in a normal Claude chat, on a phone or a computer, and Claude looks the figures up in the owner's own Google Sheet. Only in the version that runs in the owner's Google Sheet. **Off until the owner switches it on**; Arnak works the same without it, and needs no AI.
 
 ## Turning it on
-1. Arnak: Settings → Data & upkeep → **Answers for Claude** → Prepare answers. The first time takes about a minute.
+1. Arnak: Settings → **Money assistant** → Turn on the assistant. The first time takes about a minute.
 2. Claude: Settings → Connectors → connect Google Sheets.
 3. Arnak: **Copy instructions**, paste them into a Claude chat and ask Claude to save them as a skill. They hold the address of the Sheet.
 

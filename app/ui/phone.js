@@ -506,7 +506,7 @@
   function moreSheet() {
     openSheet('', (b) => {
       const me = el('div', 'm3-me'); const av = document.querySelector('.mn-who .mn-av'); if (av) me.append(av.cloneNode(true));
-      const t = el('div', 'tx'); t.append(el('div', 'nm', window.ARNAK_ME.name), el('div', 'sb', window.ARNAK_ME.email)); me.append(t); b.append(me);
+      const t = el('div', 'tx'); t.append(el('div', 'nm', window.ARNAK_ME.name), el('div', 'sb', window.ARNAK_ME.email)); me.append(t); if (window.ArnakSettingsUI.kit.pages.setup) { t.append(el('div', 'ed', window.ARNAK_SETUP_TEXT[window.ArnakText.lang].editMe)); me.append(el('i', 'st-go')); me.setAttribute('role', 'button'); me.tabIndex = 0; me.onclick = () => { hap(); window.ArnakSettingsUI.phone('setup', true); }; me.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); me.click(); } }; } b.append(me);
       const n = alertCount(); const bellIc = el('span', 'ic'); const bs = document.querySelector('#bell svg'); if (bs) bellIc.append(bs.cloneNode(true));
       const ar = row({ logo: bellIc, name: $t('common.alerts'), value: n ? String(n) : '', vcls: n ? 'm3-cnt' : '', tap: () => alertsSheet() });
       const rows = extra().map((id) => {
@@ -517,7 +517,7 @@
       const hn = window.mnHealth ? window.mnHealth.count() : 0, hl = window.mnHealth ? window.mnHealth.level() : 0;
       const hic = el('span', 'ic'); const gs = document.querySelector('#gear svg'); if (gs) hic.append(gs.cloneNode(true));
       const hr = row({ logo: hic, name: $t('common.settings'), value: hn ? $t('phone.toReview', { x: hn }) : '', vcls: hn ? 'm3-hst l' + hl : 'mut', tap: () => window.ArnakSettingsUI.phone() });
-      const ed = el('button', 'm3-edit', $t('phone.editTabBar')); ed.type = 'button'; ed.onclick = () => { hap(); window.ArnakSettingsUI.phone('nav', true); }; const im = window.ArnakImportUI.can() ? row({ logo: Object.assign(el('span', 'ic'), { innerHTML: window.ArnakImportUI.icon }), name: $t('import.title'), value: '', tap: () => window.ArnakImportUI.enter() }) : null; b.append(grp(...[ar, im, hr].filter(Boolean)), ...(rows.length ? [grp(...rows)] : []), ed);
+      const ed = el('button', 'm3-edit', $t('phone.editTabBar')); ed.type = 'button'; ed.onclick = () => { hap(); window.ArnakSettingsUI.phone('nav', true); }; const im = window.ArnakImportUI.can() ? row({ logo: Object.assign(el('span', 'ic'), { innerHTML: window.ArnakImportUI.icon }), name: window.ArnakImportUI.title(), value: '', tap: () => window.ArnakImportUI.enter() }) : null, xi = el('span', 'ic'), xs = document.querySelector('#nav-explore svg'); if (xs) xi.append(xs.cloneNode(true)); const xr = row({ logo: xi, name: $t('explore.menu'), value: '', tap: () => { closeSheet(); go('explore'); } }); b.append(grp(...[ar, im, xr, hr].filter(Boolean)), ...(rows.length ? [grp(...rows)] : []), ed);
     }, settle);
   }
   more.addEventListener('click', moreSheet);
@@ -525,7 +525,7 @@
 
   window.addEventListener('mn:go', (e) => {
     const id = e.detail;
-    more.classList.toggle('on', extra().includes(id)); more.setAttribute('aria-current', extra().includes(id) ? 'page' : 'false');
+    const inMore = id === 'explore' || extra().includes(id); more.classList.toggle('on', inMore); more.setAttribute('aria-current', inMore ? 'page' : 'false');
     if (!NAV.onPhone(id) && phone.matches) { setTimeout(() => go('summary'), 0); return; }
     closeSheet();
     setTimeout(() => render(id), 0);

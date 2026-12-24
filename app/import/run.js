@@ -20,13 +20,16 @@
 
   /* ---------- the file ---------- */
   async function open(got, name) {
-    Object.assign(S, { error: null, moved: false, decide: {}, plan: null, file: null, map: null, name: name || '', id: 'imp-' + window.$today().replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 7) });
+    Object.assign(S, { error: null, held: null, moved: false, decide: {}, plan: null, file: null, map: null, name: name || '', id: 'imp-' + window.$today().replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 7) });
     if (got.error) { S.error = { id: got.error }; S.step = 'home'; tell(); return; } S.step = 'reading'; tell();
     S.file = F.parse(got.text); if (S.file.width < 2) { S.error = { id: 'table' }; S.step = 'home'; S.file = null; tell(); return; } S.map = orders(D.detect(S.file, { saved: formats(), prefer: S.prefer, want: { bank: 'cash', investments: 'activity', retirement: 'activity' }[S.purpose] }));
+    /* a file that is something else stops here, before the Sheet is even read. Only one that could be a statement offers to name its columns */
+    if (S.purpose !== 'custom') { const is = D.statement(S.file, S.map); if (is !== 'yes') { Object.assign(S, { error: { id: 'unknown' }, step: 'home', file: null, map: null, held: is ? [got, name] : null }); tell(); return; } }
     try { S.tabs = await tabs(); } catch (e) { S.error = { id: 'read' }; S.step = 'home'; S.file = S.map = null; tell(); return; }
     const cash = S.map.kind === 'cash'; const own = B.accounts(S.tabs.Accounts || [], read()).rows.filter((a) => a.open && a.detail === (S.map.kind === 'positions' ? 'positions' : 'movements') && (a.group === 'bank') === cash); if (!own.some((a) => a.id === S.map.account)) { const g = own.filter((a) => a.group === S.purpose), e = existing(S.tabs), wait = P.waiting(B.accounts(S.tabs.Accounts || [], read()).rows, e.existing), more = cash ? own.length || wait.some((x) => x.group === 'bank') : e.ledger || wait.length; S.map.account = more ? '' : own.length === 1 ? own[0].id : g.length === 1 ? g[0].id : own.length ? '' : '+'; S.fresh = !more && !own.length; } else S.fresh = false;
     S.map.fresh[''] = { name: '', currency: '', group: cash ? 'bank' : S.purpose === 'retirement' ? 'retirement' : 'investments', method: 'average' }; S.step = 'review'; again();
   }
+  const byHand = () => { if (S.held) { S.purpose = 'custom'; return open(...S.held); } };
   /* an Excel file with several tables: the owner says which one. S.sheets: [{ name, rows, text }] */
   const sheet = (i) => { const s = S.sheets[i]; if (S.step === 'sheets' && s) return open({ text: s.text }, S.name + ' · ' + s.name); };
   const bytes = async (file) => { let b; try { b = new Uint8Array(await file.arrayBuffer()); } catch (e) { S.error = { id: 'open' }; tell(); return; } const X = window.ArnakImportExcel;
@@ -114,5 +117,5 @@
   }
   const reset = () => { if (S.step === 'writing') return; Object.assign(S, { step: 'home', file: null, sheets: [], map: null, plan: null, error: null, saved: null, moved: false, prefer: null, detail: false }); tell(); };
   addEventListener('beforeunload', (e) => { if (S.step === 'writing') e.preventDefault(); });
-  window.ArnakImport = { S, impact, existing: () => existing(S.tabs || {}), pause: 1500, add: D.add, open: bytes, sheet, paste, again, remap, commit, resume, undo, reset, forget, formats, history, onChange: (f) => subs.push(f), can: () => !!window.ARNAK_ME.book && A.can('append') };
+  window.ArnakImport = { S, impact, existing: () => existing(S.tabs || {}), pause: 1500, add: D.add, open: bytes, sheet, byHand, paste, again, remap, commit, resume, undo, reset, forget, formats, history, onChange: (f) => subs.push(f), can: () => !!window.ARNAK_ME.book && A.can('append') };
 })();

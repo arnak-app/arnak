@@ -10,11 +10,13 @@ Once: `npm install --prefix tests --no-save --no-package-lock playwright@1.66.1 
 | A page, a style | `sh tests/guard.sh` (Hebrew, every screen compared with the starting version), `node tests/names.mjs` | 1–2 minutes |
 | Ideas and their starting points | `node tests/ideas.mjs` (`text`: the library only) | under a minute |
 | Personal folder | `node tests/personal.mjs` | seconds |
+| Settings → Profile, the ways there | `node tests/profile.mjs`, `node tests/onboarding.mjs` | a minute |
+| Explore and the screens it adds (`app/explore/`; its parts and ideas are made by `tools/ideas.mjs --write`) | `node tests/explore.mjs` | a minute |
 | First setup, first dashboard | `node tests/onboarding.mjs` | a minute |
 | Optional Telegram and Apple Pay scripts | `node tests/extras.mjs` | seconds |
 | Setup tool, starter Sheet, `SKILL.md` | `node tests/setup.mjs` | half a minute |
-| Reading files, bank and card files | `node tests/import.mjs`, `excel.mjs`, `importapp.mjs`, `cash.mjs`, `cashapp.mjs` | under a minute |
-| Answers for Claude | `node tests/answers.mjs` | two minutes |
+| Reading files, bank and card files | `node tests/import.mjs`, `excel.mjs`, `importapp.mjs`, `adddata.mjs`, `cash.mjs`, `cashapp.mjs` | under a minute |
+| Money assistant | `node tests/answers.mjs` | two minutes |
 | Upgrade tools | `node tests/upgrade-check.mjs`, `node tests/upgrade-sim.mjs` | seconds |
 | Notifications, assistant, settings, platform | the file of that name in `tests/` | under a minute |
 | Before a release | `sh tests/all.sh`, then `sh tests/guard.sh`. Not at the same time | several minutes |

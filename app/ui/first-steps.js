@@ -1,5 +1,5 @@
 /* ---------- the first dashboard of a new owner ----------
-   Next steps, the parts of the net worth with what is still to be added, empty cards that say what fills them, typing in a balance, and Settings → Your setup.
+   Next steps, the parts of the net worth with what is still to be added, empty cards that say what fills them, and typing in a balance. Settings → Profile is for every owner: ui/settings/profile.js.
    Everything asks ArnakFirst.on() (core/first.js): for an owner who didn't go through the setup nothing here is shown. */
 (function () {
   'use strict';
@@ -14,7 +14,6 @@
     shut = () => { shut = null; document.removeEventListener('keydown', key); others.forEach((e) => { e.inert = false; }); w.remove(); if (from && from.isConnected) from.focus({ preventScroll: true }); }; host.append(w); fill(b); h.focus({ preventScroll: true }); return b;
   }
   const copy = (text, b, box) => { const all = () => { const r = document.createRange(); r.selectNodeContents(box); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = t('selected'); }; try { navigator.clipboard.writeText(text).then(() => { b.textContent = t('copied'); }, all); } catch (e) { all(); } };
-  const prompt = (i) => win(t('promptH'), (b) => { const box = el('div', 'fs-ask', IDEAS[i].prompt[T.lang]), c = btn('mn-btn pri', t('copy'), () => { copy(IDEAS[i].prompt[T.lang] + '\n\n' + window.ARNAK_IDEAS_AI + '\nArnak idea: ' + i, c, box); done('asked', i); }); box.dir = 'auto'; b.append(el('p', '', IDEAS[i].name[T.lang] + ' · ' + t('notYet')), box, el('p', '', t('promptS')), c); });
   const onPhone = () => win(t('phoneH'), (b) => { const q = window.ArnakQR(url), c = btn('mn-btn', t('copyLink'), () => copy(url, c, a)), a = el('p', '', url); a.dir = 'ltr'; a.style.wordBreak = 'break-all'; if (q) { const n = q.length, d = q.flatMap((r, y) => r.map((on, x) => (on ? `M${x} ${y}h1v1h-1z` : ''))).join(''), box = el('div', 'fs-qr'); box.innerHTML = `<svg viewBox="0 0 ${n} ${n}" role="img" aria-label="QR" shape-rendering="crispEdges"><path d="${d}" fill="#000"/></svg>`; b.append(box); } b.append(el('p', '', t('phoneS')), a, c); done('asked', 'phone'); });
   const done = (k, v) => F.set({ [k]: [...new Set([...(F.get()[k] || []), v])] });
   const sampleOnly = () => win(t('demoBar'), (b) => b.append(el('p', '', t('demoStop')), btn('mn-btn pri', t('own'), () => { shut(); mineNow(); })));
@@ -62,7 +61,7 @@
     if (s.stepsOff) return []; if (!F.track().length) out.push({ k: 'empty', c: '#8d8596', label: t('nTrack'), go: () => edit(2) });
     for (const k of F.track()) if (NAME[k] && (k !== 'cards' || imports())) out.push({ k, c: W.KIND[k], label: t(NAME[k]), ok: has(k), go: () => add(k) });
     if (url && !phone()) out.push({ k: 'phone', c: '#8d8596', label: t('nPhone'), ok: (s.asked || []).includes('phone'), go: onPhone });
-    for (const i of (s.ideas || []).filter((x) => IDEAS[x])) out.push({ k: i, c: '#7b5a95', ai: true, label: t('nIdea', { x: IDEAS[i].name[T.lang] }), ok: (s.asked || []).includes(i), go: () => prompt(i) }); return out.every((x) => x.ok) ? [] : out;
+    for (const i of (s.ideas || []).filter((x) => IDEAS[x])) { const E = window.ArnakExplore, x = E.screen(i); out.push({ k: i, c: '#7b5a95', ai: !x, label: t('nIdea', { x: IDEAS[i].name[T.lang] }), ok: x ? E.on(x) : (s.asked || []).includes(i), go: () => E.open(x || i) }); } return out.every((x) => x.ok) ? [] : out;
   }
   function card() {
     const l = steps(); if (!l.length) return null; const c = el('section', 'mn-card fs-steps'), h = el('div', 'mn-ct', t('steps')), g = el('div', 'fs-tix'); c.setAttribute('aria-label', t('steps')); h.append(btn('fs-btn', t('hideSteps'), () => { F.set({ stepsOff: true }); redraw(); }));
@@ -104,26 +103,7 @@
   { const enter = window.ArnakImportUI.enter; window.ArnakImportUI.enter = (p) => (D.on() ? sampleOnly() : enter(p)); const K = window.ArnakSettingsUI.kit.pages.imp; if (K) { const fill = K.fill; K.fill = (b, again) => { if (D.on()) b.append(el('p', 'st-info', t('demoStop'))); else fill(b, again); }; } }
 
   /* ---------- a name isn't needed ---------- */
-  const called = () => { const me = window.ARNAK_ME; document.querySelectorAll('[data-me]').forEach((e) => { e.textContent = me[e.dataset.me] || ''; }); const h = document.querySelector('.mn-hd h1'); if (h && h.firstChild) h.firstChild.data = $t('menu.welcomeBack2').replace(me.firstName ? /$^/ : /[,\s]+$/, '') + ' '; document.documentElement.classList.toggle('fs-noname', !me.name); document.querySelectorAll('.mn-av.no-ph').forEach((e) => { e.dataset.l = (me.firstName || '').slice(0, 1); }); };
-  called();
-
-  /* ---------- Settings → Your setup: every answer, changeable ---------- */
-  const amounts = () => D.on() || F.waiting('transactions', 'income', 'bank', 'investments') || ['transactions', 'income', 'bank', 'investments', 'subscriptions', 'insurance'].some((id) => F.rows(id).length) || A.answers.b_accounts && accounts().length > 0 || loans().length > 0;
-  const kept = async () => { const ST = window.ArnakState; for (let i = 0; i < 60 && !ST.saved(); i++) { await new Promise((r) => setTimeout(r, 150)); if (ST.status() === 'failed') throw new Error('not saved'); } if (!ST.saved()) throw new Error('not saved'); };
-  function edit(step) {
-    const me = window.ARNAK_ME, s = F.get(), order = T.read.order; let w = null; w = W.open({ mode: 'edit', step, lock: step === 1 && amounts(), was: { name: me.name, country: T.country, currency: T.currency, language: T.lang, track: s.track, ideas: s.ideas }, shut: () => stay(),
-      finish: async (a) => {
-        if (step === 2) F.retrack(a.track); else if (step === 3) F.set({ ideas: a.ideas }); else { const old = { country: T.country, currency: T.currency }, ST = window.ArnakState; ST.set('me', { ...(ST.get('me') || {}), name: a.name, country: a.country, currency: a.currency, order: amounts() ? (order === 'MDY' ? 'MDY' : 'DMY') : null }); if (a.country !== old.country || a.currency !== old.currency) { await kept(); w.close(); window.ArnakPlatform.restart(); return; } me.name = a.name; me.firstName = me.nameEn = a.name.split(/\s+/)[0]; called(); }
-        w.close(); redraw(); } });
-  }
-  const K = window.ArnakSettingsUI.kit, stay = () => { if (K.at() === 'setup') K.stay(); };
-  if (!window.__TOUR) {
-    const names = (l) => l.join(', ') || t('none'), row = (k, label, value, f) => { const b = btn('st-row st-link', '', f), x = el('span', 'st-t', label); b.dataset.k = 'setup-' + k; x.append(el('small', '', value)); b.append(x, el('i', 'st-go')); return b; };
-    K.pages.setup = { up: 'general', name: () => t('setH'), live: () => JSON.stringify(F.get()), fill(b) {
-      const s = F.get(), land = new Intl.DisplayNames([T.lang], { type: 'region' }), cur = new Intl.DisplayNames([T.lang], { type: 'currency' });
-      b.append(K.group(null, [row('name', t('nameP'), window.ARNAK_ME.name || '—', () => edit(1)), row('basics', t('basics'), land.of(T.country) + ', ' + cur.of(T.currency), () => edit(1)), row('track', t('tracked'), names(F.track().map((k) => t(k))), () => edit(2)), row('ideas', t('ideas'), names((s.ideas || []).filter((i) => IDEAS[i]).map((i) => IDEAS[i].name[T.lang])), () => edit(3))]), K.group(null, [K.flip(t('steps'), null, !s.stepsOff, (v) => { F.set({ stepsOff: !v }); redraw(); })])); } };
-    const G = K.pages.general, fill = G.fill; G.fill = (b, again) => { fill(b, again); b.lastElementChild.before(K.group(null, [K.link('setup')])); };
-  }
+  window.ArnakProfile.called();
 
   /* ---------- what was chosen as the way to start, once the setup has closed ---------- */
   const start = F.get().start; if (!window.__TOUR && (start === 'import' || start === 'manual' || start === 'empty')) { F.set({ start: null }); if (start !== 'empty') { const go = setInterval(() => { if (document.getElementById('arnak-setup') || F.waiting('holdings', 'b_accounts')) return; clearInterval(go); const l = F.track(), first = ['bank', 'cards', 'invest'].find((k) => l.includes(k)); if (start === 'import' && imports()) window.ArnakImportUI.enter(PURPOSE[first] || ''); else type(); }, 150); } }

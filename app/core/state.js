@@ -7,7 +7,8 @@
   const LS = 'arnak.state', LS2 = 'arnak.state.unsaved', DAY = 864e5, plain = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
   const read = (k) => { try { const v = JSON.parse(localStorage.getItem(k) || '{}'); return plain(v) ? v : {}; } catch (e) { return {}; } }, keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const lost = (a, b) => plain(a) && plain(b) && Object.keys(a).some((k) => !(k in b) || lost(a[k], b[k]));      // does b miss a name that a has, at any depth?
-  let cache = read(LS), known = {}, ref = null, busy = false, again = false, first = true, settled = false, names = null;                         // names: does the database keep a key with dots ('layout.bank.v1') as one name? Checked at the first save
+  const own = (o) => Object.fromEntries(Object.entries(o).filter(([k]) => !k.startsWith('x.')));          // what the owner typed on an added screen (a loan, a goal) is money: only the account keeps it, never the device
+  let cache = own(read(LS)), known = {}, ref = null, busy = false, again = false, first = true, settled = false, names = null;                         // names: does the database keep a key with dots ('layout.bank.v1') as one name? Checked at the first save
   const unsaved = read(LS2), subs = [];                                   // key → when it was changed here. Older than a day: another device may have moved on, so it no longer wins
   for (const k in unsaved) if (!(Date.now() - unsaved[k] < DAY) || !(k in cache)) delete unsaved[k];
   const tell = () => subs.forEach((f) => { try { f(); } catch (e) {} });
@@ -43,7 +44,7 @@
     busy = false; report();
   }
   let stamp = 0;
-  const set = (k, v) => { cache = { ...cache, [k]: v }; unsaved[k] = stamp = Math.max(Date.now(), stamp + 1); keep(LS, cache); keep(LS2, unsaved); flush(); };
+  const set = (k, v) => { cache = { ...cache, [k]: v }; unsaved[k] = stamp = Math.max(Date.now(), stamp + 1); keep(LS, own(cache)); keep(LS2, unsaved); flush(); };
 
   /* what the database holds → the page. The first time, what was dismissed or greeted on either side adds up, so an X never comes back */
   function arrive(snap) {
@@ -56,7 +57,7 @@
       if ((cache.greetLast || '') > (remote.greetLast || '')) add('greetLast', cache.greetLast, remote.greetLast);
       for (const k in cache) if (!(k in remote) && cache[k] != null) add(k, cache[k]);
     }
-    first = false; cache = next; keep(LS, cache); keep(LS2, unsaved); if (JSON.stringify(cache) !== was) tell(); flush(); return true;
+    first = false; cache = next; keep(LS, own(cache)); keep(LS2, unsaved); if (JSON.stringify(cache) !== was) tell(); flush(); return true;
   }
 
   /* asked by the owner after a failed save */

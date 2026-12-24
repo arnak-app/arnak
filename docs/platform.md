@@ -16,7 +16,7 @@ Every part is a function that returns a promise. `null` means "not available her
 | `dictation()` | `{ start(), stop(), onPartial(f), onFinal(f), onState(f) }` | no |
 | `desktop()` | installing as a desktop app | no |
 
-Six are not promises: `ask` (only where short answer tabs for the owner's own AI can be kept: `{ on, call(what, data) }`; Settings then shows Answers for Claude, off until the owner switches it on: [ask](ask.md)), `from()` (when the figures on the screen were read, as long as they are those of an earlier opening; 0 once they are new. Optional), `versions` (only where the app can install its own updates: `{ now, previous, install(file), back() }`; Settings then shows Update Arnak), `has` (what the Sheet part can do besides reading and writing: `['append']`; it must be known before the Sheet answers), `name` (a short word) and `restart()`, which opens the app again after a language change. Inside a Google Apps Script page `location.reload()` shows an empty page, so there it must open the web app's own address.
+Six are not promises: `ask` (only where short answer tabs for the owner's own AI can be kept: `{ on, call(what, data) }`; Settings then shows Money assistant, off until the owner switches it on: [ask](ask.md)), `from()` (when the figures on the screen were read, as long as they are those of an earlier opening; 0 once they are new. Optional), `versions` (only where the app can install its own updates: `{ now, previous, install(file), back() }`; Settings then shows Update Arnak), `has` (what the Sheet part can do besides reading and writing: `['append']`; it must be known before the Sheet answers), `name` (a short word) and `restart()`, which opens the app again after a language change. Inside a Google Apps Script page `location.reload()` shows an empty page, so there it must open the web app's own address.
 
 **`sheets()`**
 - `watch(range, { data(rows, at), error(e) })` → a function that stops it. Calls `data` now and again whenever the range changed. Polling is fine.
@@ -49,7 +49,7 @@ Six are not promises: `ask` (only where short answer tabs for the owner's own AI
 - `track` decides the first menu and which cards are shown. `core/first.js` answers `on()` only for owners with `setup.done`; for everybody else the app is as before.
 - A Sheet that already holds money (`used` in `Code.gs`) gets the short version: name, country, currency. No choice is saved, so nothing is hidden or moved.
 - Sample data is made in the page and never written. A typed balance is one row in `Accounts` or `Debts` whose ID starts with `typed-`; when a file brings the same kind of account, the owner is asked whether it is the same one.
-- `Settings → General → Your setup` changes every answer. The currency only while the Sheet holds no amounts, because amounts are never converted.
+- `Settings → Profile` changes every answer. The currency only while the Sheet holds no amounts, because amounts are never converted.
 
 **On the device** only the app's own files are kept. Figures, settings and choices come from Google at every opening, and Google tells the browser not to store the page. Without a connection there is an explanation and no old figures.
 

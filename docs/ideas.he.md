@@ -47,7 +47,7 @@
 
 עבוד רק על העותק האישי שלי. אם חסר לך מידע, שאל אותי. לפני ביצוע השינויים, הצג לי תצוגה מקדימה. אל תשנה סכומים קיימים. אם נתון חסר, ציין שהוא חסר ואל תציג אפס.
 
-Read first: docs/agent/personalize.md
+Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md
 Arnak idea: household
 ```
 
@@ -64,7 +64,7 @@ Arnak idea: household
 
 עבוד רק על העותק האישי שלי. אם חסר לך מידע, שאל אותי. לפני ביצוע השינויים, הצג לי תצוגה מקדימה. אל תשנה סכומים קיימים. אם נתון חסר, ציין שהוא חסר ואל תציג אפס.
 
-Read first: docs/agent/personalize.md
+Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md
 Arnak idea: goal
 ```
 
@@ -81,7 +81,7 @@ Arnak idea: goal
 
 עבוד רק על העותק האישי שלי. אם חסר לך מידע, שאל אותי. לפני ביצוע השינויים, הצג לי תצוגה מקדימה. אל תשנה סכומים קיימים. אם נתון חסר, ציין שהוא חסר ואל תציג אפס.
 
-Read first: docs/agent/personalize.md
+Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md
 Arnak idea: trip
 ```
 
@@ -98,7 +98,7 @@ Arnak idea: trip
 
 עבוד רק על העותק האישי שלי. אם חסר לך מידע, שאל אותי. לפני ביצוע השינויים, הצג לי תצוגה מקדימה. אל תשנה סכומים קיימים. אם נתון חסר, ציין שהוא חסר ואל תציג אפס.
 
-Read first: docs/agent/personalize.md
+Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md
 Arnak idea: pets
 ```
 
@@ -115,7 +115,7 @@ Arnak idea: pets
 
 עבוד רק על העותק האישי שלי. אם חסר לך מידע, שאל אותי. לפני ביצוע השינויים, הצג לי תצוגה מקדימה. אל תשנה סכומים קיימים. אם נתון חסר, ציין שהוא חסר ואל תציג אפס.
 
-Read first: docs/agent/personalize.md
+Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md
 Arnak idea: giving
 ```
 
@@ -132,7 +132,7 @@ Arnak idea: giving
 
 עבוד רק על העותק האישי שלי. אם חסר לך מידע, שאל אותי. לפני ביצוע השינויים, הצג לי תצוגה מקדימה. אל תשנה סכומים קיימים. אם נתון חסר, ציין שהוא חסר ואל תציג אפס.
 
-Read first: docs/agent/personalize.md
+Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md
 Arnak idea: real-estate
 ```
 
@@ -149,7 +149,7 @@ Arnak idea: real-estate
 
 עבוד רק על העותק האישי שלי. אם חסר לך מידע, שאל אותי. לפני ביצוע השינויים, הצג לי תצוגה מקדימה. אל תשנה סכומים קיימים. אם נתון חסר, ציין שהוא חסר ואל תציג אפס.
 
-Read first: docs/agent/personalize.md
+Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md
 Arnak idea: mortgage
 ```
 
@@ -166,7 +166,7 @@ Arnak idea: mortgage
 
 עבוד רק על העותק האישי שלי. אם חסר לך מידע, שאל אותי. לפני ביצוע השינויים, הצג לי תצוגה מקדימה. אל תשנה סכומים קיימים. אם נתון חסר, ציין שהוא חסר ואל תציג אפס.
 
-Read first: docs/agent/personalize.md
+Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md
 Arnak idea: work
 ```
 
@@ -183,7 +183,7 @@ Arnak idea: work
 
 עבוד רק על העותק האישי שלי. אם חסר לך מידע, שאל אותי. לפני ביצוע השינויים, הצג לי תצוגה מקדימה. אל תשנה סכומים קיימים. אם נתון חסר, ציין שהוא חסר ואל תציג אפס.
 
-Read first: docs/agent/personalize.md
+Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md
 Arnak idea: benefits
 ```
 
@@ -200,7 +200,7 @@ Arnak idea: benefits
 
 עבוד רק על העותק האישי שלי. אם חסר לך מידע, שאל אותי. לפני ביצוע השינויים, הצג לי תצוגה מקדימה. אל תשנה סכומים קיימים. אם נתון חסר, ציין שהוא חסר ואל תציג אפס.
 
-Read first: docs/agent/personalize.md
+Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md
 Arnak idea: freelancing
 ```
 
@@ -217,7 +217,7 @@ Arnak idea: freelancing
 
 עבוד רק על העותק האישי שלי. אם חסר לך מידע, שאל אותי. לפני ביצוע השינויים, הצג לי תצוגה מקדימה. אל תשנה סכומים קיימים. אם נתון חסר, ציין שהוא חסר ואל תציג אפס.
 
-Read first: docs/agent/personalize.md
+Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md
 Arnak idea: family
 ```
 
@@ -234,7 +234,7 @@ Arnak idea: family
 
 עבוד רק על העותק האישי שלי. אם חסר לך מידע, שאל אותי. לפני ביצוע השינויים, הצג לי תצוגה מקדימה. אל תשנה סכומים קיימים. אם נתון חסר, ציין שהוא חסר ואל תציג אפס.
 
-Read first: docs/agent/personalize.md
+Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md
 Arnak idea: vehicle
 ```
 
@@ -251,7 +251,7 @@ Arnak idea: vehicle
 
 עבוד רק על העותק האישי שלי. אם חסר לך מידע, שאל אותי. לפני ביצוע השינויים, הצג לי תצוגה מקדימה. אל תשנה סכומים קיימים. אם נתון חסר, ציין שהוא חסר ואל תציג אפס.
 
-Read first: docs/agent/personalize.md
+Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md
 Arnak idea: education
 ```
 
@@ -268,7 +268,7 @@ Arnak idea: education
 
 עבוד רק על העותק האישי שלי. אם חסר לך מידע, שאל אותי. לפני ביצוע השינויים, הצג לי תצוגה מקדימה. אל תשנה סכומים קיימים. אם נתון חסר, ציין שהוא חסר ואל תציג אפס.
 
-Read first: docs/agent/personalize.md
+Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md
 Arnak idea: health-costs
 ```
 
@@ -285,7 +285,7 @@ Arnak idea: health-costs
 
 עבוד רק על העותק האישי שלי. אם חסר לך מידע, שאל אותי. לפני ביצוע השינויים, הצג לי תצוגה מקדימה. אל תשנה סכומים קיימים. אם נתון חסר, ציין שהוא חסר ואל תציג אפס.
 
-Read first: docs/agent/personalize.md
+Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md
 Arnak idea: big-purchases
 ```
 
@@ -302,7 +302,7 @@ Arnak idea: big-purchases
 
 עבוד רק על העותק האישי שלי. אם חסר לך מידע, שאל אותי. לפני ביצוע השינויים, הצג לי תצוגה מקדימה. אל תשנה סכומים קיימים. אם נתון חסר, ציין שהוא חסר ואל תציג אפס.
 
-Read first: docs/agent/personalize.md
+Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md
 Arnak idea: side-business
 ```
 
@@ -319,7 +319,7 @@ Arnak idea: side-business
 
 עבוד רק על העותק האישי שלי. אם חסר לך מידע, שאל אותי. לפני ביצוע השינויים, הצג לי תצוגה מקדימה. אל תשנה סכומים קיימים. אם נתון חסר, ציין שהוא חסר ואל תציג אפס.
 
-Read first: docs/agent/personalize.md
+Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md
 Arnak idea: caring-for-a-parent
 ```
 
@@ -336,7 +336,7 @@ Arnak idea: caring-for-a-parent
 
 עבוד רק על העותק האישי שלי. אם חסר לך מידע, שאל אותי. לפני ביצוע השינויים, הצג לי תצוגה מקדימה. אל תשנה סכומים קיימים. אם נתון חסר, ציין שהוא חסר ואל תציג אפס.
 
-Read first: docs/agent/personalize.md
+Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md
 Arnak idea: retirement-date
 ```
 
@@ -353,7 +353,7 @@ Arnak idea: retirement-date
 
 עבוד רק על העותק האישי שלי. אם חסר לך מידע, שאל אותי. לפני ביצוע השינויים, הצג לי תצוגה מקדימה. אל תשנה סכומים קיימים. אם נתון חסר, ציין שהוא חסר ואל תציג אפס.
 
-Read first: docs/agent/personalize.md
+Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md
 ```
 
 </details>

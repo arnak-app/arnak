@@ -108,9 +108,9 @@ export function google(folder, { version = versionOf(path.join(folder, 'app')), 
 function steps() {
   return Object.entries(JSON.parse(fs.readFileSync(path.join(ROOT, 'starter', 'steps.json'), 'utf8'))).map(([lang, t]) => {
     const right = lang === 'he', as = (n) => n + (right ? 'Right' : ''), rows = [], heights = [], pictures = [], add = (h, v, look) => { heights.push(h); rows.push(['', v ? { v, as: as(look) } : '']); };
-    add(48, t.title, 'title'); add(36, t.intro, 'note'); add(54, t.terms, 'note');
-    t.steps.forEach(([what, note], i) => { add(14); add(30, `${i + 1}. ${what}`, 'step'); add(36, note, 'note'); pictures.push({ row: rows.length, column: 1, file: path.join(ROOT, 'starter', 'steps', (i + 1) + '.png'), w: 620, h: 230, says: what }); add(178); });
-    for (const [what, note] of t.after) { add(14); add(30, what, 'step'); add(36, note, 'note'); }
+    add(48, t.title, 'title'); add(36, t.intro, 'note'); add(72, t.terms, 'note');
+    t.steps.forEach(([what, note], i) => { add(14); add(30, `${i + 1}. ${what}`, 'step'); add(36, note, 'note'); pictures.push({ row: rows.length, column: 1, file: path.join(ROOT, 'starter', 'steps', lang, (i + 1) + '.png'), w: 620, h: 230, says: what }); add(178); });
+    for (const [what, note] of t.after) { add(14); add(30, what, 'step'); add(note.length > 180 ? 54 : 36, note, 'note'); }
     return { name: t.tab, bare: true, plain: true, right, columns: [{ h: '', w: 3 }, { h: '', w: 90 }], rows, heights, pictures };
   });
 }

@@ -101,7 +101,7 @@ The pictures are from an iPhone with iOS 27, in English. Personal things are cov
 - The category is the one this shop had last time. For a new shop it is **Other**, and you can change it in the tab **Transactions**.
 - An amount in another currency, or one that isn't clear, isn't guessed. The row is written and marked **Check**, and isn't counted until you write the amount yourself in **Transactions**.
 - The same purchase twice within two minutes: both stay, and the second is marked **Check**. If it is a mistake, delete its row in **Transactions**.
-- **You also import your card's file?** Import holds back a purchase of the same amount up to three days apart, and asks. Look before you press **Add**, especially when the amount changed later.
+- **You also give your AI the card's statement?** Its instructions tell it to ask about a purchase of the same amount up to three days apart. Check, especially when the amount changed later.
 
 ## Who can see what
 - Nobody sees your purchases or your Sheet through the Form's link. It only lets someone fill in the Form.

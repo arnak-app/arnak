@@ -1,21 +1,21 @@
 # Add statement lines to their Sheet yourself
 
-"Add this data to my Arnak": you can edit their Google Sheet, and you have read and checked the lines as in [a PDF, a scan or another document](import-pdf.md). Arnak then shows them like its own import, and can undo them.
+"Add this data to my Arnak": you can [edit their Google Sheet](connect-sheet.md), and you have [read and checked](import-pdf.md) the lines. Arnak can undo what you add.
 
 ## Only when all of this is true
 - It is a **bank account or a credit card**. A broker, pension or fund: [add-investments](add-investments.md).
 - It is their own Arnak Sheet, with the tabs `Accounts`, `Activity` and `Imports`. Not sure which Sheet? Ask.
-- Its account is in `Accounts` with Group `bank`, Detail `movements`, Status `Open`. Or it is a new account, and the tabs `Investments`, `Bank` and `Debts` hold no rows, and no typed balance (Detail `value`) could be the same account.
+- Its account is in `Accounts` with Group `bank`, Detail `movements`, Status `Open`. Or it is a new account.
 
-Otherwise make the file: **Import** asks what has to be asked.
+**A new account, and there are older ones?** First follow [the rule](import-pdf.md#a-new-account-beside-older-ones).
 
 ## 1. Look before you write
 Read the three tabs with their headings, and `Transactions`, `Income` and `Bank`.
 - **Already there?** The same account, or one of the older tabs, has the same amount up to three days apart: ask. Rows with Status `cancelled` don't count. Two equal lines in the statement are two purchases, unless the Sheet has them.
-- Find each column by its heading in row 1. A heading is missing: make the file.
+- Find each column by its heading in row 1. A heading is missing: after a yes, write it in the first free cell of row 1. A whole tab is missing: their Arnak is older, [upgrade](upgrade.md) first.
 
 ## 2. Add now, or ask first?
-Their "add this" is the yes for the lines that are clear. **Add them without asking** when the statement confirms them: the check in step 3 of [import-pdf](import-pdf.md) comes out exactly.
+Their "add this" is the yes for the lines that are clear. **Add them without asking** when the statement confirms them: the check in [step 2](import-pdf.md) comes out exactly.
 
 **Show every line and wait for a yes** when it doesn't come out, when no total or balance is printed to check with, or when they ask to see them first.
 
@@ -46,4 +46,4 @@ Leave the other columns empty. Not clear whose a transfer is? Ask.
 ## 4. Check
 Read the new rows back: number, sum, dates. Failed halfway? See what arrived and add only what is missing.
 
-**Tell them:** how many lines you added, to which account, money in and out beside the statement's own total, what you left out and why, and your questions. They refresh Arnak to see it. Wrong? **Import → Import history**, this one, **Undo this import**. Another currency counts only with a rate in `Rates`.
+**Tell them:** how many lines you added, to which account, money in and out beside the statement's own total, what you left out and why, and your questions. They refresh Arnak to see it. Wrong? In Arnak: **Add your data → Added data**, this one, **Undo this import**. Another currency counts only with a rate in `Rates`.

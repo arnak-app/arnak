@@ -1,6 +1,6 @@
 # How Arnak fits together (one page)
 
-> The picture shows **the older setup**, a page inside Claude. In the copied Google Sheet the page comes from the Sheet's own script, the data comes from Import and from what you type, and none of the timers and tasks below run: [where Arnak runs](platform.md), [what works there](extras.md).
+> The picture shows **the older setup**, a page inside Claude. In the copied Google Sheet the page comes from the Sheet's own script, the data comes from the owner's own AI and from what you type, and none of the timers and tasks below run: [where Arnak runs](platform.md), [what works there](extras.md).
 
 ```
  iPhone Shortcut ─┐                          ┌─> Arnak app (Claude artifact, app/)
@@ -20,7 +20,7 @@
 | Daily money review (scheduled task, nightly) | reads only 'Review queue'; writes Transactions, Income, Upcoming, Subscriptions | Health row `daily_review` |
 | Weekly / monthly bank check (scheduled task, on the computer with the bank extension) | Bank, Transactions, a "Bank check" status row | the status row itself (`✓` / `✗` per source) |
 | `snapshot.gs` (Apps Script, daily ~23:30) | one row per part of net worth per day in "Net worth history". Its groups follow an older rule than the app ([difference](snapshot-alignment.md)) | Health row `nw_snapshot` |
-| Import screen (app, when the owner imports a file, no AI) | adds rows to Accounts, Activity, Positions, Securities and Imports; undo writes `cancelled` in Status |
+| The owner's own AI, when they give it a document; or the app's file import, where it is switched on | adds rows to Accounts, Activity, Positions, Securities and Imports; undo writes `cancelled` in Status |
 | `statement-import.gs` + `statement-parse.gs` + `pdf-text.gs` (Apps Script, daily ~06:20, no AI) | Ledger, Statements, Statement positions; only when a statement fully agrees with the one before it, and in review mode only after approval | Health row `statements` |
 | `market.gs` (Apps Script, daily ~06:40, no AI) | one Market data row per trading day: closes and the official dollar rate | Health row `market` |
 | `fund-prices.gs` (Apps Script, inside `marketDaily`, no AI) | one Fund prices row per Tel Aviv trading day, marked ok, rejected or unverified; the app uses only ok | Health row `fund_prices` |

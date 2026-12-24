@@ -1,4 +1,4 @@
-// The optional assistant ("Answers for Claude"), on a pretend Google: off by default, switched on in Settings, right, renewed, honest when out of date, and gone when switched off.
+// The optional assistant ("Money assistant"), on a pretend Google: off by default, switched on in Settings, right, renewed, honest when out of date, and gone when switched off.
 // node tests/answers.mjs [US|Israeli|rest] [--look]      The right answers are worked out without the app: tests/fixtures/answers/key-us.py and key-israel.py
 import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import { chromium } from './lib/browser.mjs'; import { google, visit } from './lib/fake-google.mjs'; import { bookTabs } from './lib/booktabs.mjs'; import { ROOT as B } from './lib/build.mjs'; import { pack } from '../tools/lib/google.mjs'; import { STARTER } from '../tools/lib/sheet.mjs';
 const LOOK = process.argv.includes('--look'), ONLY = process.argv.slice(2).find((a) => a[0] !== '-') || '', OUT = path.join(B, 'tests/.out/answers'), FIX = path.join(B, 'tests/fixtures/answers'), json = (f) => JSON.parse(fs.readFileSync(path.join(FIX, f), 'utf8')); fs.mkdirSync(OUT, { recursive: true });
@@ -37,6 +37,7 @@ const K = json('key-us.json'), front = () => get('Ask!A1:D60'), q = (k, fn) => f
 q(K[1], (F, k) => { ok('net worth', near(cell(F, 'Net worth'), k.net_worth), [cell(F, 'Net worth'), k.net_worth]); ok('net worth says partial', new RegExp('PARTIAL.*' + k.partial_without).test(cell(F, 'Net worth', 3))); });
 q(K[2], (F, k) => { const l = lines(F, '2026-12').filter((r) => /\b(lunch|dinner)\b/i.test(r[2])); ok('restaurants', near(l.reduce((s, r) => s + +r[3], 0), k.restaurants) && l.length === k.lines.length); });
 q(K[3], (F, k) => { const M = get('AskMonths!A1:Q3'), h = M[0], d = M[1], p = M[2]; ok('two months', near(d[2], k.december) && near(p[2], k.november)); for (const c in k.by_category) ok('change in ' + c, near(d[h.indexOf(c)] - p[h.indexOf(c)], k.by_category[c], 0.02)); get(d[5]); get(p[5]); });
+{ const M = get('AskMonths!A1:Q5'), h = M[0], whole = M.slice(2, 5), R = get('AskRegular'); ok('saving an amount: three whole months with what was saved, every category and the subscriptions', whole.length === 3 && whole.every((r) => r[0] < '2026-12' && isFinite(+r[h.indexOf('Saved')]) && +r[h.indexOf('Going out')] >= 0) && R.length > 3, [h, whole]); if (LOOK) console.log(JSON.stringify([M, R])); }
 q(K[4], (F, k) => { const l = get(F.find((r) => r[0] === 'AskTrips' && r[1])[1]).filter((r) => r[0] >= '2026-08' && r[0] < '2026-10'); ok('trip', near(l.reduce((s, r) => s + +r[3], 0), k.japan) && l.length === k.lines.length); });
 const inv = (F, part) => { const m = new RegExp(part + ', rows (?:from )?(\\d+) to (\\d+)').exec(F.find((r) => r[0] === 'AskInvestments' && r[1])[3]); return get('AskInvestments!A' + m[1] + ':K' + m[2]); };
 q(K[5], (F, k) => { const I = inv(F, 'allocation'); ok('investments total', near(cell(I, 'TOTAL', 4), k.total), [cell(I, 'TOTAL', 4), k.total]); for (const c in k.kinds) ok('share of ' + c, near(cell(I, c, 4), k.kinds[c][0]) && near(pct(cell(I, c, 5)), k.kinds[c][1]), [c, cell(I, c, 4), k.kinds[c]]); });
@@ -60,6 +61,7 @@ function israel(get) {
 
 for (const [who, make] of [['US household', () => ({ tabs: household(), personal: null, extra: 'window.ARNAK_ME.book = true;', tz: 'America/Denver', check: us })], ['Israeli household', () => ({ tabs: json('israel.json'), personal: path.join(FIX, 'israel-settings.js'), tz: 'Asia/Jerusalem', check: israel })]]) {
   if (ONLY && !who.startsWith(ONLY)) continue; const o = make(), G = sheet(o.tabs, o.personal, o.extra); let v = await visitAt(G, o); await settings(v); await shot(v, who + '-off');
+  ok(who + ': the settings have a section of its own for it', await v.page.evaluate(() => ArnakSettingsUI.kit.pages.answers.up === undefined && !!ArnakSettingsUI.kit.icon.answers));
   const before = own(G); await v.top.waitForTimeout(5000);
   ok(who + ': off by default, nothing runs and no tab is made', await v.page.getAttribute('.st-b [role="switch"]', 'aria-checked') === 'false' && !has(G).length && !v.calls.includes('apiAsk'), [has(G), v.calls]);
   ok(who + ': while off, nothing can be written', ['start', 'write', 'x'].every((w) => { try { G.call('apiAsk', w, {}); return false; } catch (e) { return /are off/.test(e.message); } }));

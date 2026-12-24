@@ -9,7 +9,10 @@ Arnak is a private money dashboard that one person owns: plain JavaScript and d3
 | Add or change a page or card for everybody | [pages](docs/agent/pages.md) |
 | Figures, Sheet tabs, categories, accounts | [data](docs/agent/data.md) |
 | Files from banks and brokers, a new broker | [import](docs/agent/import.md) |
-| "Add this to my Arnak": a statement as a PDF, a scan or another document | [import-pdf](docs/agent/import-pdf.md), then [add-rows](docs/agent/add-rows.md) or [add-investments](docs/agent/add-investments.md) |
+| "Add this to my Arnak": any statement (PDF, photo, Excel, CSV) | [import-pdf](docs/agent/import-pdf.md), then [add-rows](docs/agent/add-rows.md) or [add-investments](docs/agent/add-investments.md) |
+| Your access to their Google Sheet | [connect-sheet](docs/agent/connect-sheet.md) |
+| "Add everything in my Arnak documents folder" (Google Drive) | [add-folder](docs/agent/add-folder.md) |
+| Documents attached to the chat: add them, then file them in Drive | [add-and-sort](docs/agent/add-and-sort.md) |
 | Holdings, returns, currencies | [investments](docs/agent/investments.md) |
 | Language, dates, currency sign | [language](docs/agent/language.md) |
 | The phone screens | [phone](docs/agent/phone.md) |
