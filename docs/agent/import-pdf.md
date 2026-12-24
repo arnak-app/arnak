@@ -17,7 +17,7 @@ Arnak reads CSV and Excel. Does the bank, card or broker offer one of those? Use
 - A scan or photo: mistakes are more likely. Say so, and check every line twice.
 
 ## 2. Write the CSV
-Adding the lines yourself? The same rules, without a file. One file for each account and each currency. UTF-8, dates as `2026-11-30`, amounts as `1234.50` without signs or currency marks, text with a comma in quotes.
+Adding the lines yourself? Same rules, no file. One file for each account and each currency. UTF-8, dates as `2026-11-30`, amounts as `1234.50` without signs or currency marks, text with a comma in quotes.
 
 Bank or card, with `credit card` (a space, no hyphen) or `checking` in the file's name:
 
@@ -52,8 +52,8 @@ It doesn't add up? Find the line. Still not? Say by how much, and don't call the
 For a file, always. Every line in a table, then: how many lines, money in, money out, what the statement says beside it, and every question.
 
 ## 5. Bring it in
-**A bank or card, and you can edit their Sheet:** [add the lines yourself](add-rows.md). It says when to ask first.
+**You can edit their Sheet:** follow [bank or card](add-rows.md) or [investments](add-investments.md).
 
-**Otherwise, and always for a broker:** give them the CSV as a file, or as text to copy. In Arnak: **Import**, then the file, or **Paste text**. Arnak asks what it isn't sure of, and saves nothing before **Add**. For a card it asks what was owed on the last day: the new or closing balance printed on the statement. Only this period's charges are printed? That isn't the debt: leave it empty and ask the owner. The balance there must be the one on the statement.
+**Otherwise:** give them the CSV as a file, or as text to copy. In Arnak: **Import**, then the file, or **Paste text**. Arnak asks what it isn't sure of, and saves nothing before **Add**. For a card it asks what was owed on the last day: the new or closing balance printed on the statement. Only this period's charges are printed? That isn't the debt: leave it empty and ask the owner. The balance there must be the one on the statement.
 
 Keep passwords, ID numbers and full account numbers out of the CSV. Remind them to delete copies they don't need.

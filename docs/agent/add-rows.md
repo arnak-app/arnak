@@ -3,7 +3,7 @@
 "Add this data to my Arnak": you can edit their Google Sheet, and you have read and checked the lines as in [a PDF, a scan or another document](import-pdf.md). Arnak then shows them like its own import, and can undo them.
 
 ## Only when all of this is true
-- It is a **bank account or a credit card**. Movements of a broker: always the file, with Arnak's **Import**.
+- It is a **bank account or a credit card**. A broker, pension or fund: [add-investments](add-investments.md).
 - It is their own Arnak Sheet, with the tabs `Accounts`, `Activity` and `Imports`. Not sure which Sheet? Ask.
 - Its account is in `Accounts` with Group `bank`, Detail `movements`, Status `Open`. Or it is a new account, and the tabs `Investments`, `Bank` and `Debts` hold no rows, and no typed balance (Detail `value`) could be the same account.
 

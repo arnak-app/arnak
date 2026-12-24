@@ -6,7 +6,7 @@ Checked in the code of 2026.12.7. **The copied Sheet** is the [normal setup](../
 | What | How |
 |---|---|
 | Bank, card and broker files (CSV, Excel) | **Import** in Arnak. [Details](book.md#importing-files) |
-| A PDF, scan or photo of a statement | Your own AI adds bank and card lines to the Sheet if it can edit it, and asks about unclear ones, or it makes a file for Import. [Details](agent/import-pdf.md) |
+| A PDF, scan or photo of a statement | Your own AI adds its lines to the Sheet if it can edit it, and asks about unclear ones, or it makes a file for Import. [Details](agent/import-pdf.md) |
 | Balances of accounts, savings, pension and loans | Type them in the first setup, or under **Next steps** on Summary |
 | Subscriptions, insurance, upcoming payments | Type them in the Sheet: [below](#type-it-in-the-sheet) |
 | Purchases and income without a file | Type them in the Sheet: [below](#type-it-in-the-sheet) |
