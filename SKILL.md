@@ -1,6 +1,6 @@
 ---
 name: arnak
-description: Sets up, uses, changes and upgrades Arnak, a private money dashboard (spending, bank accounts, cards, investments, pension, net worth) that lives in the owner's own Google Sheet. Use when someone wants Arnak or a money dashboard of their own, wants to bring a bank, card or broker statement into it (CSV, Excel or PDF), wants its look, cards or pages changed, or has an older Arnak to bring up to date. English and Hebrew.
+description: Sets up, uses, changes and upgrades Arnak, a private money dashboard (spending, bank accounts, cards, investments, pension, net worth) that lives in the owner's own Google Sheet. Use when someone wants Arnak or a money dashboard of their own, wants to bring a bank, card or broker statement into it (CSV, Excel, PDF or scan), wants its look, cards or pages changed, or has an older Arnak to bring up to date. English and Hebrew.
 license: PolyForm-Noncommercial-1.0.0. See LICENSE
 compatibility: Setting up needs a computer with a browser and a Google account. Changing or upgrading Arnak also needs Node.js 22 or newer and permission to write files.
 ---
@@ -14,7 +14,7 @@ compatibility: Setting up needs a computer with a browser and a Google account. 
 | They want | Do |
 |---|---|
 | Arnak of their own | Ask first: **"Do you already use Arnak anywhere?"** No: [set it up](docs/agent/install.md). It starts with what to tell them. No command is needed |
-| To add a statement | CSV or Excel: they press **Import** in Arnak. A PDF: [turn it into a CSV](docs/agent/import-pdf.md) |
+| To add data | Two ways; tell them both. **Straight into Arnak:** a CSV or Excel file with **Import**, or a typed balance; no AI sees it. **Through you:** a PDF, a scan or another document. [Turn it into a file for Arnak](docs/agent/import-pdf.md) and show every line first; you, and the company behind you, see it. Nothing from a file is saved before they press **Add** |
 | To ask an AI about their money | In Arnak: **Settings → Data & upkeep → Answers for Claude**. Off until they switch it on; Claude can then read their records. Other AIs: not checked |
 | Something changed or added | Open **their** folder and follow its `AGENTS.md`. No folder yet, only the Sheet: [make one](docs/agent/install-files.md#a-copy-of-the-ready-made-sheet) |
 | A newer version | [Upgrade](docs/agent/upgrade.md) |

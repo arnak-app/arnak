@@ -29,14 +29,14 @@
 
 | Straight into the app | Through your AI |
 |---|---|
-| Have a **CSV or Excel file** from your bank, card or broker? Press **Import** in Arnak. You can also type a balance. | Have a **PDF, a scan or another document**? Give it to your AI. It turns it into a file for Arnak and shows you every line first. |
+| Have a **CSV or Excel file** from your bank, card or broker? Press **Import** in Arnak. You can also type a balance. | Have a **PDF, a scan or a photo of a statement**? Give it to your AI. It turns it into a file for Arnak and shows you every line first. |
 | The file doesn't pass through an AI. | Your AI, and the company behind it, see the document. [How it works](docs/agent/import-pdf.md) |
 
 Either way, nothing from a file is saved until you press **Add** in Arnak. Not every bank or document will work, so compare the totals with the original.
 
 <div dir="rtl">
 
-**שתי דרכים להכניס נתונים:** קובץ CSV או Excel מעלים ישר לארנק. PDF, סריקה או מסמך אחר נותנים לסוכן ה-AI שלכם: הוא הופך אותם לקובץ שארנק יודע לקרוא, ומראה לכם כל שורה לפני שמוסיפים אותה.
+**שתי דרכים להכניס נתונים:** קובץ CSV או Excel מעלים ישר לארנק. PDF, סריקה או צילום של דף חשבון נותנים לסוכן ה-AI שלכם: הוא הופך אותם לקובץ שארנק יודע לקרוא, ומראה לכם כל שורה לפני שמוסיפים אותה.
 
 </div>
 

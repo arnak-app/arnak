@@ -15,32 +15,33 @@ The last part in Hebrew, word for word: ארנק ניתן בחינם וכמות 
 
 ## 2. Ask once
 - **Do you already use Arnak?** Then set up nothing new. Follow https://github.com/arnak-app/arnak/blob/main/docs/agent/reconnect.md
-- **Are you at a computer, signed in to Google?** Not on a phone. Only one Google account in that browser window: more can block the page.
+- **Are you at a computer, signed in to Google?** Only one Google account in that window: more can block the page.
 
 ## 3. The ready-made Sheet
 **Address:** https://docs.google.com/spreadsheets/d/14g1DH2szbXEerEQBFCHbmbF4z0gCGgypgO6ufAuzU04/copy Use no other Sheet.
 
-One step at a time, and wait. Buttons may be in another language; the Sheet's first tabs have pictures.
+One step at a time, and wait. The Sheet's first tabs have pictures.
 
 1. Open the address, **Make a copy**. The copy is theirs.
-2. In the copy: **Extensions → Apps Script**. A new tab opens. Change nothing there.
+2. In the copy: **Extensions → Apps Script**. A new tab opens. Change nothing.
 3. **Deploy → New deployment**. It should say Web app, Execute as **Me**, access **Only myself**. If not, choose these: Web app is behind the gear. Then **Deploy**. Can't choose Only myself? Stop.
 4. **Authorize access**, and choose the Google account.
 5. Google warns that it hasn't reviewed the app. The script is their copy, so it should name their own address as developer. Another address? Stop. To go on: **Advanced → Go to Arnak**.
 6. Tick any boxes, then **Allow**. It asks for this one Sheet and their email address. More? Stop.
 7. Open the link under **Web app**. It ends in `/exec`. They bookmark it.
 
-**Stop** means: allow nothing and close the window. Check the copy and the account are theirs, then try once more. The same? Leave it, and report it without personal details: https://github.com/arnak-app/arnak/issues
+**Stop** means: allow nothing and close the window. Check the copy and the account are theirs, then try once more. The same? Leave it. Report it without personal details: https://github.com/arnak-app/arnak/issues
 
-**Can you use their browser?** Offer to do steps 2, 3 and 7. The copy, the account and the permission are theirs. Never ask for a password or code.
+**Can you use their browser?** Offer steps 2, 3 and 7. The rest is theirs. Never ask for a password or code.
 
-**Trouble:** nothing opens in step 4: allow pop-ups. Link lost: **Arnak → Open Arnak** in the Sheet's menu.
+**Trouble:** step 4 opens nothing: allow pop-ups. Link lost: **Arnak → Open Arnak** in the Sheet's menu.
 
 ## 4. Their own data
-Arnak asks a few questions. Then they choose: a file, one balance typed in, sample data, or empty. Say:
-- CSV or Excel files go **straight into Arnak**, not through this chat.
-- Only a PDF? If they want, you turn it into a CSV, and then you see the statement: https://github.com/arnak-app/arnak/blob/main/docs/agent/import-pdf.md
-- No bank is promised to work. Compare the totals with it.
+Arnak asks a few questions. Then tell them the **two ways to add data**:
+- **Straight into Arnak:** a CSV or Excel file with **Import**, or a typed balance. No AI sees the file.
+- **Through you:** a PDF, a scan or another document. You make a file for Arnak and show every line first. You, and the company behind you, see it: https://github.com/arnak-app/arnak/blob/main/docs/agent/import-pdf.md
+- Nothing from a file is saved before they press **Add**.
+- No bank is promised to work. Compare totals.
 - "—" means not known. It is never 0.
 
 On the phone: same link, same Google account, then **Share → Add to Home Screen**.

@@ -9,7 +9,7 @@ Arnak is a private money dashboard that one person owns: plain JavaScript and d3
 | Add or change a page or card for everybody | [pages](docs/agent/pages.md) |
 | Figures, Sheet tabs, categories, accounts | [data](docs/agent/data.md) |
 | Files from banks and brokers, a new broker | [import](docs/agent/import.md) |
-| A bank, card or broker statement that is a PDF | [import-pdf](docs/agent/import-pdf.md) |
+| A statement that is a PDF, a scan or another document | [import-pdf](docs/agent/import-pdf.md) |
 | Holdings, returns, currencies | [investments](docs/agent/investments.md) |
 | Language, dates, currency sign | [language](docs/agent/language.md) |
 | The phone screens | [phone](docs/agent/phone.md) |
