@@ -44,7 +44,7 @@ async function saving() {
   { const c = cloud({ 'layout.bank.v1': [1] }), a = await c.device(); a.S.set('layout.bank.v1', null); await wait(30); ok('a reset is stored and reads as the default', c.doc['layout.bank.v1'] === null && a.S.get('layout.bank.v1', 'def') === 'def'); }
 }
 function registry() {
-  const box = { $t: globalThis.$t, window: { ArnakState: { get: () => undefined, set() {}, onChange() {} } }, document: undefined, console }; const src = fs.readFileSync(path.join(APP, 'core', 'modules.js'), 'utf8');
+  const box = { $t: globalThis.$t, window: { ARNAK_ME: { places: { P: { home: ['Home', 'IL', 32, 34] } } }, ArnakState: { get: () => undefined, set() {}, onChange() {} } }, document: undefined, console }; const src = fs.readFileSync(path.join(APP, 'core', 'modules.js'), 'utf8');
   const els = { querySelector: () => null, querySelectorAll: () => [], getElementById: () => null, addEventListener() {}, createElement: () => ({ append() {}, setAttribute() {}, classList: { toggle() {}, add() {} }, dataset: {}, style: {} }), documentElement: { classList: { toggle() {} } }, currentScript: null }; box.document = els; box.matchMedia = box.window.matchMedia = () => ({ matches: false, addEventListener() {} });
   vm.createContext(box); try { vm.runInContext(src, box); } catch (e) { if (!box.window.ArnakModules) throw e; } const M = box.window.ArnakModules, R = M.resolve, L = M.LIST, base = R(L, {}), BAR = 'summary,stocks,bank,year';
   ok('menu: without saved choices it is the menu of before', base.desk.order.join() === 'summary,bank,stocks,year,globe,|,subs,ins,pension' && base.phone.tabs.join() === BAR, J(base)); ok('menu: broken saved choices are ignored', J(R(L, { desk: 5, phone: 'x', on: null })) === J(base));

@@ -1,5 +1,7 @@
 # Daily net worth record: bringing it in line with the app
 
+> **A record of how a part of Arnak was built, from before the copied Google Sheet.** Not a setup guide: start at [the README](../README.md), and see [what works in your copy](extras.md).
+
 Status: **review only. `snapshot.gs` and the other scripts are unchanged.** Changing them needs the owner's approval.
 
 **Today nothing on the screen is wrong because of this:** the app doesn't read "Net worth history". It matters before anyone builds a chart from that tab, or trusts its groups.

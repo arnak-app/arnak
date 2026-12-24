@@ -26,7 +26,7 @@ A page inside Claude instead: `begin FOLDER page`, `page FOLDER`, publish the fi
 
 ## After that, one at a time
 - Accounts and files: [import](import.md). Cards, names, unwanted pages: [personalize](personalize.md).
-- Things that run by themselves: only when they ask. [Automations](../automations.md).
+- Things that run by themselves: only when they ask. [What works in the copied Sheet](../extras.md).
 - Tools that sign in to a bank: only when they ask, after [the notice](../../bank-extension/README.md).
 - Many accounts: fill in the [financial profile](../upgrading.md#financial-profile) and run `node tools/profile-check.mjs`.
 

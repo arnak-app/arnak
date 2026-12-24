@@ -1,5 +1,7 @@
 # Stage D: settings, menu, safer saving, TA-125
 
+> **A record of how a part of Arnak was built, from before the copied Google Sheet.** Not a setup guide: start at [the README](../README.md), and see [what works in your copy](extras.md).
+
 > File names below are those of that release. [Where each file is now](../tools/moved-files.json).
 
 

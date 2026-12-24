@@ -1,6 +1,6 @@
 # Setting up your own Arnak
 
-Arnak is a personal money app: spending, bank accounts, investments, a stock watchlist, pension and insurance, plus an AI assistant. In English or Hebrew, with a separate phone layout.
+Arnak is a personal money app: spending, bank accounts, investments, a stock watchlist, pension and insurance. In English or Hebrew, with a separate phone layout.
 
 All the data lives in **one Google Sheet** of your own. The app runs in one of two ways:
 - **In that Sheet** (recommended): a small script in it serves a private page only you can open, on the computer and the phone. No AI subscription, no other host, no computer that stays on. An optional setting lets you [ask an AI about your figures](ask.md); it is off until you switch it on.
@@ -43,8 +43,7 @@ You sign in and approve permissions yourself.
 - For a page inside Claude only: a Claude account with artifacts and the **Google Sheets** connector turned on. Turn on **Parallel Search** too if you want the assistant to read news.
 - Optional:
   - [optional bank extensions](../bank-extension/README.md) for checks against your real bank and card data
-  - an iPhone for automatic purchase logging (`docs/iphone-shortcut.md`)
-  - a Telegram bot for stock alerts (`docs/telegram-alerts.md`)
+  - [extras](extras.md): what works in the copied Sheet, what needs more setup, and what is only for the older one
 
 ## 1. Create the Google Sheet
 `node tools/arnak.mjs new` makes the file `Arnak Sheet.xlsx` with every tab the app reads. Open it as a Google Sheet; nothing has to be typed by hand. Tabs you don't need at first are hidden (**View → Hidden sheets**). The tabs are described in [starter/sheet.json](../starter/sheet.json). Tabs of scripts that aren't in it are made by the script or by hand when you switch it on.
@@ -105,6 +104,8 @@ Only for a page inside Claude. For the page in your own Sheet, see [the steps](#
 
 ## 4. Keep the sheet current
 
+> **For the older setup, a page inside Claude**, together with the two parts below it (TA-125 and Excellence). In the copied Sheet, don't add these scripts: [what works there](extras.md).
+
 - **Optional bank tools.** Keep existing imports and customizations. Use [Arnak Bank](../bank-extension/standard/README.md) for Hapoalim, Isracard and Amex. [Extra Banks](../bank-extension/extra-banks/README.md) covers the additional providers it lists. Only when the owner asks, and after [the notice](../bank-extension/README.md). Ask for provider names only. Get approval before installation or fetching. Leave unsupported providers manual and verify duplicates before changing any automation.
 
 Arnak reads financial records from the Sheet. Set up only the sources you use.
@@ -142,6 +143,8 @@ Skip this section and the app simply doesn't offer that fund. How prices are che
 
 The file names in these older steps are those of their release. [Where each file is now](../tools/moved-files.json). For a customized copy use [the upgrade guide](agent/upgrade.md).
 Use [the upgrade guide](upgrading.md) first. The checklist below assumes a verified Stage C baseline, completed staging, backups and deployment approval. For customized copies publish only the reviewed private merge.
+
+**To 2026.12.7 (from 2026.12.6):** app files only, no new tab or permission.
 
 **To 2026.12.6 (from 2026.12.5 or earlier):** files moved into folders and private choices live in `personal/`, so don't copy file by file. Follow [the upgrade guide](agent/upgrade.md); [what to look at first](upgrading.md#coming-from-2026125-or-earlier).
 

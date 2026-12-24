@@ -15,6 +15,7 @@ python3 tests/fixtures/make_fixtures.py   # regenerate the synthetic fixtures
 - For each: no page errors, nothing written, no NaN/Infinity, every calculation equal to the baseline.
 - Independent checks: spending, income, bank balance, total worth, Excellence, pension, subscriptions and the unusual-purchases list are recomputed by `lib/expected.mjs` (separate code) and compared with the app.
 - Health: "ran, nothing new" counts as fine; started-but-never-finished, failed, never reported and partial are flagged.
+- Optional extras (`extras.mjs`): Apple Pay purchases from a Google Form and the Telegram connection on a stand-in for Google and Telegram, with invented purchases and stocks.
 - SMS log (`apps-script/sms-log.gs`): both SMS wordings, both Apple Pay formats, dollars, duplicate pairing (never drops an ambiguous one), skips, review queue.
 - Phone: subscriptions, insurance and pension pages list their rows.
 - SMS log end to end on a fake Google Sheets (`lib/gasfake.mjs`): stopped after every possible write then rerun, rerun after success, lock held by another run, double delivery, identical real purchases.

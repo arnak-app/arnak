@@ -1,5 +1,7 @@
 # Automations that keep the sheet current
 
+> **For the older setup, a page inside Claude, with scripts added by hand.** Do you use the copied Google Sheet? Then don't follow this page: [what works there](extras.md).
+
 Arnak only shows what is in the Google Sheet. These Claude **scheduled tasks** fill it. Create each one in Claude by asking: "create a scheduled task named X that runs at Y with these instructions", and paste the instructions below.
 
 Replace the placeholders first:

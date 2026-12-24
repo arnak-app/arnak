@@ -1,5 +1,7 @@
 # How Arnak fits together (one page)
 
+> The picture shows **the older setup**, a page inside Claude. In the copied Google Sheet the page comes from the Sheet's own script, the data comes from Import and from what you type, and none of the timers and tasks below run: [where Arnak runs](platform.md), [what works there](extras.md).
+
 ```
  iPhone Shortcut ─┐                          ┌─> Arnak app (Claude artifact, app/)
  bank extension ──┤   Claude scheduled  ┌──> │     reads the sheet through the         

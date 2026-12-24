@@ -11,6 +11,7 @@ Once: `npm install --prefix tests --no-save --no-package-lock playwright@1.66.1 
 | Ideas and their starting points | `node tests/ideas.mjs` (`text`: the library only) | under a minute |
 | Personal folder | `node tests/personal.mjs` | seconds |
 | First setup, first dashboard | `node tests/onboarding.mjs` | a minute |
+| Optional Telegram and Apple Pay scripts | `node tests/extras.mjs` | seconds |
 | Setup tool, starter Sheet, `SKILL.md` | `node tests/setup.mjs` | half a minute |
 | Reading files, bank and card files | `node tests/import.mjs`, `excel.mjs`, `importapp.mjs`, `cash.mjs`, `cashapp.mjs` | under a minute |
 | Answers for Claude | `node tests/answers.mjs` | two minutes |

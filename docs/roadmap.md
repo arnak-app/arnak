@@ -1,6 +1,6 @@
 # Roadmap
 
-**Now: getting the first public release ready.** No new features until then, only faults, reliability and clearer steps.
+**Now: the first public release, 2026.12.7, is out.** Faults, reliability and clearer steps come before new features.
 
 ## In the first public release
 - A ready-made Google Sheet to copy, in seven steps, alone or guided by your own AI.
@@ -10,9 +10,10 @@
 - Accounts in several currencies, debts, returns, and import of CSV and Excel files.
 - Optional, off until switched on: asking an AI about the figures.
 
-## Before it is published
+## Not done yet
 - Someone who has never used Arnak installs it.
-- An AI that has never seen Arnak guides a setup from the address alone, and another makes one change.
+- An AI that has never seen Arnak guides a whole setup from the address alone, and another makes one change.
+- A real file from a bank, a card company or a broker is checked.
 - A review of the security by someone who didn't build it.
 
 ## Later, not promised
@@ -32,3 +33,4 @@
 | 2026.12.4 (2026-12-22) | notifications window, chart dragging, accuracy fixes, documentation for owners and upgrades | `release-2026.12.4.md` |
 | 2026.12.5 (2026-12-22) | larger and smaller households, second accounts, long histories, removed pages | `compatibility.md` |
 | 2026.12.6 (2026-12-24) | importing bank, card and broker files, investments in many accounts and currencies, running in the owner's own Google Sheet, a first setup, own pages | `../CHANGELOG.md` |
+| 2026.12.7 (2026-12-24) | a new copy shows only what it has: alerts, data lines and the map | `../CHANGELOG.md` |

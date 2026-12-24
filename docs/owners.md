@@ -12,6 +12,8 @@ Use a clean GitHub download or clone of the chosen version. Do not distribute a 
 
 ## New-owner prompt
 
+> Only for a page inside Claude. For the copied Google Sheet use [the setup](../README.md#set-it-up).
+
 > Help me install Arnak for my own use. Read CLAUDE.md, docs/owners.md and docs/setup.md. I am starting from scratch. Confirm your access to the source, artifact tools and Sheets. Ask together which providers, cards and features I use. Explain any unsupported parts and permission or cost implications. Build a private test with fictional data first and run the acceptance checks in docs/owners.md. Keep real accounts disconnected during testing. Ask before creating live resources or enabling optional services. Leave me a private installation record and explain how to verify my first real purchase.
 
 ## Upgrade prompt

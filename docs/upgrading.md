@@ -155,6 +155,7 @@ Apply only missing steps. Read historical guides as references. Merge script cha
 6. **2026.12.5.** App files only, one of them new: `core/accounts.js`. Do the [financial profile](#financial-profile) first. Investments rows now go to the bank, investments or savings part by their type, so the parts and the pension total can change while the total worth stays the same. The one exception is a second Excellence account whose row used to vanish. Compare all four. [What changed, by file and by figure](compatibility.md).
 
 7. **2026.12.6.** The app's files moved into folders and private choices into `personal/`. Read [coming from 2026.12.5 or earlier](#coming-from-2026125-or-earlier) and let the [upgrade tools](agent/upgrade.md) carry them over.
+8. **2026.12.7.** App files only. The map leaves the menu when `places` in the settings has no place.
 
 Present a proposed file and schema change list, custom decisions, required permissions, expected numeric differences, verification and rollback. Obtain explicit approval for staging and backup. Keep deployment separately gated.
 

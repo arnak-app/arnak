@@ -87,7 +87,7 @@ Then say: **Set up Arnak for me.** In Hebrew: **תקים לי את ארנק.**
 
 Copy the ready-made Google Sheet and follow [the same seven steps](docs/setup.md#copy-the-ready-made-sheet). They are in the Sheet too, with pictures.
 
-**[Copy the ready-made Sheet](https://docs.google.com/spreadsheets/d/14g1DH2szbXEerEQBFCHbmbF4z0gCGgypgO6ufAuzU04/copy)**
+**[Copy the ready-made Sheet](https://docs.google.com/spreadsheets/d/1GQNPbpuNwQxW4L_9c1hEVELrtcfgXhpyrHFU9HI44G4/copy)**
 
 </details>
 
@@ -115,6 +115,16 @@ Arnak is free and provided as is, without any warranty. You use it at your own r
 
 [All limits](docs/compatibility.md) · [Setup reference](docs/setup.md) · [What comes next](docs/roadmap.md) · [Release history](CHANGELOG.md)
 
+### Optional extras
+
+None of these is needed, and none is switched on for you. [What works in your copy, and how](docs/extras.md)
+
+- **Subscriptions, insurance and upcoming payments:** type them in your Sheet, and Arnak shows them.
+- **Map of your spending:** on a computer, after your AI adds the places you shop.
+- **Apple Pay purchases from your iPhone:** a purchase you tap for in a shop is added by itself. Online payments, the plastic card and cash aren't. [Guide](docs/iphone-shortcut.md) · [עברית](docs/iphone-shortcut.he.md)
+- **Stock alerts in Telegram:** your own bot tells you when a stock on your watchlist nears its 150-day average price or crosses above it. Not financial advice, and connecting a bot this way hasn't been tried with a real message yet. [Guide](docs/telegram-alerts.md) · [עברית](docs/telegram-alerts.he.md)
+- **Backup:** Arnak makes no copies by itself. Use **File → Make a copy** in your Sheet.
+
 ### Optional bank tool
 
 A separate extension can read your transactions from some Israeli bank and card websites, using your own login. It isn't part of the setup, and Arnak works fully without it. Your login details stay in the Claude app's settings on your computer, but your balances and transactions are sent to Claude. The tool is unofficial: no bank or card company has approved it, your agreement with them may not allow it, and they may block your access. The code is here to read. Use it only for your own accounts. If you choose to use it, you do so at your own responsibility, as set out in the [Terms](https://arnak-app.github.io/terms/). [What it is](bank-extension/README.md)
@@ -138,7 +148,7 @@ Start at [AGENTS.md](AGENTS.md): the rules, and one short guide for each task. T
 | `SKILL.md` | the first page an AI reads when the skill is used |
 | `app/` | the app |
 | `app/personal.example/` | template for everything that is yours: settings, words, colors, own cards and pages |
-| `apps-script/` | the script in the owner's Sheet, and optional scripts that fill it |
+| `apps-script/` | the script in the owner's Sheet, and extra scripts, [most of them for the older setup](docs/extras.md) |
 | `starter/` | the tabs of a new Sheet |
 | `tools/` | setup, taking over, checking, upgrading |
 | `docs/` | [how it fits together](docs/ARCHITECTURE.md), [full guide](docs/guide.md), [where Arnak runs](docs/platform.md) |

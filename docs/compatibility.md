@@ -64,6 +64,9 @@ All optional, in the private `personal/settings.js`. Without them the usual rule
 | `removedPages` | pages this owner doesn't have. **Summary can't be listed**: it is the app's home page |
 
 ## What it does not do
+
+[What works in the copied Sheet, and what is only for the older setup](extras.md). "Excellence", the Ledger and the Bank tab below belong to the older one.
+
 - **Bank:** the Bank tab is one account. A second one writing there hides a balance. Others are rows in Investments, with a balance and no movements.
 - **Broker:** units, cost, tax and returns follow one account. Its rows start with `Excellence`, and the statement reader knows only that broker. `brokerName` changes the name on the screen, nothing else. Others show their value.
 - **CSV and Excel (`.xlsx`) files:** read by their headings, for owners of the [investment book](book.md), which a new installation has. Tested with invented files only. Old `.xls`, PDF, OFX, scans and photos can't be imported. For a PDF, the owner's own AI can [make a file for Import](agent/import-pdf.md); that was tried with invented statements only. No broker is supported by name until a real export, with its details removed, was checked. Bank and card files are read too, also tested with invented files only: no bank or card is supported by name.

@@ -41,7 +41,7 @@ function decimal_(ss) { var s = ss.getSheetByName('Arnak'), m = s && /1\D?234([.
 /* ---------- what the page may call ---------- */
 /* many ranges in one request. The hidden tab Index says, by formula, which tabs hold only headings: those are not opened at all */
 function apiRead(ranges, withPrefs, keep) {
-  own_(); var ss = SpreadsheetApp.getActive(), tabs = index_(ss, ranges);
+  own_(); var ss = SpreadsheetApp.getActive(); if (ranges.some(function (r) { return /^Transactions!/.test(r); })) pays_(ss); var tabs = index_(ss, ranges);
   var values = ranges.map(function (r) { try { return { rows: rows_(ss, r, tabs) }; } catch (e) { return { error: String(e && e.message || e).slice(0, 120) }; } });
   if (keep) last_(ranges, values);
   return { values: values, prefs: withPrefs ? packet_(ss).prefs : null };
@@ -167,6 +167,87 @@ function ask_write_(ss, o) {
   var d = Utilities.formatDate(new Date(), ss.getSpreadsheetTimeZone(), 'yyyy-MM-dd'), k = "'AskCheck'!", e = n + 1;
   ask_formulas_(front.getRange(2, 2), [['=IF(TODAY()<>DATE(' + d.split('-').map(Number).join(',') + '),"NOT CURRENT: prepared on ' + d + '. Prices and the present month may have moved on",IF(SUMPRODUCT(--(' + k + 'B2:B' + e + '<>' + k + 'C2:C' + e + '))=0,"CURRENT: nothing changed since these answers were prepared","NOT CURRENT: the records changed after these answers were prepared"))']]);
 }
+
+/* ---------- optional: purchases from the iPhone. The owner makes a Google Form from this Sheet with one question, "Apple Pay", and an iPhone automation answers it: amount | shop | card.
+   When the page reads the purchases, each new answer becomes one row in Transactions and is marked in its own tab, so it is never added twice. Without such a Form nothing happens. Guide: docs/iphone-shortcut.md ---------- */
+/* what a currency sign can mean. A sign that isn't here is not certain, and is never guessed */
+var SIGNS = {
+  '₪': 'ILS', '€': 'EUR', '£': 'GBP EGP', '¥': 'JPY CNY', '₹': 'INR', '₺': 'TRY', '₩': 'KRW', '฿': 'THB', '₱': 'PHP', '₴': 'UAH', '₫': 'VND', 'zł': 'PLN', 'kč': 'CZK', 'ft': 'HUF', 'lei': 'RON', 'kr': 'SEK NOK DKK ISK', 'kr.': 'DKK', 'fr': 'CHF', 'fr.': 'CHF', 'r': 'ZAR', 'rp': 'IDR', 'rm': 'MYR',
+  '$': 'USD CAD AUD NZD SGD HKD MXN TWD', 'us$': 'USD', 'ca$': 'CAD', 'c$': 'CAD', 'a$': 'AUD', 'au$': 'AUD', 'nz$': 'NZD', 's$': 'SGD', 'hk$': 'HKD', 'mx$': 'MXN', 'nt$': 'TWD', 'r$': 'BRL'
+};
+function pays_(ss) {
+  try {
+    var s = pay_tab_(ss); if (!s || !pay_read_(s).fresh.length) return 0;
+    var lock = LockService.getScriptLock(); if (!lock.tryLock(10000)) return 0;                  // the next opening adds them
+    try { return pay_add_(ss, s); } finally { lock.releaseLock(); }
+  } catch (e) { return 0; }                                                                     // the page opens in any case, and the answers wait in their tab
+}
+/* the tab of the answers. Asking every tab for its Form takes seconds, so its name is remembered, or that none of the present tabs is it */
+function pay_tab_(ss) {
+  var p = PropertiesService.getScriptProperties(), was = p.getProperty('payTab') || '', s = was[0] === '=' ? ss.getSheetByName(was.slice(1)) : null; if (s && pay_read_(s)) return s;
+  if (!ss.getFormUrl()) return null; var all = ss.getSheets(); if (was === 'none of ' + all.length) return null;
+  for (var i = 0; i < all.length; i++) if (all[i].getFormUrl() && pay_read_(all[i])) { p.setProperty('payTab', '=' + all[i].getName()); return all[i]; }
+  p.setProperty('payTab', 'none of ' + all.length); return null;
+}
+/* the answers that weren't added yet, and the column where this script marks what it did: the first free one until it has a heading. null: not the tab of the question "Apple Pay" */
+function pay_read_(s) {
+  var v = s.getDataRange().getValues(), h = v[0].map(function (x) { return String(x).trim().toLowerCase(); }), q = h.indexOf('apple pay'), m = h.indexOf('arnak'); if (q < 1) return null; if (m < 0) m = h.length;
+  var list = v.map(function (r, i) { return { row: i, at: r[0], text: pay_text_(r[q]), done: r[m] || '' }; });
+  return { mark: m, added: list.filter(function (x) { return x.row && x.done === 'added'; }), marks: list.map(function (x) { return [x.row ? x.done : 'Arnak']; }), fresh: list.filter(function (x, i) { x.before = i > 1 ? list[i - 1] : null; return i && !x.done && x.at !== ''; }) };
+}
+function pay_add_(ss, s) {
+  var t = tab_(ss, 'Transactions'), head = t.getRange(1, 1, 1, 4).getDisplayValues()[0]; if (!/^Date$/i.test(head[0]) || !/^Amount/i.test(head[3])) return 0;
+  var c = pay_read_(s), me = pay_owner_(ss), zone = me.zone || ss.getSpreadsheetTimeZone(), n = t.getLastRow(), had = {}, rows = [], mark = function (x, what) { c.marks[x.row] = [what]; }, props = PropertiesService.getScriptProperties(), open = Number(props.getProperty('payOpen')) || 0; if (!c.fresh.length) return 0;
+  if (n > 1) t.getRange(2, 1, n - 1, 5).getDisplayValues().forEach(function (r) { if (r[1] && r[4]) had[r[1].trim().toLowerCase()] = r[4]; });
+  /* one answer as a row of Transactions, without its category and check mark. note: what to mark instead, when it is no purchase */
+  var read = function (x) {
+    var q = x.text.split('|'), a = pay_amount_(q.shift(), me.currency), card = q.length > 1 ? pay_text_(q.pop()) : '', shop = pay_text_(q.join('|'));
+    if (a.none) return { note: 'connected, no amount' }; if (!(x.at instanceof Date) && isNaN(Date.parse(x.at))) return { note: 'not added: no date' };
+    return { a: a, shop: shop, row: [Utilities.formatDate(new Date(x.at), zone, 'yyyy-MM-dd'), shop || 'Apple Pay', '', a.ok ? a.value : '[' + a.text + ']', '', 'Apple Pay', card, ''] };
+  };
+  /* payOpen: Google stopped while the answers up to this row were being added. Their purchases may already stand in Transactions, and what is found there is only marked */
+  var key = function (r) { return [r[0] && r[0].getTime ? Utilities.formatDate(r[0], ss.getSpreadsheetTimeZone(), 'yyyy-MM-dd') : r[0], r[1], r[3], r[6]].map(function (v) { return typeof v === 'number' ? v.toFixed(2) : pay_text_(v).replace(/^'/, ''); }).join('\n'); }, there = {}, found = {}, some = false;
+  if (open) {
+    if (n > 1) t.getRange(2, 1, n - 1, 7).getValues().forEach(function (r) { if (r[5] === 'Apple Pay') there[key(r)] = (there[key(r)] || 0) + 1; });
+    c.added.forEach(function (x) { var r = read(x), k = r.row && key(r.row); if (k && there[k]) there[k]--; });
+    c.fresh.forEach(function (x) { var r = x.row <= open && read(x), k = r && r.row && key(r.row); if (k && there[k]) { there[k]--; found[x.row] = some = true; } });
+  }
+  c.fresh.forEach(function (x) {
+    var r = read(x), flag = ''; if (r.note) return mark(x, r.note); if (found[x.row]) return mark(x, 'added');
+    if (!r.a.ok) flag = 'Check: the amount came as ' + r.a.text + '. Write it in ' + (me.currency || 'your currency'); else if (!r.shop) flag = 'Check: no shop name came with this purchase';
+    /* the iPhone can send the same purchase twice, and two real purchases can be alike. Both are kept, and the second is marked */
+    else if (x.before && x.before.text === x.text && Math.abs(new Date(x.at) - new Date(x.before.at)) < 120000) flag = 'Check: the same purchase came twice within two minutes';
+    else if (some && x.row <= open) flag = 'Check: this purchase may be here twice';
+    /* an amount that isn't certain stands in brackets: Arnak doesn't count it, and says that the row can't be read. An apostrophe keeps Google from reading a text as a date or a formula */
+    rows.push([r.row[0], pay_quote_(r.row[1]), '', r.a.ok ? r.a.value : pay_quote_(r.row[3]), pay_quote_(had[r.shop.toLowerCase()] || 'Other'), 'Apple Pay', pay_quote_(r.row[6]), flag]); mark(x, 'added');
+  });
+  /* everything is looked at first and written after it: a look between two writes makes Google work the whole Sheet out twice */
+  var more = n + rows.length - t.getMaxRows(); wide_(s, c.mark + 1); if (more > 0) t.insertRowsAfter(t.getMaxRows(), more);
+  props.setProperty('payOpen', String(c.marks.length - 1));
+  if (rows.length) t.getRange(n + 1, 1, rows.length, 8).setValues(rows); s.getRange(1, c.mark + 1, c.marks.length, 1).setValues(c.marks); SpreadsheetApp.flush(); props.deleteProperty('payOpen'); return rows.length;
+}
+/* the owner's currency and time zone, as chosen in the setup or in Settings */
+function pay_owner_(ss) {
+  var o = { currency: '', zone: '' }, d = data_(ss), r = {}, m = /window\.ARNAK_ME = ([\s\S]*);\s*$/.exec(d.settings || ''); try { r = (m && JSON.parse(m[1]).region) || {}; } catch (x) { r = pay_file_(m[1]); }
+  var c = (d.prefs && d.prefs.me && d.prefs.me.currency) || r.currency || ''; if (!c && ss.getSheetByName('Arnak')) c = ss.getSheetByName('Arnak').getRange(3, 2).getDisplayValue(); if (/^[A-Z]{3}$/.test(c)) o.currency = c; if (/^[A-Za-z_]+\/[A-Za-z_\/+-]+$/.test(r.timeZone || '')) o.zone = r.timeZone; return o;
+}
+/* settings that came from the owner's own file are code, not data: only these two are read. Without a region Arnak is in shekels, on Israel time; a region that can't be read is not certain */
+function pay_file_(text) {
+  text = text.replace(/^[ \t]*\/\/.*$/gm, ''); var g = /(?:^|[\s,{])region:\s*\{([^{}]*)\}/.exec(text), get = function (k) { var x = g && new RegExp('\\b' + k + ":\\s*['\"]([^'\"]+)").exec(g[1]); return x ? x[1] : ''; };
+  return !g && /\bregion\b/.test(text) ? {} : { currency: get('currency') || 'ILS', timeZone: get('timeZone') || 'Asia/Jerusalem' };
+}
+/* '₪1,234.50', '1.234,50 €', '12.30' → a number. Another currency, a refund, or 1,234 (a thousand, or one and a bit?): not certain */
+function pay_amount_(v, currency) {
+  var t = pay_text_(v), num = /\d[\d.,'’ ]*/.exec(t), out = { ok: false, none: false, text: t, value: null };
+  if (!/[1-9]/.test(t)) { out.none = !t || /^\D*[0.,]*\D*$/.test(t); return out; }
+  var x = num[0].trim(), sign = (t.slice(0, num.index) + ' ' + t.slice(num.index + num[0].length)).trim().toLowerCase(); if (/[\d()+\-−–]/.test(sign)) return out;
+  if (sign && !(sign.toUpperCase() === currency || (Object.prototype.hasOwnProperty.call(SIGNS, sign) && SIGNS[sign].split(' ').indexOf(currency) >= 0))) return out;
+  var m = /^(\d{1,3}(?:([.,'’ ])\d{3})(?:\2\d{3})*|\d+)(?:([.,])(\d{1,2}))?$/.exec(x); if (!m || (m[2] && m[2] === m[3])) return out;
+  if (m[2] && !m[3] && /[.,]/.test(m[2]) && m[1].split(m[2]).length === 2) return out;
+  out.value = Number(m[1].replace(/\D/g, '') + '.' + (m[4] || '0')); out.ok = out.value > 0; return out;
+}
+function pay_text_(v) { return String(v == null ? '' : v).replace(/[\u200e\u200f\u061c\u202a-\u202e\u2066-\u2069]/g, '').replace(/[\s\u00a0\u202f\u2009]+/g, ' ').trim().slice(0, 120); }
+function pay_quote_(t) { return t ? "'" + t : ''; }
 
 /* ---------- helpers ---------- */
 function locked_(f) { var lock = LockService.getScriptLock(); lock.waitLock(20000); try { var x = f(SpreadsheetApp.getActive()); SpreadsheetApp.flush(); return x; } finally { lock.releaseLock(); } }

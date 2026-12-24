@@ -16,6 +16,7 @@ Arnak is a private money dashboard that one person owns: plain JavaScript and d3
 | A new installation | [install](docs/agent/install.md); with files of their own: [install-files](docs/agent/install-files.md) |
 | An Arnak that already runs, not known to the setup tool | [reconnect](docs/agent/reconnect.md) |
 | A newer version of Arnak | [upgrade](docs/agent/upgrade.md) |
+| Alerts in Telegram, Apple Pay purchases | [extras](docs/agent/extras.md) |
 | Which tests to run | [test](docs/agent/test.md) |
 | Asking about the money in a Claude chat | [ask](docs/ask.md) |
 | Running without Claude | [platform](docs/platform.md) |

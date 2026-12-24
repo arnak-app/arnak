@@ -29,7 +29,7 @@ export function makeEnv({ sheets, now = '2026-12-21T10:00:00Z', failAfterWrites 
       getDataRange: () => range(1, 1, Math.max(d.length, 1), Math.max(1, ...d.map((x) => x.length))),
       getLastRow: () => { for (let i = d.length - 1; i >= 0; i--) if (d[i].some((x) => x !== '' && x != null)) return i + 1; return 0; },
       getLastColumn: () => Math.max(0, ...d.map((r) => { let n = r.length; while (n && (r[n - 1] === '' || r[n - 1] == null)) n--; return n; })),
-      clearContents: () => { hit(); d.length = 0; },
+      clearContents: () => { hit(); d.length = 0; }, deleteRow: (r) => { hit(); d.splice(r - 1, 1); },
     };
   }
   const ss = { getId: () => 'PROD', getSheetByName: (n) => (sheets[n] ? sheet(n) : null), insertSheet: (n) => { sheets[n] = []; return sheet(n); }, getSheets: () => Object.keys(sheets).map(sheet) };

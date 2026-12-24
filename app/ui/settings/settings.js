@@ -41,6 +41,8 @@
   const A = { own: {}, wait: new Set(), busy: false, bad: false }, CELL = { near: 2, atr: 3, paused: 4, lists: 5 }, FIRST = { near: 3, atr: 1.5, lists: 'all' }, J = JSON.stringify;
   const lists = () => { const w = dash.data('watchlist'), o = []; if (w.status === 'ok') w.data.forEach((r) => { if (r && r.List && r['Google symbol'] && !o.includes(String(r.List))) o.push(String(r.List)); }); return o; };
   const alertCfg = () => { const c = window.mnWatch.cfg(); for (const k in A.own) if (!A.wait.has(k) && J(c[k]) === J(A.own[k])) delete A.own[k]; return { ...c, ...A.own }; };
+  /* can anything send them? The script says so itself, in the Health tab. An Arnak from before the first setup may have a script that doesn't report, so nothing changes there. null = not known yet */
+  const sends = () => { if (!window.ArnakFirst.on()) return true; const h = health(); return h === null || (!h.length && dash.data('health_status').status === 'loading') ? null : h.some((x) => x.key === 'alerts' && x.success); };
   const cell = (k, v) => (k === 'paused' ? (v ? 'TRUE' : 'FALSE') : k === 'lists' ? (v === 'all' ? 'all' : v.join('|') || 'none') : v);
   function setAlert(k, v) { A.own[k] = v; A.wait.add(k); sendAlerts(); if (slot) slot(); }
   async function sendAlerts() {
@@ -82,7 +84,8 @@
         group($t('settings.foreignIndices'), [amount('sim.fx', $t('settings.currencyConversionCost'), '%', au('fx')), amount('sim.trade', $t('settings.feePerTrade'), '$', au('trade'))]),
         group($t('settings.israeliFunds'), [amount('sim.buy', $t('settings.buyingFee'), '%', au('buy')), amount('sim.sell', $t('settings.sellingFee'), '%', au('sell'))]),
         back($t('settings.backToAutomaticValues'), $t('settings.allValuesAreAutomaticAgain'), SIM)); } },
-    alerts: { name: () => $t('settings.telegramAlerts'), live: () => dash.data('alert_cfg').status + lists(), fill(b, again) {
+    alerts: { name: () => $t('settings.telegramAlerts'), live: () => dash.data('alert_cfg').status + lists() + sends(), fill(b, again) {
+      const s = sends(); if (!s) { b.append(s === null ? empty(health() ? $t('common.loading') : $t('settings.couldntReadTheDataStatus'), !health()) : group(null, [fact($t('settings.telegramAlerts'), $t('settings.notConnected'))], $t('settings.alertsNeedAScript'))); return; }
       const st = dash.data('alert_cfg').status; if (st !== 'ok') { b.append(empty(st === 'loading' ? $t('common.loading') : $t('settings.couldntReadTheAlertSettings'), st !== 'loading')); return; }
       const c = alertCfg(), names = lists(), on = !c.paused, has = (x) => c.lists === 'all' || c.lists.includes(x), hint = (t) => (s) => s.append(t);
       b.append(group(null, [flip($t('settings.sendAlerts'), null, on, (v) => { setAlert('paused', !v); again(); })], $t('settings.youGetAMessageWhen')));
@@ -93,12 +96,14 @@
         resetter($t('settings.resetAlertSettings'), $t('settings.alertSettingsWereReset'), () => { const q = alertCfg(); return Object.keys(FIRST).some((k) => J(q[k]) !== J(FIRST[k])); }, () => { const was = alertCfg(), ch = Object.keys(FIRST).filter((k) => J(was[k]) !== J(FIRST[k])); ch.forEach((k) => setAlert(k, FIRST[k])); return () => ch.forEach((k) => setAlert(k, was[k])); })); } },
     data: { name: () => $t('settings.dataAndMaintenance'), read: true, note: () => sick(), live: () => J(health()) + sick(), fill(b) {
       const h = health() || [], of = (k) => h.find((x) => x.key === k), last = (k) => (of(k) ? of(k).lastOk : $t('settings.noReport')), lv = (k) => (of(k) && of(k).level) || 0, c = sick(), w = dash.data('st_log'), wait = w.status === 'ok' ? w.data.filter((r) => r.Status === 'ready for approval').length : 0;
-      b.append(group(null, [link('health', c ? $t('settings.toReview', { x: c }) : $t('settings.allGood'), c ? window.mnHealth.level() : 0)]),
-        group($t('common.lastUpdated'), [fact($t('settings.purchases'), last('quick_log'), null, lv('quick_log')), fact($t('settings.bankAndCards'), last('bank_check'), null, lv('bank_check')), fact($t('settings.investmentStatements'), wait === 1 ? $t('settings.1WaitingForApproval') : wait ? $t('settings.waitingForApproval', { x: wait }) : last('statements'), wait ? $t('settings.approveThemInTheSheets') : null, wait ? 1 : lv('statements')), fact($t('settings.backup'), last('backup'), null, lv('backup'))]),
+      /* a new owner sees only what reports in their Sheet; a line that was never set up isn't a missing report */
+      const has = (k) => !window.ArnakFirst.on() || of(k), upd = [has('quick_log') && fact($t('settings.purchases'), last('quick_log'), null, lv('quick_log')), has('bank_check') && fact($t('settings.bankAndCards'), last('bank_check'), null, lv('bank_check')), (wait || has('statements')) && fact($t('settings.investmentStatements'), wait === 1 ? $t('settings.1WaitingForApproval') : wait ? $t('settings.waitingForApproval', { x: wait }) : last('statements'), wait ? $t('settings.approveThemInTheSheets') : null, wait ? 1 : lv('statements')), has('backup') && fact($t('settings.backup'), last('backup'), null, lv('backup'))].filter(Boolean);
+      b.append(group(null, [link('health', c ? $t('settings.toReview', { x: c }) : $t('settings.allGood'), c ? window.mnHealth.level() : 0)]), ...(upd.length ? [group($t('common.lastUpdated'), upd)] : []),
         group($t('settings.aboutArnak'), [link('news', $t('settings.version', { x: ltr(window.ARNAK_VERSION.v) })), window.ArnakSettingsUI.kit.update ? window.ArnakSettingsUI.kit.update() : null, window.ArnakSettingsUI.kit.answers ? window.ArnakSettingsUI.kit.answers() : null])); } },
-    health: { up: 'data', read: true, name: () => $t('settings.dataStatus'), live: () => J(health()) + sick(), fill(b) {
-      const list = health(), iss = window.mnHealth.issues(); if (!list || !list.length) { b.append(empty(list ? $t('common.loading') : $t('settings.couldntReadTheDataStatus'), !list)); return; }
+    health: { up: 'data', read: true, name: () => $t('settings.dataStatus'), live: () => J(health()) + dash.data('health_status').status + sick(), fill(b) {
+      const list = health(), iss = window.mnHealth.issues(); const none = list && !list.length && dash.data('health_status').status === 'ok'; if (!list || (!list.length && !none)) { b.append(empty(list ? $t('common.loading') : $t('settings.couldntReadTheDataStatus'), !list)); return; }
       if (iss.length) b.append(group($t('settings.needsAttention'), [link('issues', String(iss.length), 1)]));
+      if (none) { b.append(empty($t('settings.nothingRunsByItself'))); return; }
       b.append(group($t('settings.automaticUpdates'), list.slice().sort((a, z) => z.level - a.level).map((s) => { const t = el('div', 'st-s', s.level ? $t('settings.lastSuccess', { x: s.lastOk }) : $t('settings.updated', { x: s.lastOk })); if (s.level && s.lastTry !== s.lastOk) t.append($t('settings.lastAttempt', { x: s.lastTry })); if (s.error && s.level > 0) t.append(el('div', 'er', String(s.error).slice(0, 140))); const r = line(s.label, t, el('span', 'st-v l' + s.level, s.stateText)); r.prepend(dot(s.level)); r.classList.add('st-hl'); return r; }))); } },
     issues: { up: 'health', read: true, name: () => $t('settings.transactionsToReview'), live: () => String(sick()), fill(b) {
       const iss = window.mnHealth.issues(), K = window.M3KIT; if (!iss.length) { b.append(empty($t('settings.noTransactionsToReview'))); return; }

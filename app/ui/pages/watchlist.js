@@ -163,6 +163,7 @@
     if (sma) { const y = (h - 4 - (sma - lo) / sp * (h - 8)).toFixed(1); s.insertAdjacentHTML('beforeend', '<line x1="0" x2="' + w + '" y1="' + y + '" y2="' + y + '" stroke="#F5B14C" stroke-width="1.2" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>'); }
     return s;
   }
+  const pen = document.createElement('canvas').getContext('2d');
   const gfUrl = (r) => { const [ex, t] = r.sym.includes(':') ? r.sym.split(':') : ['', r.sym]; if (ex === 'CURRENCY') return 'https://www.google.com/finance/quote/' + t.slice(0, 3) + '-' + t.slice(3); return 'https://www.google.com/finance/quote/' + encodeURIComponent(t) + (ex ? ':' + encodeURIComponent(ex) : ''); };
 
   dash.draw('watchlist', (box) => {
@@ -211,7 +212,7 @@
 
     const head = el('div', 'wl-head'); [$t('watchlist.symbol'), $t('watchlist.last'), $t('common.change'), $t('watchlist.changePct'), ''].forEach((t) => head.append(el('span', null, t)));
     box.append(head);
-    const listBox = el('div', 'wl-list');
+    const listBox = el('div', 'wl-list'), heads = [...head.children].map((x) => x.textContent);
     const mine0 = R.list.filter((r) => r.list === cur);
     const ord = ((S().get('wl.order', {}) || {})[cur]) || [];
     const rank = (r, i) => { const k = ord.indexOf(r.label); return k < 0 ? 1e6 + i : k; };
@@ -219,6 +220,10 @@
     const selKey = S().get('wl.sel', '');
     let sel = mine.find((r) => cur + '|' + r.label === selKey) || mine.find((r) => r.section !== W0.indices) || mine[0];
     const closed = new Set(S().get('wl.closed', []) || []);
+    /* every column as wide as its longest text, so the price stands beside the symbol; --wl-need: the width of the whole card */
+    { const face = getComputedStyle(box).fontFamily || 'sans-serif', wide = (list, font) => { pen.font = font + ' ' + face; return list.reduce((m, t) => Math.max(m, pen.measureText(t).width), 0); }, col = (k, texts) => Math.ceil(Math.max(wide(texts, '600 14px'), wide([heads[k]], '400 12px'))) + 2;
+      const c = [Math.min(150, 34 + col(0, mine.map((r) => r.label))), col(1, mine.map((r) => fx(r.price, dec(r)))), col(2, mine.map((r) => sg(r.ch, dec(r)))), col(3, mine.map((r) => (r.pct == null ? '—' : '+' + Math.abs(r.pct).toFixed(2) + '%')))];
+      ['s', 'p', 'c', 'd'].forEach((k, i) => box.style.setProperty('--wl-' + k, c[i] + 'px')); box.style.setProperty('--wl-need', Math.min(460, Math.max(330, c[0] + c[1] + c[3] + 46 + 3 * 14 + 8 + 38 + 16)) + 'px'); }
     const secs = []; mine.forEach((r) => { if (!secs.includes(r.section)) secs.push(r.section); });
     if (!mine.length) listBox.append(el('p', 'wl-empty', $t('watchlist.thisListIsEmptyAdd')));
     for (const sec of secs) {

@@ -4,7 +4,7 @@
  * and adds one row to the 'SMS inbox' tab: Timestamp | sms | Processed (left empty).
  * The "Quick money log" scheduled task turns those rows into Transactions.
  *
- * Setup (see docs/iphone-shortcut.md):
+ * Setup (older setup only, see docs/older-sms-log.md):
  *  1. In the Money Tracker sheet: Extensions → Apps Script, paste this file.
  *  2. Project Settings → Script Properties → add SECRET = a long random string you make up.
  *  3. Deploy → New deployment → Web app. Execute as: Me. Who has access: Anyone.

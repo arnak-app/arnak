@@ -1,5 +1,7 @@
 # Stage B: dynamic holdings (live since 2026-12-22)
 
+> **A record of how a part of Arnak was built, from before the copied Google Sheet.** Not a setup guide: start at [the README](../README.md), and see [what works in your copy](extras.md).
+
 > File names below are those of that release. [Where each file is now](../tools/moved-files.json).
 
 **What changed.** The app no longer has a list of securities in its code. Every stock, ETF, Israeli fund or currency found in the Ledger gets its own card, logo, chart, table row, share of the portfolio, trade history and details page, and moves to "פוזיציות סגורות" when it is sold.

@@ -1,5 +1,7 @@
 # Proposal: several tracked bank accounts and brokers
 
+> **A record of how a part of Arnak was built, from before the copied Google Sheet.** Not a setup guide: start at [the README](../README.md), and see [what works in your copy](extras.md).
+
 Status: **a separate future stage. Reviewed by the owner and left out of the compatibility release; nothing here is built.** It changes what the Sheet means, so it starts only with an owner's decision and its own branch.
 
 ## What works today without it

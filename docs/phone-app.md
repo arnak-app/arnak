@@ -1,7 +1,9 @@
 # Arnak — phone app (spec + full code)
 
+> **A record of how a part of Arnak was built, from before the copied Google Sheet.** Not a setup guide: start at [the README](../README.md), and see [what works in your copy](extras.md).
+
 Last updated: 2026-12-21 · Live version: see the main guide
-Read together with the main guide ("Arnak — guide for Claude (read first)" in the same Drive folder).
+Read together with [the short guide to the phone screens](agent/phone.md).
 
 This file describes exactly how Arnak looks and works on a phone (screens up to 640px wide), and contains the full code, so it can be rebuilt or shared without redoing the research.
 

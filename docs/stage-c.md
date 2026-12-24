@@ -1,5 +1,7 @@
 # Stage C: performance and comparisons
 
+> **A record of how a part of Arnak was built, from before the copied Google Sheet.** Not a setup guide: start at [the README](../README.md), and see [what works in your copy](extras.md).
+
 > File names below are those of that release. [Where each file is now](../tools/moved-files.json).
 
 **What it adds.** On the investments page: a comparison with four funds (₪ or %), the profit in ₪, two returns (the owner's own and the investments'), where the profit came from by holding, and how each figure is worked out. Desktop: a fourth chart view (השוואה), a פירוט button and a details window. Phone: the gain under the total is a button, and one row opens the comparison.
