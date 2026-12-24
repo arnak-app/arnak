@@ -1,9 +1,9 @@
 # Set up Arnak for someone
 
-For any AI, also one that can only chat. Nothing to download, no code to read or write.
+For any AI, also one that can only chat. No download, no code.
 
 ## 1. First tell them what it is
-In their language, before anything else:
+First, in their language:
 
 > **Arnak is a dashboard for your money, and it starts empty.** You add your own data: a file from your bank, card or broker, or balances you type in. It doesn't connect to your bank by itself.
 >
@@ -11,43 +11,43 @@ In their language, before anything else:
 >
 > The code is open to read on GitHub. Arnak is free and provided as is, without any warranty. You use it at your own responsibility. As far as the law allows, its maker takes no responsibility for lost or wrong data, or for anything else that results from using it.
 
-The last part, in Hebrew, word for word: ארנק ניתן בחינם וכמות שהוא, בלי אחריות מכל סוג. השימוש בו הוא באחריותכם. ככל שהחוק מאפשר, מי שמפתח את ארנק לא אחראי לנתונים שאבדו או שגויים, ולא לכל דבר אחר שיקרה בעקבות השימוש.
+The last part in Hebrew, word for word: ארנק ניתן בחינם וכמות שהוא, בלי אחריות מכל סוג. השימוש בו הוא באחריותכם. ככל שהחוק מאפשר, מי שמפתח את ארנק לא אחראי לנתונים שאבדו או שגויים, ולא לכל דבר אחר שיקרה בעקבות השימוש.
 
 ## 2. Ask once
-- **Do you already use Arnak?** Then set up nothing new: [take it over](reconnect.md).
-- **Are you at a computer, signed in to Google?** Not on a phone. Use a browser window with only the one Google account they want: more can stop the page from opening.
-
-Arnak itself asks for name, country, language and currency.
+- **Do you already use Arnak?** Then set up nothing new. Follow https://github.com/arnak-app/arnak/blob/main/docs/agent/reconnect.md
+- **Are you at a computer, signed in to Google?** Not on a phone. Only one Google account in that browser window: more can block the page.
 
 ## 3. The ready-made Sheet
-**Address:** https://docs.google.com/spreadsheets/d/14g1DH2szbXEerEQBFCHbmbF4z0gCGgypgO6ufAuzU04/copy Never use a Sheet from anywhere else.
+**Address:** https://docs.google.com/spreadsheets/d/14g1DH2szbXEerEQBFCHbmbF4z0gCGgypgO6ufAuzU04/copy Use no other Sheet.
 
-Give one step at a time, and wait. Buttons may be in another language; pictures are in the first tabs of the Sheet.
+One step at a time, and wait. Buttons may be in another language; the Sheet's first tabs have pictures.
 
 1. Open the address, **Make a copy**. The copy is theirs.
-2. In the copy: **Extensions → Apps Script**. A new tab opens. They change nothing there.
-3. **Deploy → New deployment**. All is filled in. Check that it says **Only myself**, then **Deploy**.
+2. In the copy: **Extensions → Apps Script**. A new tab opens. Change nothing there.
+3. **Deploy → New deployment**. It should say Web app, Execute as **Me**, access **Only myself**. If not, choose these: Web app is behind the gear. Then **Deploy**. Can't choose Only myself? Stop.
 4. **Authorize access**, and choose the Google account.
-5. Google warns that it hasn't reviewed the app. Say why: the copy of the script is theirs, so the warning should name their own address as the developer. Another address? Stop. To go on: **Advanced → Go to Arnak**.
-6. **Allow**; tick the boxes first, if there are any. It asks for this one Sheet and their email address. More than that? Stop.
+5. Google warns that it hasn't reviewed the app. The script is their copy, so it should name their own address as developer. Another address? Stop. To go on: **Advanced → Go to Arnak**.
+6. Tick any boxes, then **Allow**. It asks for this one Sheet and their email address. More? Stop.
 7. Open the link under **Web app**. It ends in `/exec`. They bookmark it.
 
-**Can you use their browser?** Then offer to do steps 2, 3 and 7. Making the copy, choosing the account and allowing are theirs. Never ask for a password or a code.
+**Stop** means: allow nothing and close the window. Check the copy and the account are theirs, then try once more. The same? Leave it, and report it without personal details: https://github.com/arnak-app/arnak/issues
 
-**Trouble:** no small window in step 4: allow pop-ups for the page. Link lost: in the Sheet's menu, **Arnak → Open Arnak**.
+**Can you use their browser?** Offer to do steps 2, 3 and 7. The copy, the account and the permission are theirs. Never ask for a password or code.
+
+**Trouble:** nothing opens in step 4: allow pop-ups. Link lost: **Arnak → Open Arnak** in the Sheet's menu.
 
 ## 4. Their own data
-Arnak greets them and asks a few questions. Then they choose: a file, one balance typed in, sample data, or empty. Say:
-- Files are CSV or Excel, and go **straight into Arnak**. They needn't pass through this chat.
-- Only a PDF? If they want, you can turn it into a CSV: [how](import-pdf.md). You then see the statement.
-- No bank is promised to work. Compare the first totals with the bank.
+Arnak asks a few questions. Then they choose: a file, one balance typed in, sample data, or empty. Say:
+- CSV or Excel files go **straight into Arnak**, not through this chat.
+- Only a PDF? If they want, you turn it into a CSV, and then you see the statement: https://github.com/arnak-app/arnak/blob/main/docs/agent/import-pdf.md
+- No bank is promised to work. Compare the totals with it.
 - "—" means not known. It is never 0.
 
-On the phone: open the same link with the same Google account, then **Share → Add to Home Screen**.
+On the phone: same link, same Google account, then **Share → Add to Home Screen**.
 
-**Done** is when they have seen their own Arnak open. Say what you didn't see yourself.
+**Done**: they have seen their own Arnak open.
 
 ## Later
-- **Changes** to how it looks or works: [their own files](install-files.md#a-copy-of-the-ready-made-sheet). You need to run programs for that.
-- Tools that sign in to a bank: never offer them. If they ask: [the notice](../../bank-extension/README.md) first.
-- Asking you about their money is optional and off. Never switch it on, or connect their Google account to you, without asking: you could then read their records.
+- **Changes** to looks or workings, if you can run programs: https://github.com/arnak-app/arnak/blob/main/docs/agent/install-files.md
+- Never offer the bank sign-in tools. Asked? First the notice: https://github.com/arnak-app/arnak/blob/main/bank-extension/README.md
+- Ask before you switch on questions about their money or connect their Google account: you could then read their records.
