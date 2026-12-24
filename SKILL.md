@@ -14,7 +14,7 @@ compatibility: Setting up needs a computer with a browser and a Google account. 
 | They want | Do |
 |---|---|
 | Arnak of their own | Ask first: **"Do you already use Arnak anywhere?"** No: [set it up](docs/agent/install.md). It starts with what to tell them. No command is needed |
-| To add data | Two ways; tell them both. **Straight into Arnak:** a CSV or Excel file with **Import**, or a typed balance; no AI sees it. **Through you:** a PDF, a scan or another document. [Turn it into a file for Arnak](docs/agent/import-pdf.md) and show every line first; you, and the company behind you, see it. Nothing from a file is saved before they press **Add** |
+| To add data | Two ways; tell them both. **Straight into Arnak:** a CSV or Excel file with **Import**, or a typed balance; no AI sees it. **Through you:** a PDF, a scan or another document. [Read and check it](docs/agent/import-pdf.md), then [add bank and card lines to their Sheet](docs/agent/add-rows.md) if you can edit it, and ask about unclear ones; otherwise make a file for **Import**. You, and the company behind you, see it |
 | To ask an AI about their money | In Arnak: **Settings → Data & upkeep → Answers for Claude**. Off until they switch it on; Claude can then read their records. Other AIs: not checked |
 | Stock alerts in Telegram, or Apple Pay purchases added by their iPhone | [Ask, then set it up with them](docs/agent/extras.md). After a new setup, ask about both yourself. The bot's token never comes into the chat |
 | Something changed or added | Open **their** folder and follow its `AGENTS.md`. No folder yet, only the Sheet: [make one](docs/agent/install-files.md#a-copy-of-the-ready-made-sheet) |

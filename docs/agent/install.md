@@ -39,8 +39,7 @@ One step at a time, and wait. The Sheet's first tabs have pictures.
 ## 4. Their own data
 Arnak asks a few questions. Then tell them the **two ways to add data**:
 - **Straight into Arnak:** a CSV or Excel file with **Import**, or a typed balance. No AI sees the file.
-- **Through you:** a PDF, a scan or another document. You make a file for Arnak and show every line first. You, and the company behind you, see it: https://github.com/arnak-app/arnak/blob/main/docs/agent/import-pdf.md
-- Nothing from a file is saved before they press **Add**.
+- **Through you:** a PDF, a scan or another document. You add bank and card lines to their Sheet if you can edit it, or make a file for **Import**. You, and the company behind you, see it: https://github.com/arnak-app/arnak/blob/main/docs/agent/import-pdf.md
 - No bank is promised to work. Compare totals.
 - "—" means not known, never 0.
 
