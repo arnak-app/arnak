@@ -75,13 +75,13 @@ Then say: **Set up Arnak for me.** In Hebrew: **תקים לי את ארנק.**
 
 **With any other AI that can open a web page,** give it this sentence:
 
-> Help me set up Arnak, step by step. Follow this guide: https://github.com/arnak-app/arnak/blob/main/docs/agent/install.md
+> Help me set up Arnak, step by step. Follow this guide: https://arnak-app.github.io/ai-setup/
 
 <div dir="rtl">
 
 בעברית:
 
-> תעזור לי להקים את ארנק, צעד אחר צעד, לפי המדריך הזה: https://github.com/arnak-app/arnak/blob/main/docs/agent/install.md
+> תעזור לי להקים את ארנק, צעד אחר צעד, לפי המדריך הזה: https://arnak-app.github.io/ai-setup/
 
 </div>
 
