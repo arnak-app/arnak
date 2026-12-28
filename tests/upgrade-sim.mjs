@@ -3,7 +3,7 @@
 //  B  an installation of 2026.12.5, with its files in the old places and one personal.js, and the release in this folder
 // Each is staged with tools/upgrade-stage.mjs and opened in a browser before and after, on the computer and the phone.
 import fs from 'node:fs'; import path from 'node:path'; import { createHash } from 'node:crypto'; import { execFileSync } from 'node:child_process';
-import { build, ROOT } from './lib/build.mjs'; import { chromium, openPage } from './lib/browser.mjs'; import { stage } from '../tools/upgrade-stage.mjs';
+import { build, ROOT } from './lib/build.mjs'; import { chromium, openPage } from './lib/browser.mjs'; import { stage } from '../tools/upgrade-stage.mjs'; import { oldYear } from './lib/yearbank.mjs';
 let bad = 0; const ok = (n, p, i = '') => { console.log((p ? 'PASS ' : 'FAIL ') + n + (p || i === '' ? '' : '  — ' + (typeof i === 'string' ? i : JSON.stringify(i)).slice(0, 700))); if (!p) bad++; };
 const APP = path.join(ROOT, 'app'), W = path.join(ROOT, 'tests', '.out', 'upgrade-sim'); fs.rmSync(W, { recursive: true, force: true }); fs.mkdirSync(W, { recursive: true });
 const dir = (n) => path.join(W, n), rd = (d, f) => fs.readFileSync(path.join(dir(d), f), 'utf8'), wr = (d, f, t) => { fs.mkdirSync(path.dirname(path.join(dir(d), f)), { recursive: true }); fs.writeFileSync(path.join(dir(d), f), t); }, copy = (from, n) => fs.cpSync(from, dir(n), { recursive: true });
@@ -23,7 +23,7 @@ swap('installed', 'ui/pages/pension.js', "M.el('div', 'mn-px n', M.ils(r.value))
 wr('installed', 'personal/CHANGES.md', '# Stock files changed\n\n| File | Change |\n|---|---|\n| ui/pages/pension.js | a class on the amount |\n');      // health.js was forgotten here on purpose
 const STATE = { 'layout.summary.v1': [['s-worth', 0, 30, 24, 9], ['s-inc', 0, 0, 12, 9], ['s-exp', 12, 0, 12, 9], ['my-coffee', 0, 9, 10, 8]].map(([id, x, y, w, h]) => ({ id, x, y, w, h })), 'nav.desk': { order: ['bank', 'summary', 'stocks', 'year', '|', 'pension', 'subs', 'ins', 'my-goals'], hidden: ['year'] }, 'nav.phone': { tabs: ['bank', 'pension'], hidden: ['subs'] } };
 /* ---- the next release: it changes the very places the owner changed ---- */
-copy(APP, 'next'); swap('next', 'styles/base.css', '--acc:#EE5F1E', '--acc:#00FF00'); swap('next', 'text/en.js', "'common.summary': 'Summary'", "'common.summary': 'Overview'"); swap('next', 'core/version.js', "v: '2026.12.8', log", "v: '2099.1.1', log");
+copy(APP, 'next'); swap('next', 'styles/base.css', '--acc:#EE5F1E', '--acc:#00FF00'); swap('next', 'text/en.js', "'common.summary': 'Summary'", "'common.summary': 'Overview'"); swap('next', 'core/version.js', "v: '2026.12.9', log", "v: '2099.1.1', log");
 swap('next', 'ui/cards-pages.js', "{ id: 's-worth', x: 12, y: 0, w: 12, h: 9", "{ id: 's-worth', x: 0, y: 0, w: 12, h: 9"); wr('next', 'personal.example/settings.js', rd('next', 'personal.example/settings.js') + '\n// a new option of this release\n'); wr('next', 'personal.example/style.css', '.mn{--acc:#0f0}');
 swap('next', 'ui/pages/pension.js', "$t('pension.active')));", "$t('pension.active'))); c.classList.add('release-edit');"); swap('next', 'core/health.js', "(now - w) / 60; };   // hours", "(now - w) / 60 + 0; };   // hours, rewritten");
 const before = print('installed'), R = stage(dir('next'), dir('installed'), dir('original'), dir('staged'));
@@ -50,7 +50,7 @@ async function look(d, label, phone, state) {
   const { page: p, ctx, errors } = await openPage(b, build(dir(d), 'mixed', 'up-' + label + phone, { ...FIX, files }), { phone, state }); await p.waitForTimeout(500);
   const out = await p.evaluate((ids) => { const cs = getComputedStyle(document.querySelector('.mn')), vis = (e) => !!e && !!e.offsetWidth; return {
     acc: cs.getPropertyValue('--acc').trim(), card: cs.getPropertyValue('--card').trim(), lang: document.documentElement.lang || 'he', menu: [...document.querySelectorAll('.mn-side .mn-nav:not(#nav-settings,#nav-explore)')].filter(vis).map((e) => e.id + ':' + e.innerText.trim()), map: !!document.getElementById('nav-globe'),
-    coffee: [...document.querySelectorAll('.coffee')].filter(vis).map((e) => e.textContent), grid: [...document.querySelectorAll('#summary .grid-stack-item')].map((e) => { const n = e.gridstackNode; return [n.id, n.x, n.y, n.w, n.h].join(); }).sort(), figures: JSON.stringify(ids.map((id) => window.dash.data(id).data)) }; }, IDS);
+    coffee: [...document.querySelectorAll('.coffee')].filter(vis).map((e) => e.textContent), grid: [...document.querySelectorAll('#summary .grid-stack-item')].map((e) => { const n = e.gridstackNode; return [n.id, n.x, n.y, n.w, n.h].join(); }).sort(), figures: JSON.stringify(ids.map((id) => window.dash.data(id).data)) }; }, IDS); { const year = await oldYear(p); if (year) out.figures = out.figures.replace(/\[\{"total":[^\]]*"avg_everyday":[^\]]*\]/, year); }
   if (label.startsWith('a')) { await p.evaluate(() => document.getElementById('nav-my-goals').click()); await p.waitForTimeout(300); out.goal = await p.evaluate(() => [...document.querySelectorAll('.goal')].filter((e) => e.offsetWidth).map((e) => e.textContent).join()); }
   await ctx.close(); return { ...out, errors };
 }

@@ -11,7 +11,8 @@
   const resetRow = (label, fn) => { const b = el('button', 'nv-reset', label); b.type = 'button'; b.dataset.k = 'reset'; b.onclick = fn; return b; };
   /* after a reset, in the same place: what happened, and the way back */
   const undoRow = (text, fn) => { const w = el('div', 'nv-done'), b = el('button', 'nv-undo', $t('menu.cancel')); w.setAttribute('role', 'status'); b.type = 'button'; b.dataset.k = 'reset'; b.onclick = fn; w.append(el('span', '', text), b); return w; };
-  const saved = (k) => window.ArnakState.get('nav.' + k, null);
+  /* the menu as it began: for someone who chose what to track, the pages of that. The others stay hidden */
+  const saved = (k) => window.ArnakState.get('nav.' + k, null), first = (k) => { const F = window.ArnakFirst; if (window.__TOUR || !F || !F.on() || !F.track().length) return null; return window.ArnakSetup.menus(F.track())['nav.' + k]; }, changed = (k) => { const v = saved(k), f = first(k), flat = (x) => JSON.stringify(N.resolve(N.LIST, { [k]: x, on: window.ArnakState.get('nav.on') })[k]); return !!v && (!f || flat(v) !== flat(f)); };
   /* repaint without losing the focused control or the place in the list */
   const keep = (box, paint) => { const a = document.activeElement, k = a && box.contains(a) && a.dataset.k, s = box.closest('.st-body'), y = s && s.scrollTop; paint(); if (s) s.scrollTop = y; const n = k && box.querySelector('[data-k="' + k + '"]'); if (n) n.focus({ preventScroll: true }); };
   const mid = (x) => { const q = x.getBoundingClientRect(); return q.top + q.height / 2; };
@@ -42,7 +43,7 @@
       for (const id of s.desk.order) { const r = el('div', 'nv-row'); r.dataset.id = id; l.append(r); if (id === '|') { r.classList.add('sep'); r.append($t('menu.recurring')); continue; }
         const off = s.desk.hidden.includes(id); r.classList.toggle('off', off); r.append(handle(id), icon(id), el('span', 'nm', name(id)));
         if (id !== N.HOME) r.append(toggle(id, !off, () => { was = null; const q = N.state().desk; if (!off) leave(id); N.save('desk', { order: q.order, hidden: off ? q.hidden.filter((x) => x !== id) : q.hidden.concat(id) }); keep(box, paint); })); }
-      const end = el('div'), tail = () => end.replaceChildren(was ? undoRow($t('menu.theMenuWasReset'), () => { const w = was; was = null; N.save('desk', w); keep(box, paint); }) : saved('desk') ? resetRow($t('menu.resetMenu'), () => { was = saved('desk'); N.save('desk', null); keep(box, paint); }) : '');
+      const end = el('div'), tail = () => end.replaceChildren(was ? undoRow($t('menu.theMenuWasReset'), () => { const w = was; was = null; N.save('desk', w); keep(box, paint); }) : changed('desk') ? resetRow($t('menu.resetMenu'), () => { was = saved('desk'); N.save('desk', first('desk')); keep(box, paint); }) : '');
       tail(); box.replaceChildren(l, end); sortable(l, (o) => { was = null; N.save('desk', { order: o, hidden: N.state().desk.hidden }); tail(); }); };
     paint();
   }
@@ -68,7 +69,7 @@
       for (const id of T) { const r = row(id), m = btn('nv-pm', $t('menu.removeFromFavorites', { name: name(id) }), () => drop(id)); m.disabled = T.length <= N.MIN; r.append(m, icon(id), el('span', 'nm', name(id)), handle(id)); fav.append(r); }
       if (T.length < N.MAX) fav.append(el('div', 'nv-free', $t('menu.emptySlot')));
       for (const id of rest) { const off = s.hidden.includes(id), r = row(id), e = btn('nv-eye' + (off ? ' off' : ''), $t('menu.showUnderMore', { name: name(id) }), () => { hap(); save(null, off ? s.hidden.filter((x) => x !== id) : s.hidden.concat(id)); keep(box, paint); }, 'eye-' + id); e.setAttribute('role', 'switch'); e.setAttribute('aria-checked', String(!off)); e.innerHTML = N.EYE; r.classList.toggle('off', off); r.append(btn('nv-pm add', $t('menu.addToFavorites', { name: name(id) }), () => add(id)), icon(id), el('span', 'nm', name(id)), e, handle(id)); more.append(r); }
-      box.replaceChildren(head($t('menu.favorites'), el('span', 'nv-n', $t('menu.of', { n: T.length, n2: N.MAX }))), fav, ...(rest.length ? [head($t('menu.morePages')), more] : []), was ? undoRow($t('menu.theTabBarAndPages'), () => { const w = was; was = null; N.save('phone', w); hap(); keep(box, paint); }) : saved('phone') ? resetRow($t('menu.resetTabBarAndPages'), () => { was = saved('phone'); N.save('phone', null); hap(); fresh = null; keep(box, paint); }) : ''); fresh = null;
+      box.replaceChildren(head($t('menu.favorites'), el('span', 'nv-n', $t('menu.of', { n: T.length, n2: N.MAX }))), fav, ...(rest.length ? [head($t('menu.morePages')), more] : []), was ? undoRow($t('menu.theTabBarAndPages'), () => { const w = was; was = null; N.save('phone', w); hap(); keep(box, paint); }) : changed('phone') ? resetRow($t('menu.resetTabBarAndPages'), () => { was = saved('phone'); N.save('phone', first('phone')); hap(); fresh = null; keep(box, paint); }) : ''); fresh = null;
       const over = (y) => y > more.getBoundingClientRect().top && rest.length > 0;
       sortable(fav, (o) => { hap(); save(o); }, (id, y, end) => { const o = over(y) && T.length > N.MIN; more.classList.toggle('into', o && !end); if (end && o) drop(id); return end && o; });
       /* a page carried up: onto a favorite = takes its place when the bar is full, otherwise joins there */

@@ -63,11 +63,13 @@ It lives in a Google Sheet in your own Google Drive, and the page that shows it 
 
 ## Set it up
 
-You need an AI, a Google account and a computer. Your AI guides you through seven short steps in your own Google account. **The Google Sheet you copy already has the whole dashboard and its calculations inside,** so after those steps you only add your own data. **Never give an AI your passwords or codes.** No AI has done a whole setup with this guide yet, so check each step yourself.
+You need an AI, a Google account and a computer. Your AI guides you through seven short steps in your own Google account. **The Google Sheet you copy already has the whole dashboard and its calculations inside,** so after those steps you only add your own data. **Never give an AI your passwords or codes.** An AI has done the whole setup once, in a test account, so check each step yourself.
 
 **With an AI that can run programs on your computer,** such as Claude Code, Codex, Cursor or Gemini CLI, install the skill. This needs [Node.js](https://nodejs.org) 22.20 or newer, a free program:
 
-    npx skills add arnak-app/arnak
+    npx -y skills add arnak-app/arnak -g -a claude-code -y
+
+That is for Claude Code, and it works from any folder. For another AI, write `codex`, `cursor` or `gemini-cli` in place of `claude-code`; `npx skills add arnak-app/arnak -g` shows a list of all.
 
 Then say: **Set up Arnak for me.** In Hebrew: **תקים לי את ארנק.**
 
@@ -88,7 +90,7 @@ Then say: **Set up Arnak for me.** In Hebrew: **תקים לי את ארנק.**
 
 Copy the ready-made Google Sheet and follow [the same seven steps](docs/setup.md#copy-the-ready-made-sheet). They are in the Sheet too, with pictures. Without an AI you type your balances in Arnak; bringing in statements needs one.
 
-**[Copy the ready-made Sheet](https://docs.google.com/spreadsheets/d/1OSUTRgsNoKxm4wdetee1buLF1lH6pgXOYdGbZK_qV7Y/copy)**
+**[Copy the ready-made Sheet](https://docs.google.com/spreadsheets/d/1GbddCpMH8z3Vy-qmRcmWELYPUXkHtlws60im__aNreE/copy)**
 
 </details>
 

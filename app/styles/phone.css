@@ -84,6 +84,7 @@
   .m3-row .vl b{display:block;font-size:16px;font-weight:600;color:var(--fg)}
   .m3-row .vl b.mut{font-size:15px;font-weight:500;color:var(--mut)}
   .m3-row .vl small{display:block;font-size:13px;margin-top:3px;color:var(--mut)}
+  @media (max-width:340px){.m3-row .vl{max-width:55%}.m3-row .vl small{white-space:normal}}          /* the name keeps its line */
   .m3-row .p{color:var(--ok)!important}.m3-row .m{color:var(--bad)!important}
   .m3-row .trk{height:4px;border-radius:2px;background:#26272C;margin-top:7px;overflow:hidden}.m3-row .trk i{display:block;height:100%;border-radius:2px}
   .m3-row.sm{min-height:50px}

@@ -1,5 +1,7 @@
 # Demonstration data
 
+**Not an installation.** Setting up Arnak for someone? Never give them this: go to [install](../docs/agent/install.md).
+
 One fictional household, for screenshots, films, an interactive demonstration and tests. **Everything is invented**: the person, shops, bank, brokers, funds, companies, prices and exchange rates. The names were made up and not checked against every register of companies or ticker symbols, so check them once more before anything is published.
 
 **Riley Bennett**, designer, rents in Denver. Salary twice a month, two cards, savings, a 401(k), a Roth IRA, a US brokerage account and a small account in pounds from two years in London. January 2025 to 21 December 2026.
@@ -16,7 +18,7 @@ One fictional household, for screenshots, films, an interactive demonstration an
 
 ```
 node demo/us/make.mjs                    # make the data again
-node demo/build.mjs us OUTPUT_FOLDER     # a complete demo that opens by itself (index.html)
+node demo/build.mjs us OUTPUT_FOLDER     # a complete demo that opens by itself (index.html). --plain: without the note at its top
 node demo/build.mjs us OUTPUT_FOLDER --sheet   # the app with the real Claude connector, for a test artifact
 node demo/xlsx.mjs us OUTPUT.xlsx        # the Sheet, every tab ready, to upload to Google Drive
 node tests/demo.mjs [--look]             # everything adds up, and the app shows the same figures

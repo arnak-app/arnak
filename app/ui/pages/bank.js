@@ -1,10 +1,10 @@
 /* ---------- drawings: bank ---------- */
 (function () {
   const M = window.MN;
-  dash.draw('bank_name', (e) => { const d = dash.data('bank_now'); e.textContent = d.status === 'ok' && !d.data[0] ? (window.ARNAK_ME || {}).bankName || '' : M.bankName(); e.style.display = e.textContent ? '' : 'none'; });
+  dash.draw('bank_name', (e) => { const d = dash.data('bank_head'); e.textContent = d.status !== 'ok' ? '' : d.data[0] ? d.data[0].name : (window.ARNAK_ME || {}).bankName || ''; e.style.display = e.textContent ? '' : 'none'; });
   /* other bank accounts and deposits, each a row of the Investments tab */
   dash.draw('bal_more', (box) => {
-    const d = dash.data('holdings'), l = d.status === 'ok' ? d.data.filter((h) => h.kind === 'bank' && h.key !== 'bank') : [];
+    const d = dash.data('holdings'), l = d.status === 'ok' ? d.data.filter((h) => h.kind === 'bank' && M.besides(h)) : [];          // the one account there is, is the headline
     const line = (name, v) => { const r = M.el('div'), s = M.el('span', null, name); s.title = name; s.dir = 'auto'; r.append(s, M.el('b', 'n', M.ils(v))); return r; };
     const rest = l.length > 4 && !box.dataset.all ? l.splice(3) : [], sum = rest.length && rest.every((h) => h.value != null) ? rest.reduce((a, h) => a + h.value, 0) : null;
     box.replaceChildren(...l.map((h) => line(h.name, h.value)));
@@ -13,11 +13,11 @@
 
   });
   dash.draw('bal_value', (e) => {
-    const d = dash.data('bank_now'); if (d.status === 'loading') return;
-    e.classList.remove('dash-skeleton'); e.textContent = d.status === 'ok' && d.data[0] ? M.ils(d.data[0].balance) : '—';
+    const d = dash.data('bank_head'); if (d.status === 'loading' || ((d.data || [])[0] || {}).wait) return;
+    e.classList.remove('dash-skeleton'); e.classList.toggle('mn-part', d.status === 'ok' && !!d.data[0] && d.data[0].partial); e.textContent = d.status === 'ok' && d.data[0] ? M.ils(d.data[0].balance) : '—';
   });
   dash.draw('bal_at', (e) => {
-    const d = dash.data('bank_now');
+    const d = dash.data('bank_now'); e.parentElement.style.display = d.status === 'ok' && !d.data[0] ? 'none' : '';
     e.textContent = d.status === 'ok' && d.data[0] ? M.dayHe(d.data[0].at) + (d.data[0].at.length > 10 ? ', ' + d.data[0].at.slice(11) : '') : '—';
   });
   dash.draw('bal_note', (e) => {

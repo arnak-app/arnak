@@ -40,6 +40,7 @@ Then add the statement's holdings as in **A**, without the cash row, under a sec
 - **Symbol:** the one in `Securities` for this security. The same letters with another currency, exchange or ISIN is another company: it gets a longer name, such as `BP@LSE`. Never look up a symbol: use the printed one, or the ISIN.
 - **`Securities`**, a row for each new symbol: Symbol, Name, Currency, and ISIN if printed and the column exists.
 - **`Imports`:** as in add-rows, with Kind `positions` (A) or `activity` (B). Rows counts only the rows in `Positions` or `Activity`. One code for each account.
+- **An account that says `Undone`:** write `Open` in its Status.
 - **`Accounts`, new only:** Account ID · Name · Institution · Type, such as `Brokerage account` · Group = `investments` or `retirement` · Currency · Detail = `positions` (A) or `movements` (B) · Status = `Open` · Cost method = `average` · Note = the code.
 
 Order: `Imports`, `Accounts`, `Securities`, then the rows.

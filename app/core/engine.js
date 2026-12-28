@@ -18,6 +18,8 @@
   const READ = {}, NONE = [], KEEP = {};                                                // what was worked out last time and from what: one tab arriving doesn't work out all the others again
   let P = {}, booted = false, queued = false;
 
+  /* soft: inputs a calculation or a joined list can do without. One that couldn't be loaded reaches it as null, and takes nothing else down with it */
+  const inputs = (o) => o.inputs.map((x) => { const r = compute(x); return (o.soft || []).includes(x) && r.status !== 'ok' && r.status !== 'loading' ? { status: 'ok', data: null } : r; });
   /* a calculation marked pure depends on its inputs alone (no date, no picked month): the same inputs give the answer it gave. pure: 'day' = on its inputs and on what day it is */
   function kept(id, ins) { if (calcs[id].pure === 'day') ins = [...ins, $today()]; const k = KEEP[id]; if (k && k.ins.every((x, i) => x === ins[i])) return k.data; const data = calcs[id].fn(...ins); KEEP[id] = { ins, data }; return data; }
   function compute(id) {
@@ -25,7 +27,7 @@
     let out;
     try {
       if (calcs[id]) {
-        const ins = calcs[id].inputs.map(compute);
+        const ins = inputs(calcs[id]);
         const bad = ins.find((x) => x.status !== 'ok');
         out = bad ? { status: bad.status === 'loading' ? 'loading' : bad.status, data: null, message: bad.message }
           : { status: 'ok', data: calcs[id].pure ? kept(id, ins.map((x) => x.data)) : calcs[id].fn(...ins.map((x) => x.data)) };
@@ -42,7 +44,7 @@
         }
         out.refreshing = false; out.storedAt = STAMP[id] || null;
         /* rows of another tab that belong in this list too (core/cash.js) */
-        if (JOIN[id] && out.status === 'ok') { const ins = JOIN[id].inputs.map(compute), bad = ins.find((x) => x.status !== 'ok'), k = [out.data, ...ins.map((x) => x.data)], was = KEEP['+' + id]; if (bad) out = { status: bad.status, data: [], message: bad.message }; else { if (!was || !k.every((x, i) => x === was.k[i])) KEEP['+' + id] = { k, data: JOIN[id].fn(...k) }; out = { ...out, data: KEEP['+' + id].data }; } }
+        if (JOIN[id] && out.status === 'ok') { const ins = inputs(JOIN[id]), bad = ins.find((x) => x.status !== 'ok'), k = [out.data, ...ins.map((x) => x.data)], was = KEEP['+' + id]; if (bad) out = { status: bad.status, data: [], message: bad.message }; else { if (!was || !k.every((x, i) => x === was.k[i])) KEEP['+' + id] = { k, data: JOIN[id].fn(...k) }; out = { ...out, data: KEEP['+' + id].data }; } }
       } else out = { status: 'missing', data: [] };
     } catch (e) {
       console.warn('[arnak] ' + id, e);
@@ -131,7 +133,7 @@
       runAll();
       let t = 0;
       window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(schedule, 150); });
-      document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('.mn-nav,[data-go]')) setTimeout(schedule, 0); });
+      document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('.mn-nav,[data-go]')) setTimeout(schedule, 0); }); document.addEventListener('mn:go', schedule);          // however a page is opened, also by a button on another one, it is drawn
       this.start();
     },
   };

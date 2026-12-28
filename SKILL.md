@@ -2,7 +2,7 @@
 name: arnak
 description: Sets up, uses, changes and upgrades Arnak, a private money dashboard (spending, bank accounts, cards, investments, pension, net worth) that lives in the owner's own Google Sheet. Use when someone wants Arnak or a money dashboard of their own, wants to bring a bank, card or broker statement into it (CSV, Excel, PDF or scan), wants its look, cards or pages changed, or has an older Arnak to bring up to date. English and Hebrew.
 license: PolyForm-Noncommercial-1.0.0. See LICENSE
-compatibility: Setting up needs a computer with a browser and a Google account. Changing or upgrading Arnak also needs Node.js 22 or newer and permission to write files.
+compatibility: Setting up needs a computer with a browser and a Google account. Changing or upgrading Arnak also needs Node.js 22.20 or newer and permission to write files.
 ---
 
 # Arnak
@@ -27,7 +27,7 @@ This folder is the skill: the clean release and its tools. Files that belong to 
 `node tools/arnak.mjs status`, run from this folder, shows the owners' folders this computer knows, and the next step of each. It knows nothing of a Sheet that was copied by hand. The tool copies the files: to install or upgrade, don't read the app's code and don't write any of it yourself.
 
 ## Always
-- Say which of two things is done: "the skill is installed", or "your Arnak is set up". They aren't the same.
+- Say which is done: "the skill is installed", or "your Arnak is set up". They aren't the same. Set up: it opens at their address. `demo/` (Riley Bennett) is invented. [Fake data?](docs/agent/install-help.md)
 - They use Arnak at their own responsibility: show the notice in [install](docs/agent/install.md) before a setup. Bank sign-in tools have [their own](bank-extension/README.md), and only when they ask.
 - The owner signs in and approves permissions. Never ask for passwords, keys or codes.
 - Ask before publishing, before writing to a Sheet with real data, and before switching on anything that runs by itself.

@@ -23,7 +23,7 @@ Six are not promises: `ask` (only where short answer tabs for the owner's own AI
 - `read(range)` → `{ rows, at }`, fresh. `write(range, rows)`. `refresh(range)`: read it again soon. `append(range, rows)`: add rows below the last one, never over an existing one (for imports; without it in `has` importing is hidden).
 - `rows` are arrays of cells as the Sheet displays them; `at` is the time in ms.
 
-**A record** has `get()`, `set(value)`, `update(changes)`, `onSnapshot(f)`. `get` and `f` give `{ exists, data(), metadata: { fromCache, hasPendingWrites } }`. `update` merges objects, keeps names with dots whole, and fails with the code `invalid_argument` when nothing was saved yet.
+**A record** has `get()`, `set(value)`, `update(changes, was)`, `onSnapshot(f)`, and `fresh()` where `get()` gives what the page already has: the same, read again now. `was` (optional to use) holds, as JSON text, what the page thinks is stored for some names; if another device was earlier, save nothing, tell the page what is there now and fail with the code `behind`. `get` and `f` give `{ exists, data(), metadata: { fromCache, hasPendingWrites } }`. `update` merges objects, keeps names with dots whole, and fails with the code `invalid_argument` when nothing was saved yet.
 
 **Errors** are `{ code, lost }`. `no_tab` = the Sheet has no such tab; that isn't a failure, the owner simply doesn't have it. Other codes: `not_connected`, `expired`, `permission`, `choose`, `blocked`, `too_large`, `unavailable`, `failed`. `lost: true` when data read before must leave the screen (access was taken away).
 

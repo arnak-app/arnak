@@ -81,7 +81,7 @@
   dash.draw('spend_bar', (box) => {
     const d = dash.data('spend_cats'); box.replaceChildren();
     if (d.status !== 'ok') return;
-    d.data.forEach((r, i) => { const s = M.el('i'); s.style.flex = String(r.amount); s.style.background = catCol(r.category); s.title = r.category + ' ' + Math.round(r.share * 100) + '%'; box.append(s); });
+    d.data.forEach((r, i) => { const s = M.el('i'); s.style.flex = String(Math.max(0, r.amount)); s.style.background = catCol(r.category); s.title = r.category + (r.share == null ? '' : ' ' + Math.round(r.share * 100) + '%'); box.append(s); });
   });
 
   const CASH_NAME = { income: $t('common.income'), expense: $t('common.spending'), saving: $t('common.savings') };
@@ -116,7 +116,7 @@
     const last = rows.length - 1;
     const show = (r, i) => {
       const v = val(r), cx = x(r.month) + x.bandwidth() / 2, at = (top) => { tip.hidden = false; tip.style.left = Math.min(Math.max(cx, 70), W - 110) + 'px'; tip.style.transform = 'translateX(-50%)'; tip.style.top = Math.max(top - 58, -10) + 'px'; };
-      if (v == null) { tip.replaceChildren(document.createTextNode(r.label), Object.assign(M.el('b'), { textContent: $t('common.noIncomeData') })); at(y(0)); return; }
+      if (v == null) { tip.replaceChildren(document.createTextNode(r.label), Object.assign(M.el('b'), { textContent: r.missing_in || r.missing_out ? $t('common.partial') : $t('common.noIncomeData') })); at(y(0)); return; }
       tip.replaceChildren(document.createTextNode(r.label + (v >= 0 ? $t('summary.leftOver') : $t('summary.moreWentOutThanCame'))), Object.assign(M.el('b'), { textContent: (v > 0 ? '+' : v < 0 ? '−' : '') + M.ils(Math.abs(v)) })); if (r.missing_in || r.missing_out || part(r)) tip.append(M.el('div', null, part(r) || $t('common.partial')));
       tip.querySelector('b').style.color = v >= 0 ? 'var(--ok)' : 'var(--bad)';
       at(v >= 0 ? y(v) : y(0));
@@ -143,7 +143,7 @@
     if (d.status !== 'ok') return;
     const k = (window.MN_VIEW || {}).cash || 'expense';
     const vals = d.data.map((r) => r[k]);
-    if (k === 'saving') { if (d.data.some((r) => M.leftOf(r).v != null && (r.income || r.expense))) divergingBars(box, d.data, k); else box.append(M.el('div', 'mn-empty', $t('summary.noIncomeData'))); return; }
+    if (k === 'saving') { if (d.data.some((r) => M.leftOf(r).v != null && (r.income || r.expense))) divergingBars(box, d.data, k); else { const n = window.mnLost('spending').concat(window.mnLost('income')); box.append(M.el('div', 'mn-empty', n.length && d.data.some((r) => r.income || r.expense) ? M.lostWords(n) : $t('summary.noIncomeData'))); } return; }
     const maxAbs = Math.max(1, ...vals.map((v) => Math.abs(v)));
     const ysc = d3.scaleLinear().domain([0, maxAbs]).nice(3);
     const ticks = ysc.ticks(3);
@@ -175,16 +175,16 @@
   });
 
   dash.draw('bills', (box) => {
-    const d = dash.data('bills'); if (d.status === 'loading') return;
+    const d = dash.data('due'); if (d.status === 'loading') return;
     box.replaceChildren();
-    if (bad(d.status)) { M.failed(box, $t('common.yourSubscriptions')); return; }
+    if (bad(d.status)) { M.failed(box, $t('common.upcomingPayments')); return; }
     if (d.status !== 'ok' || !d.data.length) { box.append(M.el('div', 'mn-empty', $t('summary.noUpcomingCharges'))); return; }
     for (const s of d.data) {
       const row = M.el('div', 'mn-bill');
-      const t = M.el('div', 'mn-bt', s.service.replace(/\s*\(.*?\)\s*/g, ' ').trim());
-      t.append(M.el('small', null, /^\d{4}-\d{2}-\d{2}$/.test(s.next_renewal) ? M.dayHe(s.next_renewal) : $t('common.renews2')));
-      const a = M.el('div', 'mn-ba n', M.ils(s.price, true)); a.append(M.el('small', null, s.billing === 'Yearly' ? $t('common.yearly') : $t('common.monthly')));
-      row.append(M.brand(s.service, 'Subscriptions'), t, a); box.append(row);
+      const t = M.el('div', 'mn-bt', s.sub ? s.what.replace(/\s*\(.*?\)\s*/g, ' ').trim() : s.what);
+      t.append(M.el('small', null, M.dueDay(s)));
+      const a = M.el('div', 'mn-ba n', M.ils(s.amount, true)); if (s.sub) a.append(M.el('small', null, M.every(s.sub)));
+      row.append(M.brand(s.what, s.sub ? 'Subscriptions' : 'Bills'), t, a); box.append(row);
     }
   });
 

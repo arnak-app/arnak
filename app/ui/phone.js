@@ -67,10 +67,10 @@
   }
   const txs = () => (D('transactions') || []).filter((t) => t && t.date);
 
-  /* what a total leaves out for lack of an exchange rate: a word beside it, and the reason in the sheet behind it */
-  const lostIn = (kind, m, test) => window.mnLost(kind, (t) => t.date.slice(0, 7) === m && (!test || test(t))).length, partial = (n) => (n ? { vsub: $t('common.partial'), vsubcls: 'm3-part' } : {});
+  /* what a total leaves out, for lack of an exchange rate or of a card's purchases: a word beside it, and the reason in the sheet behind it */
+  const lostIn = (kind, m, test) => window.mnLost(kind, (t) => t.date.slice(0, 7) === m && (!test || test(t))), partial = (n) => ((Array.isArray(n) ? n.length : n) ? { vsub: $t('common.partial'), vsubcls: 'm3-part' } : {});
   /* the income of a month: unknown is a dash, a real 0 is said in words, and a part of a month says which part */
-  const incomeRow = (name, mc, sub) => row({ name, value: mc.income == null ? '—' : mc.income ? '+' + ils(mc.income) : ils(0), vcls: mc.income ? 'p' : '', vsub: M.span(mc) || (mc.income == null ? $t(M.netOf(mc).why === 'none' ? 'common.noIncomeRecorded' : 'common.noIncomeData') : mc.income ? sub : $t('phone.noIncome')), vsubcls: M.span(mc) ? 'm3-part' : '', ...partial(mc.income == null ? 0 : mc.missing_in), sm: true, tap: () => incomeSheet(mc.month) });
+  const incomeRow = (name, mc, sub) => row({ name, value: mc.income == null ? '—' : mc.income ? '+' + ils(mc.income) : ils(0), vcls: mc.income ? 'p' : '', vsub: M.span(mc) || (mc.income == null ? $t(M.netOf(mc).why === 'none' ? 'common.noIncomeRecorded' : 'common.noIncomeData') : mc.income ? sub : $t('phone.noIncome')), vsubcls: M.span(mc) ? 'm3-part' : '', ...partial(mc.missing_in), sm: true, tap: () => incomeSheet(mc.month) });
 
   /* ---------- bottom sheet ---------- */
   const sheet = el('div', 'm3-sheet m3-sh2'); sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true');
@@ -91,7 +91,7 @@
 
   function sheetHero(b, label, value, sub, logo, lost) {
     const h = el('div', 'm3-hero m3-shhero'); if (logo) { logo.classList.add('m3-shlogo'); h.append(logo); }
-    h.append(el('div', 'm3-lbl', label), el('div', 'm3-big n', value)); if (sub) { const d = el('div', 'm3-delta'); d.append(span('t', sub)); h.append(d); } if (lost) h.append(el('div', 'm3-part', $t('common.partialNoRate', { n: lost })));
+    h.append(el('div', 'm3-lbl', label), el('div', 'm3-big n', value)); if (sub) { const d = el('div', 'm3-delta'); d.append(span('t', sub)); h.append(d); } if (lost && lost.length) h.append(el('div', 'm3-part', M.lostWords(lost)));
     b.append(h);
   }
   const kv = (pairs) => grp(...pairs.filter((p) => p[1] != null && p[1] !== '').map(([k, v]) => { const r = el('div', 'm3-row sm m3-kv'); r.append(el('div', 'tx', k)); r.append(el('div', 'vl', v)); return r; }));
@@ -108,11 +108,11 @@
   }
   function listSheet(title, label, list, opts) {
     openSheet('', (b) => {
-      const direct = (opts && opts.direct) || [], tot = list.concat(direct).reduce((s, t) => s + t.amount, 0);
-      sheetHero(b, label, ils(tot), $t('phone.text', { n: list.length, x: (opts && opts.sub ? ' · ' + opts.sub : '') }), opts && opts.logo, opts && opts.lost);
+      const direct = (opts && opts.direct) || [], lost = (opts && opts.lost) || [], tot = window.mnTotal(list.concat(direct), lost);
+      sheetHero(b, label, ils(tot), $t('phone.text', { n: list.length, x: (opts && opts.sub ? ' · ' + opts.sub : '') }), opts && opts.logo, lost);
       if (opts && opts.img) { const im = el('img', 'm3-shimg'); im.src = opts.img; im.alt = ''; im.onerror = () => im.remove(); b.insertBefore(im, b.firstChild); }
       const sorted = list.slice().sort((a, c) => String(c.date).localeCompare(String(a.date)));
-      b.append(section(title, null, sorted.length ? dayGroups(sorted, opts && opts.byMonth) : empty($t('phone.noPurchases'))));
+      b.append(section(title, null, sorted.length ? dayGroups(sorted, opts && opts.byMonth) : empty(lost.length ? M.lostWords(lost) : $t('phone.noPurchases'))));
       if (direct.length) b.append(section($t('phone.straightFromTheBank'), null, grp(...direct.map((t) => row({ logo: M.brand('', 'Bills'), name: t.what || $t('common.bank'), sub: M.dayShort(String(t.date).slice(0, 10)), value: ils(t.amount) })))));
     });
   }
@@ -155,7 +155,7 @@
   /* ---------- pages ---------- */
   const R = {};
   R.summary = () => {
-    const w = one('worth'), mix = D('worth_mix') || [], mc = one('month_cmp'), cash = D('cash') || [], rec = D('recent') || [], bills = D('bills') || [];
+    const w = one('worth'), mix = D('worth_mix') || [], mc = one('month_cmp'), cash = D('cash') || [], rec = D('recent') || [], due = D('due') || [], dueRow = (p) => (p.sub ? subRow(p.sub) : row({ logo: M.brand(p.what, 'Bills'), name: p.what, sub: M.dueDay(p), value: ils(p.amount, 1) }));
     const f = document.createDocumentFragment(), F1 = window.ArnakFirst.on() && window.ArnakFirstUI; if (!w) return f;          // F1: a new owner's first dashboard (ui/first-steps.js)
     { const h = hero(F1 ? F1.title() : $t('common.netWorth'), w.total == null ? '—' : ils(w.total)); if (w.missing && w.missing.length) h.delta.append(el('span', 'm3-part', $t('phone.partialMissing', { x: w.missing.join(', ') }))); if (F1) h.delta.append(el('span', 't', F1.count())); f.append(h); }
     const COL = ['#AE3EF6', '#4FA3FF', '#3DD68C', '#FF6B6B']; const tot = mix.reduce((s, x) => s + Math.max(0, x.value), 0) || 1, kinds = new Set((D('holdings') || []).map((h) => h.kind)), gone = (x) => x.value == null || (!x.value && ((w.missing || []).includes(x.part) || (x === mix[1] && !kinds.has('pension'))));          // no pension account at all: a dash, not 0
@@ -165,16 +165,16 @@
     }
     const off = F1 ? window.ArnakFirst.off() : [];
     if (mc && !off.includes('s-inc')) {
-      const BAR = 72, bars = el('div', 'm3-bars'), lab = el('div', 'm3-barl'); const left = new Map(cash.map((c) => [c.month, M.leftOf(c)])), val = (c) => left.get(c.month).v, none = (c) => left.get(c.month).why === 'none', net = M.netOf(mc), hi = Math.max(...cash.map((c) => val(c) || 0), 0), lo = Math.min(...cash.map((c) => val(c) || 0), 0), all = hi - lo || 1, diff = (v) => (v == null ? '' : $t('phone.vs', { pct: pct(v), x: window.mnSpan(mc), month: monthLong(mc.prev_month) }));
+      const BAR = 72, bars = el('div', 'm3-bars'), lab = el('div', 'm3-barl'); const left = new Map(cash.map((c) => [c.month, M.leftOf(c)])), val = (c) => left.get(c.month).v, none = (c) => left.get(c.month).why === 'none', net = M.netOf(mc), hi = Math.max(...cash.map((c) => val(c) || 0), 0), lo = Math.min(...cash.map((c) => val(c) || 0), 0), all = hi - lo || 1, diff = (v, r = mc) => (v == null ? '' : r.covered && window.mnSpan(r) ? $t('phone.vsSame', { pct: pct(v), a: window.mnSpan(r) + M.monShort(r.month), b: M.monShort(r.prev_month) }) : $t('phone.vs', { pct: pct(v), x: window.mnSpan(r), month: monthLong(mc.prev_month) }));
       cash.forEach((c) => { const i = el('i'), v = val(c); i.style.height = v == null ? '3px' : Math.max(4, Math.abs(v) / all * 100) + '%'; i.style.background = v == null ? '#3A3B40' : v >= 0 ? '#3DD68C' : '#FF6B6B'; if (lo < 0) { i.style.marginBottom = Math.max(0, v < 0 ? -lo / all * BAR - Math.max(4, -v / all * BAR) : -lo / all * BAR) + 'px'; if (v < 0) i.style.borderRadius = '2px 2px 4px 4px'; } if (none(c)) { i.className = 'no-inc'; if (c.month !== mc.month) i.style.background = 'rgba(255,107,107,.45)'; } else if (c.month !== mc.month) i.style.opacity = '.45'; bars.append(i); lab.append(span(none(c) ? 'no-inc' : '', M.monShort(c.month).slice(0, 1))); });
-      const g = grp(incomeRow($t('common.income'), mc, diff(mc.income_change)),
-        row({ name: $t('common.spending'), value: ils(mc.expense), vsub: mc.expense == null ? $t('common.noSpendingData') : diff(mc.expense_change), ...partial(mc.missing_out), sm: true, tap: () => spentSheet(mc.month) }),
-        row({ name: $t('phone.leftOver'), value: net.v == null ? '—' : (net.v > 0 ? '+' : '') + ils(net.v), vcls: !net.v ? '' : net.v > 0 ? 'p' : 'm', vsub: net.v == null ? $t(mc.expense == null && mc.income != null ? 'common.noSpendingData' : 'common.noIncomeData') : net.why === 'none' ? $t('common.noIncomeRecorded') : M.span(mc) ? $t('common.partial') : '', vsubcls: net.why === 'none' || M.span(mc) ? 'm3-part' : '', ...partial(net.v == null || net.why === 'none' ? 0 : mc.missing_in + mc.missing_out), sm: true }));
+      const g = grp(incomeRow($t('common.income'), mc, diff(mc.income_change, window.mnIncomeCmp(mc))),
+        row({ name: $t('common.spending'), value: ils(mc.expense), vsub: mc.expense == null ? $t(mc.unspent && txs().length ? 'common.noStatementYet' : 'common.noSpendingData') : diff(mc.expense_change), ...partial(mc.missing_out || (mc.expense != null && mc.spent_until ? 1 : 0)), sm: true, tap: () => spentSheet(mc.month) }),
+        row({ name: $t('phone.leftOver'), value: net.v == null ? '—' : (net.v > 0 ? '+' : '') + ils(net.v), vcls: !net.v ? '' : net.v > 0 ? 'p' : 'm', vsub: net.v == null ? $t(mc.unspent && txs().length ? 'common.noStatementYet' : mc.expense == null && mc.income != null ? 'common.noSpendingData' : 'common.noIncomeData') : net.why === 'none' ? $t('common.noIncomeRecorded') : M.span(mc) ? $t('common.partial') : '', vsubcls: net.why === 'none' || M.span(mc) ? 'm3-part' : '', ...partial(net.why === 'none' || net.v == null ? 0 : (mc.missing_in || 0) + (mc.missing_out || 0) || (mc.spent_until ? 1 : 0)), sm: true }));
       if (!F1 || window.ArnakFirst.moves()) { const ch = el('div', 'm3-flow'); ch.append(el('div', 'cap', $t('phone.last12MonthsWhatWas')), bars, lab); ch.append(M.flowNote(cash)); if (lo < 0) { bars.classList.add('low'); bars.style.setProperty('--zero', (-lo / all * BAR) + 'px'); } g.append(ch); }          // a month that ended below zero hangs under the line, as on the computer
       f.append(section(monthLong(mc.month), () => go('bank'), g));
     }
     if (!off.includes('s-rec')) f.append(section($t('common.recentPurchases'), () => go('bank'), F1 && !window.ArnakFirst.buys() ? grp(F1.none(window.ARNAK_SETUP_TEXT[window.ArnakText.lang].noBuy)) : rec.length ? grp(...rec.slice(0, 4).map((t) => purchaseRow(t, true))) : empty($t('phone.noPurchasesThisMonth'))));
-    if (bills.length) f.append(section($t('common.upcomingPayments'), () => go('subs'), grp(...bills.slice(0, 3).map((b) => subRow(b)))));
+    if (due.length) f.append(section($t('common.upcomingPayments'), due.every((p) => p.sub) ? () => go('subs') : due.length > 3 ? () => openSheet($t('common.upcomingPayments'), (b) => b.append(grp(...due.map(dueRow)))) : null, grp(...due.slice(0, 3).map(dueRow))));
     return f;
   };
   /* everything the month's spending is made of: the purchases, and what the bank paid by itself */
@@ -183,10 +183,10 @@
     listSheet($t('phone.purchases'), $t('phone.spendingIn', { month: monthLong(m) }), of(F.cards), { direct, lost: lostIn('spending', m) });
   }
   function incomeSheet(m) {
-    const inc = (D('income') || []).filter((r) => String(r.date).slice(0, 7) === m);
+    const inc = (D('income') || []).filter((r) => String(r.date).slice(0, 7) === m), gone = lostIn('income', m);
     openSheet('', (b) => {
-      sheetHero(b, $t('common.incomeIn', { month: monthLong(m) }), '+' + ils(inc.reduce((s, r) => s + r.amount, 0)), $t('phone.text2', { n: inc.length }), null, lostIn('income', m));
-      b.append(section($t('phone.whereFrom'), null, inc.length ? grp(...inc.map((r) => row({ logo: M.brand(r.from, 'Other'), name: String(r.note || r.from).split('·')[0].trim() || r.from, sub: M.dayHe(r.date), value: '+' + ils(r.amount), vcls: 'p' }))) : empty($t(M.incomeOf(m).known ? 'phone.noIncome' : 'common.noIncomeData'))));
+      sheetHero(b, $t('common.incomeIn', { month: monthLong(m) }), inc.length || !gone.length ? '+' + ils(inc.reduce((s, r) => s + r.amount, 0)) : '—', $t('phone.text2', { n: inc.length }), null, gone);
+      b.append(section($t('phone.whereFrom'), null, inc.length ? grp(...inc.map((r) => row({ logo: M.brand(r.from, 'Other'), name: String(r.note || r.from).split('·')[0].trim() || r.from, sub: M.dayHe(r.date), value: '+' + ils(r.amount), vcls: 'p' }))) : empty(gone.length ? M.lostWords(gone) : $t(M.incomeOf(m).known ? 'phone.noIncome' : 'common.noIncomeData'))));
     });
   }
 
@@ -333,15 +333,15 @@
   /* the owner's cards. One or two stand side by side; more become a row to swipe: the finger scrolls it (the browser's own momentum),
      it settles on a card, the next one always shows at the edge, and the dots say where you are. Which cards, and in what order: accounts.js */
   let cardAt = null;                                                        // the card in front, kept when new data redraws the page
-  function cardsRow(f, mt, m) {
+  function cardsRow(f, mt, m, unknown) {
     const A = window.ArnakAccounts, sum = {}, seen = {}; mt.forEach((t) => { const c = A.card(t.card); if (c) sum[c] = (sum[c] || 0) + t.amount; });
-    txs().forEach((t) => { const c = A.card(t.card); if (c && !(seen[c] > t.date)) seen[c] = t.date; });
+    txs().forEach((t) => { const c = A.card(t.card); if (c && !(seen[c] > t.date)) seen[c] = t.date; }); window.mnLost('spending', (t) => t.why !== 'bill').forEach((t) => { const c = A.card(t.card); if (c && !(seen[c] > t.date)) seen[c] = t.date; });
     const list = A.cards(window.ARNAK_ME, seen, window.MNH.shift(m, -12) + '-01'); if (!list.length) return;
     const many = list.length > 2, cw = el('div', 'm3-cards' + (many ? ' many' : '')), sec = section($t('common.myCards'), null, cw);
     const face = (c) => { const plain = () => { const p = el('span', 'm3-plain'); p.setAttribute('aria-hidden', 'true'); return p; }; if (!c.src) return plain(); const im = el('img'); im.src = c.src; im.alt = ''; im.draggable = false; im.onerror = () => im.replaceWith(plain()); return im; };
     const tiles = list.map((c) => {
       const b = el('button', 'm3-card m3-tap'); b.type = 'button';
-      const lost = lostIn('spending', m, (t) => A.card(t.card) === c.id); b.append(face(c), el('div', 'nm', (many && c.name ? c.name + ' ' : '') + '•••• ' + c.id), el('b', 'n', txs().length ? ils(sum[c.id] || 0) : '—')); if (lost) b.append(el('small', 'm3-part', $t('common.partial')));
+      const lost = lostIn('spending', m, (t) => A.card(t.card) === c.id); b.append(face(c), el('div', 'nm', (many && c.name ? c.name + ' ' : '') + '•••• ' + c.id), el('b', 'n', txs().length && !unknown && (c.id in sum || !lost.length) ? ils(sum[c.id] || 0) : '—')); if (lost.length) b.append(el('small', 'm3-part', $t('common.partial')));
       b.onclick = () => { hap(); listSheet($t('phone.purchases'), $t('phone.card', { x: c.id, month: monthLong(m) }), mt.filter((t) => A.card(t.card) === c.id), { img: c.src, lost }); };
       cw.append(b); return b;
     });
@@ -357,30 +357,32 @@
   }
 
   R.bank = () => {
-    const bn = one('bank_now'), mc = one('month_cmp');
+    const bn = one('bank_now'), top = one('bank_head'), mc = one('month_cmp');
     const f = document.createDocumentFragment(); if (!bn && !(D('bank') && D('transactions'))) return f;
-    f.append(hero($t('common.accountBalance'), bn ? ils(bn.balance) : '—', [span('t', bn ? $t('phone.updated', { bank: M.bankName(), date: M.dayShort(bn.at) }) : (window.ARNAK_ME || {}).bankName || '')]));
-    const other = (D('holdings') || []).filter((h) => h.kind === 'bank' && h.key !== 'bank'); if (other.length) f.append(section($t('phone.otherAccounts'), null, grp(...other.map((h) => row({ name: h.name, sub: h.sub || '', value: ils(h.value), sm: true })))));
+    f.append(hero($t('common.accountBalance'), top ? ils(top.balance) : '—', [span('t', bn ? $t('phone.updated', { bank: M.bankName(), date: M.dayShort(bn.at) }) : top ? top.name : (window.ARNAK_ME || {}).bankName || ''), ...(top && top.partial ? [el('span', 'm3-part', $t('common.partial'))] : [])]));
+    const other = (D('holdings') || []).filter((h) => h.kind === 'bank' && M.besides(h)); if (other.length) f.append(section($t(bn || (top && top.only) ? 'phone.otherAccounts' : 'phone.accounts'), null, grp(...other.map((h) => row({ name: h.name, sub: h.sub || '', value: ils(h.value), sm: true })))));
     const m = mc ? mc.month : new Date().toISOString().slice(0, 7);
-    const mt = txs().filter((t) => String(t.date).slice(0, 7) === m && t.category !== 'Investing');
-    if (mc) f.append(section(monthLong(m), null, grp(incomeRow($t('phone.moneyIn'), mc, ''), row({ name: $t('phone.spentOnCards'), value: txs().length ? ils(mt.reduce((s, t) => s + t.amount, 0)) : '—', vsub: txs().length ? '' : $t('common.noSpendingData'), ...partial(lostIn('spending', m)), sm: true, tap: () => listSheet($t('phone.purchases'), $t('phone.spentOnCardsIn', { month: monthLong(m) }), mt, { lost: lostIn('spending', m) }) }))));
+    const mt = (D('spent_rows') || []).filter((t) => String(t.date).slice(0, 7) === m);          // purchases, and what left the bank directly
+    const S = M.spentOf(m), onCards = mt.filter((t) => !t.direct), noneYet = S.unspent && txs().length > 0, cardsLost = lostIn('spending', m, (t) => t.tab !== 'Bank');          // rent that left the bank is on no card
+    if (mc) f.append(section(monthLong(m), null, grp(incomeRow($t('phone.moneyIn'), mc, ''), row({ name: $t('phone.spentOnCards'), value: txs().length && !noneYet ? ils(window.mnTotal(onCards, cardsLost)) : '—', vsub: noneYet ? $t('common.noStatementYet') : txs().length ? '' : $t('common.noSpendingData'), ...partial(noneYet ? 0 : cardsLost.length || (S.spent_until ? 1 : 0)), sm: true, tap: () => listSheet($t('phone.purchases'), $t('phone.spentOnCardsIn', { month: monthLong(m) }), onCards, { lost: cardsLost }) }))));
     if (window.ArnakImportUI) f.append(window.ArnakImportUI.phone('bank'));          // here and not at the end: a month of purchases follows
     const by = {}; mt.forEach((t) => { by[t.category || 'Other'] = (by[t.category || 'Other'] || 0) + t.amount; });
-    const cats = Object.entries(by).filter((x) => x[1] > 0).sort((a, b) => b[1] - a[1]); const ct = cats.reduce((s, x) => s + x[1], 0) || 1;
-    if (cats.length) f.append(section($t('common.whereTheMoneyWent'), null, grp(...cats.map(([c, v]) => row({ logo: M.brand('', c), name: HE[c] || c, bar: v / cats[0][1], barColor: M.catColor(c), value: ils(v), vsub: Math.round(v / ct * 100) + '%', tap: () => listSheet($t('phone.purchases'), (HE[c] || c) + ' · ' + monthLong(m), mt.filter((t) => (t.category || 'Other') === c), { logo: M.brand('', c) }) })))));
-    cardsRow(f, mt, m);
+    const cats = Object.entries(by).filter((x) => x[1] > 0).sort((a, b) => b[1] - a[1]); const ct = Object.values(by).reduce((s, x) => s + x, 0);
+    if (cats.length) f.append(section($t('common.whereTheMoneyWent'), null, grp(...cats.map(([c, v]) => row({ logo: M.brand('', c), name: HE[c] || c, bar: v / cats[0][1], barColor: M.catColor(c), value: ils(v), vsub: M.part(v, ct, cats[0][1]), tap: () => listSheet($t('phone.purchases'), (HE[c] || c) + ' · ' + monthLong(m), mt.filter((t) => (t.category || 'Other') === c), { logo: M.brand('', c) }) })))));
+    cardsRow(f, mt, m, noneYet);
     const list = mt.slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
-    f.append(section($t('phone.purchasesIn', { month: monthLong(m) }), null, list.length ? dayGroups(list) : empty($t('phone.noPurchasesThisMonth'))));
+    f.append(section($t('phone.purchasesIn', { month: monthLong(m) }), null, list.length ? dayGroups(list) : empty(lostIn('spending', m).length ? M.lostWords(lostIn('spending', m)) : $t(noneYet ? 'common.noStatementYet' : 'phone.noPurchasesThisMonth'))));
     return f;
   };
 
   R.year = () => {
     const ys = one('year_summary'), yc = D('year_cats') || [], tm = D('top_merchants') || [], ym = D('year_months') || [];
     const f = document.createDocumentFragment(); if (!ys) return f;
-    const months = new Set(ym.map((r) => r.month)); const inYear = txs().filter((t) => months.has(String(t.date).slice(0, 7)) && t.category !== 'Investing');
-    f.append(hero($t('phone.spendingLast12Months'), txs().length ? ils(ys.total) : '—', [span('t', txs().length ? $t('phone.withoutTripsAndSubscriptionsA', { amount: ils(ys.avg_everyday) }) : $t('common.noSpendingData'))])); { const n = window.mnLost('spending', (t) => months.has(t.date.slice(0, 7))).length; if (n) f.append(el('div', 'm3-part', $t('common.partialNoRate', { n }))); }
+    const months = new Set(ym.map((r) => r.month)); const inYear = (D('spent_rows') || []).filter((t) => months.has(String(t.date).slice(0, 7))), some = txs().length || inYear.length, late = M.spentIn(ym.map((r) => r.month));
+    const n = window.mnLost('spending', (t) => months.has(t.date.slice(0, 7)));
+    f.append(hero($t('phone.spendingLast12Months'), some && (inYear.length || !n.length) ? ils(ys.total) : '—', [span('t', some ? (ys.avg_everyday == null ? '' : $t('phone.withoutTripsAndSubscriptionsA', { amount: ils(ys.avg_everyday) })) : n.length ? '' : $t('common.noSpendingData'))])); { const why = [n.length ? M.lostWords(n) : '', late].filter(Boolean).join(' · '); if (why) f.append(el('div', 'm3-part', why)); }
     const bar = el('div', 'm3-mix'); yc.forEach((c) => { const s = el('i'); s.style.flex = c.total + ' 1 0'; s.style.background = M.catColor(c.category); bar.append(s); }); f.append(bar);
-    f.append(section($t('phone.byCategory'), null, grp(...yc.map((c) => row({ logo: M.brand('', c.category), name: HE[c.category] || c.category, bar: c.total / (yc[0].total || 1), barColor: M.catColor(c.category), value: ils(c.total), vsub: Math.round(c.total / ys.total * 100) + '%',
+    f.append(section($t('phone.byCategory'), null, grp(...yc.map((c) => row({ logo: M.brand('', c.category), name: HE[c.category] || c.category, bar: c.total / (yc[0].total || 1), barColor: M.catColor(c.category), value: ils(c.total), vsub: M.part(c.total, ys.total, yc[0].total),
       tap: () => listSheet($t('phone.purchases'), HE[c.category] || c.category, inYear.filter((t) => (t.category || 'Other') === c.category), { logo: M.brand('', c.category), byMonth: true, sub: $t('phone.12Months') }) })))));
     f.append(section($t('common.whereYouSpentTheMost'), null, grp(...tm.slice(0, 6).map((t) => row({ logo: M.brand(t.merchant, t.category), name: t.merchant, sub: $t('phone.text3', { category: (HE[t.category] || t.category), n: t.count }), value: ils(t.total),
       tap: () => listSheet($t('phone.purchases'), t.merchant, inYear.filter((x) => window.mnMerchant(x.merchant)[0] === window.mnMerchant(t.merchant)[0]), { logo: M.brand(t.merchant, t.category), byMonth: true }) })))));
@@ -388,30 +390,31 @@
   };
 
   function subRow(b) {
-    return row({ logo: M.brand(b.service, 'Subscriptions'), name: b.service.replace(/\s*\(.*\)/, ''), sub: M.isDay(b.next_renewal) ? $t('common.renews', { date: M.dayHe(b.next_renewal) }) : $t('common.renews2'), value: ils(b.price, 1), vsub: b.billing === 'Yearly' ? $t('common.yearly') : $t('common.monthly'), tap: () => subSheet(b) });
+    return row({ logo: M.brand(b.service, 'Subscriptions'), name: b.service.replace(/\s*\(.*\)/, ''), sub: M.isDay(b.next_renewal) ? $t('common.renews', { date: M.dayHe(b.next_renewal) }) : $t('common.renews2'), value: ils(b.price, 1), vsub: M.every(b), tap: () => subSheet(b) });
   }
   function subSheet(b) {
     const raw = (D('subscriptions') || []).find((r) => r.Service === b.service) || {};
     openSheet('', (bd) => {
-      sheetHero(bd, b.service.replace(/\s*\(.*\)/, ''), ils(b.price, 1), b.billing === 'Yearly' ? $t('common.perYear') : $t('phone.perMonth'), M.brand(b.service, 'Subscriptions'));
-      bd.append(kv([[$t('phone.nextRenewal'), M.dayHe(b.next_renewal)], [$t('phone.billing'), b.billing === 'Yearly' ? $t('common.yearly') : $t('common.monthly')], [$t('phone.aMonth'), ils(b.per_month, 1)], [$t('phone.status'), b.status === 'Active' ? $t('phone.active') : b.status]]));
+      sheetHero(bd, b.service.replace(/\s*\(.*\)/, ''), ils(b.price, 1), b.price == null ? '' : window.mnEvery(b.billing) === 12 ? $t('common.perYear') : window.mnEvery(b.billing) === 1 ? $t('phone.perMonth') : M.every(b), M.brand(b.service, 'Subscriptions'));
+      bd.append(kv([[$t('phone.nextRenewal'), M.dayHe(b.next_renewal)], [$t('phone.billing'), M.every(b)], [$t('phone.aMonth'), ils(b.per_month, 1)], [$t('phone.status'), b.status === 'Active' ? $t('phone.active') : b.status]]));
       if (raw.Note) { const n = el('p', 'm3-note', String(raw.Note)); bd.append(n); }
     });
   }
   R.subs = () => {
     const s = one('subs_summary'), bills = D('bills') || []; const f = document.createDocumentFragment(); if (!s) return f;
-    f.append(hero($t('common.subscriptionsPerMonth'), ils(s.per_month, 1), [span('t', $t('phone.aYearActive', { amount: ils(s.per_year), x: s.active }))]));
+    f.append(hero($t('common.subscriptionsPerMonth'), ils(s.per_month, 1), [span('t', $t('phone.aYearActive', { amount: ils(s.per_year), x: s.active }))])); if (s.missing) f.append(el('div', 'm3-part', M.unknown(s)));
     f.append(section($t('common.youPay'), null, bills.length ? grp(...bills.map(subRow)) : empty($t('phone.noSubscriptions'))));
     const all = D('subscriptions') || [], ST = { 'Family plan': $t('common.familyPlan'), Included: $t('common.includedInIcloud'), Free: $t('common.free'), Ended: $t('common.ended') };
+    const doubt = all.filter((s) => window.mnPays(s.status) === 'unclear'), what = (b) => row({ logo: M.brand(b.service, 'Subscriptions'), name: b.service.replace(/\s*\(.*\)/, ''), sub: b.status || '—', value: ils(b.price, 1), vsub: M.every(b), tap: () => subSheet(b) }); if (doubt.length) f.append(section($t('common.statusUnclear'), null, grp(...doubt.map(what))));
     const free = (b) => row({ logo: M.brand(b.service, 'Subscriptions'), name: b.service.replace(/\s*\(.*\)/, ''), sub: ST[b.status] || b.status, value: '—', vsub: $t('common.notPaidByYou'), tap: () => subSheet(b) });
-    const fam = all.filter((s) => /Family|Included|Free/i.test(s.status)), ended = all.filter((s) => s.status === 'Ended');
+    const fam = all.filter((s) => window.mnPays(s.status) === 'free'), ended = all.filter((s) => window.mnPays(s.status) === 'ended');
     if (fam.length) f.append(section($t('common.familyIncludedOrFree'), null, grp(...fam.map(free))));
     if (ended.length) f.append(section($t('common.ended2'), null, grp(...ended.map(free))));
     return f;
   };
   R.ins = () => {
     const s = one('ins_summary'), rows = (D('insurance') || []).filter((r) => r.policy && r.policy !== 'Total'); const f = document.createDocumentFragment(); if (!s) return f;
-    f.append(hero($t('common.insurancePerMonth'), ils(s.per_month), [span('t', $t('phone.aYear', { amount: ils(s.per_year), x: s.policies }))]));
+    f.append(hero($t('common.insurancePerMonth'), ils(s.per_month), [span('t', $t('phone.aYear', { amount: ils(s.per_year), x: s.policies }))])); if (s.missing) f.append(el('div', 'm3-part', M.unknown(s)));
     const nm = (r) => (String(r.policy).match(/\(([^)]+)\)/) || [])[1] || r.policy;
     if (!rows.length) f.append(empty($t('phone.noInsurance'))); else f.append(section($t('phone.policies'), null, grp(...rows.map((r) => row({ logo: M.brand('', 'Health'), name: nm(r), sub: M.isDay(r.updated) ? $t('phone.updated2', { date: M.dayHe(r.updated) }) : '', value: ils(r.per_month), vsub: $t('common.perMonth'),
       tap: () => openSheet('', (b) => { sheetHero(b, nm(r), ils(r.per_month), $t('common.perMonth'), M.brand('', 'Health')); b.append(kv([[$t('phone.source'), r.source], [$t('common.updated'), M.dayHe(String(r.updated))]])); if (r.note) b.append(el('p', 'm3-note', String(r.note))); }) })))));
@@ -419,7 +422,7 @@
   };
   R.pension = () => {
     const s = one('pension_sum'), rows = D('pension_rows') || []; const f = document.createDocumentFragment(); if (!s) return f;
-    f.append(hero($t('common.pensionAndLongTermSavings'), rows.length ? ils(s.total) : '—', M.isDay(s.updated) ? [span('t', $t('phone.updated2', { date: M.dayHe(s.updated) }))] : []));
+    f.append(hero($t('common.pensionAndLongTermSavings'), rows.length ? ils(s.total) : '—', M.isDay(s.updated) ? [span('t', $t('phone.updated2', { date: M.dayHe(s.updated) }))] : [])); if (s.missing) f.append(el('div', 'm3-part', $t('phone.partialMissing', { x: s.missing.join(', ') })));
     const NM = (r) => (r.key === 'study' ? $t('phone.studyFund') : r.name);
     const ph = (D('pension_history') || []).filter((p) => p.value != null);
     if (ph.length >= 2) {
@@ -432,7 +435,7 @@
     }
     if (!rows.length) f.append(empty($t('phone.noPensionOrSavings'))); else f.append(section($t('phone.accounts'), null, grp(...rows.map((r) => row({ logo: M.brand(r.account), name: NM(r), sub: r.yearly != null ? $t('phone.returnPct', { num: (r.yearly * 100).toFixed(1), num2: (r.fee == null ? '' : $t('phone.feePct', { num: (r.fee * 100).toFixed(2) })) }) : (r.inactive ? $t('phone.inactive') : $t('phone.active')), value: ils(r.value), vsub: r.inactive ? $t('phone.inactive') : '',
       tap: () => { if (r.key === 'harel' && window.mnOpen) { window.mnOpen(r.key); return; }
-        openSheet('', (b) => { sheetHero(b, NM(r), ils(r.value), r.inactive ? $t('phone.inactiveNoContributions') : $t('phone.active'), M.brand(r.account)); b.append(kv([[$t('common.yearlyReturn'), r.yearly != null ? (r.yearly * 100).toFixed(2) + '%' : '—'], [$t('common.feeOnBalance'), r.fee != null ? (r.fee * 100).toFixed(2) + '%' : '—'], [$t('common.updated'), M.dayHe(r.updated)]])); }); } })))));
+        openSheet('', (b) => { sheetHero(b, NM(r), ils(r.value), r.own ? M.typeName(r.type) : r.inactive ? $t('phone.inactiveNoContributions') : $t('phone.active'), M.brand(r.account)); b.append(kv([[$t('common.yearlyReturn'), r.yearly != null ? (r.yearly * 100).toFixed(2) + '%' : '—'], [$t('common.feeOnBalance'), r.fee != null ? (r.fee * 100).toFixed(2) + '%' : '—'], [$t('common.updated'), M.dayHe(r.updated)]])); }); } })))));
     return f;
   };
 
@@ -446,7 +449,7 @@
   /* opening line built from his own numbers (research: Cleo, Gemini) */
   window.m3AskHello = () => {
     if (!phone.matches) return null;
-    const mc = one('month_cmp'), bills = D('bills') || [];
+    const mc = one('month_cmp'), due = (D('due') || []).find((p) => p.date >= $today());
     const h = el('div', 'ak-hello'); h.append(el('div', 'hi', $t('phone.hi', { name: window.ARNAK_ME.firstName })));
     if (!mc || mc.expense == null) return h;
     const mt = txs().filter((t) => String(t.date).slice(0, 7) === mc.month && t.category !== 'Investing');
@@ -454,10 +457,10 @@
     const top = Object.entries(by).sort((a, b) => b[1] - a[1])[0];
     const ins = el('div', 'ins'); const B = (t) => el('b', '', t);
     ins.append(document.createTextNode($t('phone.inYouSpent', { month: monthLong(mc.month) })), B(ils(mc.expense))); if (mc.missing_out) ins.append(document.createTextNode(' (' + $t('common.partial') + ')'));
-    if (mc.expense_change != null && isFinite(mc.expense_change)) { const down = mc.expense_change < 0; ins.append(document.createTextNode(', '), el('span', down ? 'g' : 'r', Math.round(Math.abs(mc.expense_change) * 100) + '% ' + (down ? $t('phone.less') : $t('phone.more'))), document.createTextNode(mc.through_day ? $t('phone.thanByTheSameDay', { month: monthLong(mc.prev_month) }) : $t('phone.thanIn', { month: monthLong(mc.prev_month) }))); }
+    if (mc.expense_change != null && !mc.covered && isFinite(mc.expense_change)) { const down = mc.expense_change < 0; ins.append(document.createTextNode(', '), el('span', down ? 'g' : 'r', Math.round(Math.abs(mc.expense_change) * 100) + '% ' + (down ? $t('phone.less') : $t('phone.more'))), document.createTextNode(mc.through_day ? $t('phone.thanByTheSameDay', { month: monthLong(mc.prev_month) }) : $t('phone.thanIn', { month: monthLong(mc.prev_month) }))); }
     ins.append(document.createTextNode('.'));
     if (top) ins.append(document.createTextNode($t('phone.mostOfItWentOn')), B(HE[top[0]] || top[0]), document.createTextNode(' (' + ils(top[1]) + ').'));
-    if (bills[0]) ins.append(document.createTextNode($t('phone.nextPayment')), B(bills[0].service.replace(/\s*\(.*\)/, '')), document.createTextNode($t('phone.on', { date: M.dayShort(bills[0].next_renewal) })));
+    if (due) ins.append(document.createTextNode($t('phone.nextPayment')), B(due.what.replace(/\s*\(.*\)/, '')), document.createTextNode($t('phone.on', { date: M.dayShort(due.date) })));
     h.append(ins); return h;
   };
   /* short questions that fit the page he is on (research: Otter, Origin) */

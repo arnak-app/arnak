@@ -89,19 +89,41 @@ window.MN = (function () {
   const OWN = ['#C2417C', '#3F8F8B', '#8A6FD1', '#B5793A', '#5B86B8', '#7F9A3C', '#A95BB0', '#C46A4A'], ownColor = (k) => { let n = 0; for (const c of k) n = (n * 31 + c.charCodeAt(0)) >>> 0; return OWN[n % OWN.length]; };
   const catColor = (k) => CATC[k] || (k ? ownColor(String(k)) : '#5A5D63');
   /* names on the screen of the bank and the broker the Bank tab and the Ledger follow */
-  const bankName = () => (window.ARNAK_ME || {}).bankName || $t('common.bankHapoalim'), brokerName = () => (window.ARNAK_ME || {}).brokerName || 'Excellence';
+  const { bank: bankName, broker: brokerName } = window.ArnakText;
   /* very long lists open in parts, so the page stays quick: add(row) is called for the first rows, the rest follow a button */
   function parts(list, add, place, size = 500) {
     let n = 0; const step = () => { list.slice(n, n + size).forEach(add); n += size; if (n >= list.length) return; const b = el('button', 'mn-moreb', $t('common.moreOf', { n: Math.min(size, list.length - n).toLocaleString('en-US'), n2: (list.length - n).toLocaleString('en-US') })); b.type = 'button'; const at = place(b); b.onclick = () => { (at || b).remove(); step(); }; }; step();
   }
-  /* a total that leaves n payments out because their day has no exchange rate */
-  const lost = (e, n, why) => { e.classList.toggle('mn-part', !!(n || why)); if (n || why) e.title = [n ? $t('common.partialNoRate', { n }) : '', why || ''].filter(Boolean).join(' · '); else e.removeAttribute('title'); };
+  /* a total that leaves something out: payments whose day has no exchange rate, or what was bought with a card whose bill was paid. n: how many, of them bills; or the list of mnLost, where a bill that leaves two months partial is one bill */
+  const lostWords = (n, bills = 0, unread = 0) => { if (Array.isArray(n)) { bills = new Set(n.filter((x) => x.why === 'bill').map((x) => x.id)).size; const u = n.filter((x) => x.why === 'unread'); unread = new Set(u.map((x) => x.id || x)).size; n = n.filter((x) => x.why !== 'bill' && x.why !== 'unread').length + bills + unread; } const rate = n - bills - unread; return [rate > 0 ? $t('common.partialNoRate', { n: rate }) : '', bills ? $t('common.partialBills', { n: bills }) : '', unread ? $t('common.partialCount', { n: unread }) : ''].filter(Boolean).join(' · '); };
+  /* a part of a total in percent. With refunds a part can be below zero, or more than the whole: then the percent means nothing, and nothing is said */
+  const part = (v, total, most = v) => (total > 0 && v >= 0 && most <= total + 0.005 ? Math.round(v / total * 100) + '%' : '');
+  /* the usual kinds of accounts and securities are written in English in the Sheet, and shown in the owner's language. Any other word stays as it is */
+  const TYPES = [[/^pension$/i, 'type.pension'], [/^brokerage( account)?$/i, 'type.brokerage'], [/^savings( account)?$/i, 'type.savings'], [/^(checking|bank)( account)?$/i, 'type.bank'], [/^bonds?$/i, 'type.bond'], [/^crypto(currency)?$/i, 'type.crypto'], [/^study fund$/i, 'funds.study'], [/^provident fund$/i, 'funds.provident'], [/^investment account$/i, 'import.investAccount'], [/^retirement account$/i, 'import.retireAccount']], typeName = (s) => { const w = String(s || '').trim(), t = window.ArnakText.lang === 'he' && TYPES.find(([re]) => re.test(w)); return t ? $t(t[1]) : w; };
+  const lost = (e, n, why, bills, unread) => { const t = [n ? lostWords(n, bills, unread) : '', why || ''].filter(Boolean).join(' · '); e.classList.toggle('mn-part', !!t); if (t) e.title = t; else e.removeAttribute('title'); };
+  /* how often a subscription is paid, in words. What the cell says when its words aren't known, a dash when it is empty */
+  const EVERY = [[12 / 52, 'Weekly'], [24 / 52, 'TwoWeeks'], [1, 'Monthly'], [2, 'TwoMonths'], [3, 'Quarterly'], [6, 'HalfYear'], [12, 'Yearly'], [24, 'TwoYears']];
+  const many = (n) => { const w = (n * 52) / 12, whole = (v) => Math.abs(v - Math.round(v)) < 1e-6 && Math.round(v); return n >= 12 && whole(n / 12) ? $t('every.Years', { n: whole(n / 12) }) : whole(n) ? $t('every.Months', { n: whole(n) }) : whole(w) ? $t('every.Weeks', { n: whole(w) }) : ''; };
+  const every = (s) => { const n = window.mnEvery(s.billing); if (n == null) return String(s.billing || '').trim() || '—'; const k = EVERY.find(([m]) => Math.abs(m - n) < 1e-9); return k ? $t(k[1] === 'Monthly' ? 'common.monthly' : k[1] === 'Yearly' ? 'common.yearly' : 'every.' + k[1]) : many(n) || String(s.billing).trim(); };
+  /* a total of fixed payments that leaves some of them out, because the price or how often it is paid isn't known */
+  const unknown = (r) => (r && r.missing ? $t('common.partialUnknown', { n: r.missing }) + (r.which ? ': ' + r.which.slice(0, 3).join(', ') + (r.which.length > 3 ? '…' : '') : '') : '');
   /* income recorded for a part of a month: the words for it, or nothing. incomeOf: the same for any month */
   const span = (r) => (r && r.from ? $t('common.incomeFrom', { date: dayShort(r.from) }) : r && r.until ? $t('common.incomeUntil', { date: dayShort(r.until) }) : '');
+  /* the same for spending: an account that was added only up to a day before the month */
+  const spentSpan = (r) => (r && r.spent_until ? $t('common.spendingUntil', { date: dayShort(r.spent_until) }) : '');
+  /* what is known of a month's spending: { unspent, spent_until, words }. words: why its total isn't complete, or nothing */
+  let spent = {};
+  const spentOf = (m) => { const a = dash.data('transactions'), b = dash.data('bank'), bank = b.status === 'ok' ? b.data : null; if (a.status === 'ok' && (spent.a !== a.data || spent.b !== bank)) spent = { a: a.data, b: bank, of: window.mnSpent(a.data, bank || []) }; const s = a.status === 'ok' ? spent.of(m) : { known: false }; return { unspent: !s.known, spent_until: s.until || '', words: s.known ? spentSpan({ spent_until: s.until }) : '' }; };
+  /* the same for the months of a period: the first of them whose spending isn't there or ends too early. Without any record there is nothing to say */
+  const spentIn = (months) => { const a = dash.data('spent_rows'); if (a.status !== 'ok' || !a.data.length) return ''; for (const m of months) { const s = spentOf(m); if (s.unspent) return window.MNH.monthName(m) + ': ' + $t('common.noStatementYet'); if (s.words) return s.words; } return ''; };
   const incomeOf = (m) => { const a = dash.data('income'), b = dash.data('bank'); return a.status === 'ok' ? window.mnIncome(a.data, b.status === 'ok' ? b.data : [])(m) : { known: false }; };
   /* what a month left: { v, why }, see mnLeft. r: a row of cash. netOf: the same for a row of month_cmp, whose net already has a partly recorded month in it */
-  const leftOf = (r) => window.mnLeft(r, incomeOf(r.month)), netOf = (r) => window.mnLeft({ income: r.income, expense: r.expense, saving: r.net });
+  const leftOf = (r) => window.mnLeft(r, incomeOf(r.month)), netOf = (r) => window.mnLeft({ income: r.income, expense: r.expense, saving: r.net, missing_in: r.missing_in, missing_out: r.missing_out, unspent: r.unspent });
   /* one line under the 12 months: what the yellow dot means, and which months hold only a part of the income. A phone has no pointer to ask with */
   const flowNote = (rows, box = el('div')) => { box.className = 'mn-since'; box.replaceChildren(); if (rows.some((r) => leftOf(r).why === 'none')) box.append(el('i', 'mn-dot'), $t('common.noIncomeLoss') + ' '); for (const r of rows) { const s = incomeOf(r.month), k = leftOf(r).v == null ? '' : s.from || s.until || ''; if (k) box.append($t(s.from ? 'common.partMonthFrom' : 'common.partMonthUntil', { month: window.MNH.monthName(r.month), date: dayHe(k) }) + ' '); } return box; };
-  return { span, incomeOf, leftOf, netOf, flowNote, lost, ils, P1, el, dayHe, dayShort, monShort, logo, hlogo, curTxt, brand, chip, failed, catColor, catIcon, isDay, bankName, brokerName, parts };
+  /* the small line of an upcoming payment: its day, and that it has passed when one of the Upcoming tab is still open */
+  const dueDay = (p) => (p.date ? (!p.sub && p.date < $today() ? $t('data.overdue', { x: dayShort(p.date) }) : dayHe(p.date)) : $t(p.sub ? 'common.renews2' : 'data.noDate'));
+  /* the bank accounts under the headline of the Bank page: all but the one it is about. The Bank tab's own account is there when it has no balance and the headline is about the others */
+  const besides = (h) => { const t = (dash.data('bank_head').data || [])[0]; return h.key === 'bank' ? !!t && !t.own && !t.wait && h.value == null : !(t && t.only === h.key); };
+  return { besides, dueDay, part, typeName, span, spentSpan, spentOf, spentIn, incomeOf, leftOf, netOf, flowNote, lost, lostWords, every, unknown, ils, P1, el, dayHe, dayShort, monShort, logo, hlogo, curTxt, brand, chip, failed, catColor, catIcon, isDay, bankName, brokerName, parts };
 })();

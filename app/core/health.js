@@ -38,7 +38,7 @@
       const now = nowWall();
       const out = health.map((s) => ({ ...s, state: judge(s, now) }));
       /* bank checks write a status row (Source "Bank check", Note "hapoalim ✓ · isracard ✓") at the end of every run */
-      const checks = bank.filter((b) => /^bank check$/i.test(b.source)).sort((x, y) => (x.date + x.time).localeCompare(y.date + y.time));
+      const checks = window.mnInOrder(bank.filter((b) => /^bank check$/i.test(b.source)), bank);
       const last = checks[checks.length - 1], good = checks.filter((b) => !/✗/.test(b.note)).pop();
       const bad = last ? (String(last.note).match(/✗/g) || []).length : 0;
       const row = { key: 'bank_check', name: 'Bank check', attempt: last ? last.date + (last.time ? ' ' + last.time : '') : '', finished: last ? last.date + (last.time ? ' ' + last.time : '') : '',

@@ -10,6 +10,7 @@ There is an `arnak.json` in it. Not there? [Take the installation over](reconnec
 3. Test the prepared copy (step 4 below), show the owner what changes, and ask.
 4. After their yes: `node tools/arnak.mjs upgrade FOLDER --apply`, with `--resolved` when every open point is done. The version before goes to `FOLDER/backups/`. Back again: `upgrade FOLDER --back`.
 5. In their own Google Sheet: `node tools/arnak.mjs google FOLDER` makes `Arnak app.txt`. They open Arnak, **Settings → Data & upkeep → Update Arnak**, and choose it. Same address, no new permission; the version before stays in the Sheet and can be put back there.
+   Is the script new too ([updating](../setup.md#updating-an-existing-install) says so)? Then also: **Extensions → Apps Script**, replace what `Code.gs` holds with all of `Arnak script.txt`, save, **Deploy → Manage deployments → Edit → New version → Deploy**. Never a new deployment: that gives another address.
    Inside Claude: `node tools/arnak.mjs page FOLDER` lists only the files that changed. Publish them over the **same** page, so its saved layouts stay, and note it with `connect FOLDER --artifact LINK`.
 
 The Sheet, Drive folder, archive, scripts and timers keep their links and are not touched.
@@ -27,7 +28,7 @@ The Sheet, Drive folder, archive, scripts and timers keep their links and are no
    - `ASK THE OWNER`: a file they had deleted. Its page is back until `removedPages` names it.
    - `NOT IN THE NEW VERSION`: old files to take away with the switch, after the backup. Never `personal.js` without the owner's yes.
    - What can't be carried over: [the list](../upgrading.md#what-an-upgrade-cant-do-by-itself).
-4. **Test** the new copy with invented data, then side by side with the same real data. Total worth must be equal. Explain any other difference.
+4. **Test** the new copy with invented data, then side by side with the same real data. Totals must be equal, except where the [release guide](../../CHANGELOG.md) names a corrected figure. Explain every difference.
 5. **Report** before and after for each choice. Ask for approval.
 6. **Publish** over the same artifact so its saved layouts stay, and note the previous version for going back.
 

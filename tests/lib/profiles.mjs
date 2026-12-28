@@ -101,7 +101,8 @@ export function profile(name) {
   tabs.Health = [['Key', 'Name', 'Last attempt', 'Last finished', 'Last success', 'Status', 'Error', 'Expected every (hours)', 'Note'], ['quick_log', 'Quick money log', '2026-12-21 09:23', '2026-12-21 09:24', '2026-12-21 09:24', 'ok', '', '14', '']];
 
   const prev = shift(month, -1), at = (x, m) => r2(x[m] || 0);
-  Object.assign(truth, { month, spend: r2(at(spent, month) + at(direct, month)), spendPrev: r2(at(spent, prev) + at(direct, prev)), purchases: at(spent, month), income: Object.keys(earned).length ? at(earned, month) : null, byCard: Object.fromEntries(cards.map((c) => [c, r2(byCard[c] || 0)])), cards, byCat: Object.fromEntries(Object.entries(byCat).map(([k, v]) => [k, r2(v)])), year: r2(year.total || 0),
+  const left = Object.entries(direct).reduce((s, [m, v]) => s + (m >= y0 && m <= month ? v : 0), 0);          // what left the bank directly is a part of the year too
+  Object.assign(truth, { month, spend: r2(at(spent, month) + at(direct, month)), spendPrev: r2(at(spent, prev) + at(direct, prev)), purchases: at(spent, month), income: Object.keys(earned).length ? at(earned, month) : null, byCard: Object.fromEntries(cards.map((c) => [c, r2(byCard[c] || 0)])), cards, byCat: Object.fromEntries(Object.entries(left ? { ...byCat, Other: (byCat.Other || 0) + left } : byCat).map(([k, v]) => [k, r2(v)])), year: r2((year.total || 0) + left),
     parts: { invest: r2(part.invest), pension: r2(part.pension), bank: r2(part.bank) }, total: o.missing ? null : r2(part.invest + part.pension + part.bank), excellence: exc, balance, funds: funds.length, subs: r2(perMonthSubs), premium, policies: o.policies, holdings: o.holdings, due: o.due });
   return { tabs, truth, me: { cards: conf, cardOrder: cards.slice(0, o.order == null ? o.cards : o.order), ...(o.bankName ? { bankName: o.bankName } : {}), ...(o.me || {}) } };
 }

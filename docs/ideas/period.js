@@ -19,7 +19,7 @@
   }
   Arnak.page(TRIP.id, (box, M, data) => {
     const t = data('transactions'); if (!My.ready(t)) return; const rows = pick(t.data), off = out(), r = work(rows, off);
-    const lost = My.lost((x) => inside(x, x.what)).length, P = My.page(box), on = r.days.filter((x) => x.name), length = Math.round((Date.parse(TRIP.to) - Date.parse(TRIP.from)) / 864e5) + 1, each = My.cents(on.reduce((s, x) => s + x.amount, 0) / length);
+    const lost = My.lost((x) => x.tab !== 'Bank' && inside(x, x.what)).length, P = My.page(box), on = r.days.filter((x) => x.name), length = Math.round((Date.parse(TRIP.to) - Date.parse(TRIP.from)) / 864e5) + 1, each = My.cents(on.reduce((s, x) => s + x.amount, 0) / length);
     P.figures([{ label: W.spent, value: M.ils(r.spent), chip: My.partial(lost), note: W.of + ' ' + M.ils(TRIP.budget), share: r.spent / TRIP.budget, color: r.left < 0 ? '#FF6B6B' : '#3E8FE6' }, { label: r.left < 0 ? W.over : W.left, value: M.ils(Math.abs(r.left)), chip: My.partial(lost), tone: r.left < 0 ? 'bad' : '' }, { label: W.day, value: M.ils(each), chip: My.partial(lost), note: M.dayShort(TRIP.from) + ' – ' + M.dayShort(TRIP.to) }]);
     const k = P.card(W.kinds); My.unread(k, 'Transactions'); My.partial(lost, k); My.rows(k, r.kinds.map((x) => ({ name: window.ArnakText.cats[x.name] || x.name, icon: x.name, bar: x.amount / r.kinds[0].amount, value: M.ils(x.amount), note: r.spent > 0 ? Math.round((x.amount / r.spent) * 100) + '%' : '' })), 6);
     const by = Object.fromEntries(r.days.map((x) => [x.name, x.amount])), all = Array.from({ length }, (_, i) => new Date(Date.parse(TRIP.from) + i * 864e5).toISOString().slice(0, 10)), c = P.card(W.days);

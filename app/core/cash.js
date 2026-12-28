@@ -16,9 +16,10 @@
     const by = new Map(accs.map((a) => [a.id, a])), sheet = window.ArnakText.currency, out = { spending: [], income: [], moves: [], issues: [], lost: [] }, norate = [], half = [], own = rows.filter((x) => x.type === 'own_transfer');
     for (const x of rows) {
       const a = by.get(x.account), v = M.cents(M.convert(rates, x.amount, x.currency, sheet, x.date)), row = AWAY + x.row, card = C.isCard(a), digits = card ? (/(\d{4})\D*$/.exec(a.name) || [])[1] || '' : '', through = window.ArnakAccounts.passes(x.note, window.ARNAK_ME);
-      if (v == null) { norate.push(x.row); if (x.type !== 'own_transfer' && !through && x.category !== 'Investing') out.lost.push({ kind: x.type, date: x.date, amount: 1, category: x.category || 'Other', card: digits, was: x.amount, currency: x.currency, what: x.note }); continue; }
+      if (v == null) { if (x.date <= window.$today()) norate.push(x.row);          // a day to come has no rate yet: nothing to fetch, nothing to report
+        if (x.type !== 'own_transfer' && !through && x.category !== 'Investing') out.lost.push({ kind: x.type, date: x.date, amount: 1, category: x.category || 'Other', card: digits, was: x.amount, currency: x.currency, what: x.note }); continue; }
       const base = { row, date: x.date, book: true };
-      if (x.type === 'spending' && !through) out.spending.push({ ...base, merchant: x.note, what: '', amount: v ? -v : 0, category: x.category || 'Other', card: digits, flag: '' });
+      if (x.type === 'spending' && !through) out.spending.push({ ...base, merchant: x.note, what: '', amount: v ? -v : 0, category: x.category || 'Other', card: digits, flag: '', ...(card ? {} : { direct: true }) });          // direct: straight from a bank account, not with a card
       if (x.type === 'income' && !through) out.income.push({ ...base, from: x.note, amount: v, type: x.category || 'Other', note: a.name });
       if (!card) out.moves.push({ ...base, time: '', what: x.note, amount: Math.abs(v), dir: v < 0 ? 'Out' : 'In', balance: null, source: a.name, note: '' });
     }

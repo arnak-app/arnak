@@ -20,7 +20,7 @@
     if (SOURCE) v = { source: SOURCE, ...v }; else if (words[key + '.plain'] != null) key += '.plain';
     let s = own[key] != null ? own[key] : words[key]; if (s == null) { if (!missing.has(key)) { missing.add(key); console.warn('[arnak] no text for ' + key + ' (' + lang + ')'); } s = ALL.he[key]; if (s == null) return key; }
     if (sign !== '₪' && s.includes('₪')) s = s.split('₪').join(sign);
-    return v ? s.replace(/\{(\w+)(?:\|([^|}]*)\|([^}]*))?\}/g, (all, k, one, many) => (!(k in v) ? all : one === undefined ? String(v[k]) : String(v[k]) === '1' ? one : many)) : s;
+    return v ? s.replace(/\{(\w+)(?:\|([^|}]*)\|([^}]*))?\}/g, (all, k, one, many) => (!(k in v) ? all : one === undefined ? String(v[k]) : String(v[k]).replace(/[\u2066-\u2069]/g, '') === '1' ? one : many)) : s;
   }
   /* month before day in English only where people write it so */
   const monthFirst = R.dateFormat ? R.dateFormat === 'MDY' : R.country === 'US', EN = {};
@@ -37,9 +37,11 @@
     return lang === 'he' ? n(d) + '.' + n(m) + (year ? '.' + y.slice(2) : '') : $d({ day: 'numeric', month: 'short', ...(year ? { year: 'numeric' } : {}), timeZone: 'UTC' }).format(new Date(y + '-' + m + '-' + d + 'T00:00:00Z'));
   }
   const cats = {}; for (const k in ALL.he) if (k.startsWith('cat.')) cats[k.slice(4)] = $t(k);
+  /* the bank and the broker followed in detail. Without a name in the settings: the example owner's, and only in their country */
+  const bank = () => (window.ARNAK_ME || {}).bankName || $t(R.country === 'IL' ? 'common.bankHapoalim' : 'common.myBank'), broker = () => (window.ARNAK_ME || {}).brokerName || (R.country === 'IL' ? 'Excellence' : $t('import.nameBroker'));
   /* the page's own markup: {{area.key}} in texts and attributes */
   function fill(root) {
-    const put = (s) => s.replace(/\{\{([\w.-]+)\}\}/g, (all, k) => $t(k, { broker: (window.ARNAK_ME || {}).brokerName || 'Excellence' })), w = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+    const put = (s) => s.replace(/\{\{([\w.-]+)\}\}/g, (all, k) => $t(k, { broker: broker() })), w = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
     for (let n = w.nextNode(); n; n = w.nextNode()) { if (n.nodeType === 3) { if (n.data.includes('{{')) n.data = put(n.data); } else if (n.nodeName === 'SCRIPT') continue; else for (const a of n.attributes) if (a.value.includes('{{')) a.value = put(a.value); }
   }
   document.documentElement.style.setProperty('--partial', JSON.stringify($t('common.partial'))); document.documentElement.lang = lang; document.documentElement.dataset.lang = lang;
@@ -48,7 +50,7 @@
   window.$t = $t; window.$d = $d; window.$today = $today;
   window.ArnakText = { lang, rtl, dir: rtl ? 'rtl' : 'ltr', cats, sign, currency: R.currency, home: R.currency === 'ILS', timeZone: R.timeZone, country: R.country,
     /* how amounts and dates are written in the Sheet. An installation without a region keeps reading dates as 2026-12-31 only */
-    read: { decimal: R.decimal || '', order: R.dateFormat || (R.country === 'US' ? 'MDY' : ''), dates: SET }, short, side, fill, missing, languages: [['he', 'עברית'], ['en', 'English']],
+    read: { decimal: R.decimal || '', order: R.dateFormat || (R.country === 'US' ? 'MDY' : ''), dates: SET }, short, side, fill, bank, broker, missing, languages: [['he', 'עברית'], ['en', 'English']],
     follow() { const l = known(kept()); if (l && l !== lang) window.ArnakPlatform.restart(); },
     choose(l) { if (l === lang || !known(l)) return; window.ArnakState.set('language', l); const go = () => { if (kept() === l) window.ArnakPlatform.restart(); }; const t0 = Date.now(), wait = () => (window.ArnakState.status() === 'saving' && Date.now() - t0 < 4000 ? setTimeout(wait, 80) : go()); wait(); } };
 })();

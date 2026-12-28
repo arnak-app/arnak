@@ -24,13 +24,23 @@
   const send = async (...a) => { try { return await call(...a); } catch (e) { throw fail(e); } };
   /* writing takes away what the script keeps for the next opening: a moment after the last change everything is read again */
   let again = 0; const change = async (...a) => { const r = await send(...a); clearTimeout(again); again = setTimeout(() => [...live].filter((w) => FIRST.has(tab(w.range))).forEach(pull), 4000); return r; };
+  /* null in a row: that cell stays as it is. A script older than 2026.12.9 empties it instead, so only the other cells are sent, in blocks, whatever script the Sheet has */
+  const num = (t) => [...t].reduce((n, x) => n * 26 + x.charCodeAt(0) - 64, 0), letter = (n) => (n > 26 ? letter(Math.floor((n - 1) / 26)) : '') + String.fromCharCode(65 + ((n - 1) % 26));
+  const blocks = (range, rows) => {
+    const m = /^(.*!)([A-Z]+)(\d+)(?::[A-Z]+\d+)?$/.exec(range); if (!m || !rows.some((r) => r.some((x) => x == null))) return [[range, rows]];
+    const kept = rows.map((r) => r.map((x) => (x == null ? '-' : 'x')).join('')), c = num(m[2]), out = [];
+    for (let i = 0, j; i < rows.length; i = j) { for (j = i + 1; kept[j] === kept[i]; ) j++; for (const k of kept[i].matchAll(/x+/g)) { const a = c + k.index, z = a + k[0].length - 1; out.push([`${m[1]}${letter(a)}${+m[3] + i}:${letter(z)}${+m[3] + j - 1}`, rows.slice(i, j).map((r) => r.slice(k.index, k.index + k[0].length))]); } }
+    return out;
+  };
+  const write = async (range, rows) => { for (const b of blocks(range, rows)) await change('apiWrite', ...b); return true; };
   const sheets = { watch(range, on) { const w = { range, on, at: 0, first: true }; live.add(w); if (!shown && !wait.isConnected && document.body) document.body.append(wait); pull(w); return () => live.delete(w); },
-    read, refresh(range) { live.forEach((w) => w.range === range && pull(w)); }, write: (range, rows) => change('apiWrite', range, rows), append: (range, rows) => change('apiAppend', range, rows) };
+    read, refresh(range) { live.forEach((w) => w.range === range && pull(w)); }, write, append: (range, rows) => change('apiAppend', range, rows) };
 
   /* ---------- saved choices: the hidden App data tab ---------- */
   let prefs = BOOT.prefs || null; const subs = new Set(), snap = () => ({ exists: prefs != null, data: () => copy(prefs === null ? undefined : prefs), metadata: { fromCache: false, hasPendingWrites: false } });
   const heard = (p) => { if (JSON.stringify(p) === JSON.stringify(prefs)) return; prefs = p; subs.forEach((f) => f(snap())); };
-  const choices = { get: async () => snap(), set: async (v) => { prefs = await call('apiPrefs', copy(v), true); }, onSnapshot: (f) => { subs.add(f); return () => subs.delete(f); }, update: async (v) => { if (!prefs) throw Object.assign(new Error('no record'), { code: 'invalid_argument' }); prefs = await call('apiPrefs', copy(v), false); } };
+  /* fresh: read again now. Before saving, because another device may have saved since */
+  const choices = { get: async () => snap(), fresh: async () => { heard((await call('apiRead', [], true)).prefs); return snap(); }, set: async (v) => { prefs = await call('apiPrefs', copy(v), true); }, onSnapshot: (f) => { subs.add(f); return () => subs.delete(f); }, update: async (v, was) => { if (!prefs) throw Object.assign(new Error('no record'), { code: 'invalid_argument' }); const r = await call('apiPrefs', copy(v), false, was || null); if (r && r.behind) { heard(r.prefs); throw Object.assign(new Error('another device saved first'), { code: 'behind' }); } heard(r); } };
 
   /* a page here can't reload itself: the owner taps once */
   const restart = () => { const b = document.createElement('a'); b.id = 'reopen'; b.textContent = window.$t('settings.tapToOpenAgain'); b.href = BOOT.url || '#'; b.target = '_top'; b.style.cssText = 'position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:#0B0B0D;color:#fff;font:600 20px sans-serif;text-decoration:none'; document.body.append(b); b.focus(); };

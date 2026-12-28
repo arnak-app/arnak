@@ -14,7 +14,7 @@ In the owner's own Sheet: no use without a connection, a letter in place of the 
 |---|---|
 | Claude | built and tested Arnak, and answered questions about invented data |
 | Codex, Cursor, Gemini CLI | the skill's files install; none has done a whole setup or a change yet |
-| Any AI as a guide through the ready-made Sheet | the guide is written; no AI has done a whole setup with it yet |
+| Any AI as a guide through the ready-made Sheet | Claude has done the whole setup once, in a test account, where the owner pressed Google's permission. No other AI has tried it |
 | ChatGPT and Gemini, to ask about the figures | not tried |
 
 Arnak in the owner's own Sheet runs without any AI.

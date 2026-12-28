@@ -16,7 +16,7 @@ The first row holds the headings below. Columns may be in any order; other colum
 | `Activity` | Date · Account · Type · Symbol · Quantity · Price · Amount · Currency · Fee · Tax · Link · Import · Fingerprint · Status · Note. Optional, for bank and card files: Category · Balance |
 | `Positions` | Account · Date · Symbol · Quantity · Price · Currency · Cost · Value · Import · Status |
 | `Securities` | Symbol · Name · Type · Currency · Google symbol · Price now · Price date · Typed price · Typed date. Optional: Ticker · Exchange · ISIN · Former symbols · Also in |
-| `Rates` | Date · `USD/ILS` · `EUR/USD` … (1 of the first in the second) |
+| `Rates` | Date · `USD/ILS` · `EUR/USD` … (1 of the first in the second). Filled by **Settings → Data & upkeep → Exchange rates → Get exchange rates → Save**, also without investments. Without a rate an amount shows "—" and the total is partial |
 | `Prices` | Date, then one column for each symbol, in the security's own currency: pounds, shekels, rand. A column in hundredths says so in its heading: `TEVA (ILA)`, `VOD (GBX)`. More Date columns may follow, each with its own symbols |
 | `Debts` | ID · Name · Type · Currency · Balance · As of · Cards · Payment words · Status · Note |
 | `Imports` | Import · Date · File · Kind · Account · Rows · From · To · Left out · Lines · Signature |
@@ -66,7 +66,7 @@ With the book on, **Add your data** appears in the toolbar, in Settings, and on 
 - **Accounts you already have** in the Investments tab are offered by name, and none is chosen for you. A new account can't take a name that exists. The Ledger's account is refused: the Ledger tab counts it. An account listed under another name is asked about once.
 - **The same file again** adds nothing. Statements that overlap add only what is new. A row that may be the same as one typed by hand is asked about.
 - **Stopped halfway:** Continue, or import the same file again. Only what is missing is added.
-- **Undo** writes `cancelled` in Status. Nothing is deleted. The same file can be imported again afterwards.
+- **Undo** writes `cancelled` in Status. Nothing is deleted. An account that only this import had gets the status `Undone`: it is closed until rows arrive for it again, such as the corrected statement. To close one for good, write `Closed`. The same file can be imported again afterwards.
 - A line that was left out stays in Notifications until its file is imported completely or undone.
 - **New securities have no price**, and their value is missing until you choose a source: Settings → Investments → Prices. The last price in the files is shown there, and never used by itself.
   - **Google Finance:** Look up shows the name, price, currency and day before you use it. Another currency is refused; pence and agorot are converted. Google names no currency for mutual funds: only its markets `MUTF` (US), `MUTF_CA` and `MUTF_IN` are accepted. Looking up writes a question in the security's own empty `Price now` cell and takes it out again.

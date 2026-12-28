@@ -12,14 +12,27 @@
   const sig = (a) => a.key + '~' + hash([a.kind, a.title, a.date, a.amount].join('|'));
   const data = () => { const d = dash.data('alerts'); return d.status === 'ok' ? d.data : []; };
   const set = (k) => new Set(ST.get(k, []) || []);
-  const LATE_FROM = '2026-12-22', lateKey = (a) => a.key + '~late~' + a.date;
-  const gone = (g, a) => g.has(a.key) && (a.kind !== 'due' || !/^u\d+$/.test(a.key) || a.date < LATE_FROM || g.has(lateKey(a)));
-  const list = () => { const g = set('dismissed'); return data().filter((a) => !gone(g, a)); };
+  const LATE_FROM = '2026-12-22';
+  /* what the owner hides is this payment, purchase or renewal, not the row it stands in today and not every later renewal: its name, date and amount.
+     Several that are equal are told apart by their place among them ("2 of 3"). With one fewer, nobody can say which one went: they show again, rather than hide one that wasn't hidden */
+  const own = (a) => hash((/^m/.test(a.key) ? a.sub : a.title) + '|' + a.amount) + '@' + a.date;          // what is saved of a payment or a purchase holds no name and no amount
+  const base = (a) => (/^u\d+$/.test(a.key) ? 'u:' + own(a) : /^[xm]\d+$/.test(a.key) ? a.key[0] + ':' + own(a) : /^s/.test(a.key) ? a.key + '@' + a.date : a.key);
+  const named = (l) => { const by = {}; for (const a of l) (by[base(a)] ??= []).push(a); return new Map(l.map((a) => { const k = base(a), i = by[k].indexOf(a) + 1, out = []; for (let n = by[k].length; n >= Math.max(i, 2); n--) out.push(k + '#' + i + '/' + n); if (i === 1) out.push(k); return [a, out]; })); };
+  const lateOf = (k, a) => k + '~late~' + a.date, gone = (g, a, k) => k.some((x) => g.has(x) && (a.kind !== 'due' || !/^u\d+$/.test(a.key) || a.date < LATE_FROM || g.has(lateOf(x, a))));
+  /* hidden under a row number, as until 2026.12.8: given its name once, and DONE says so. The old keys stay, for an owner who goes back, but count no more: another payment may stand in that row by then */
+  const DONE = '~named', old = (g) => [...g].some((k) => /^u\d+$|^x\d+$/.test(k) || (/^s/.test(k) && !/@\d{4}-\d\d-\d\d$/.test(k)));
+  /* only with the payments read: a tab that couldn't be found says nothing about them, an empty one does */
+  const paid = () => { const d = dash.data('upcoming'); return d.status === 'ok' && !d.absent; }, able = (g) => dash.data('alerts').status === 'ok' && (paid() || ![...g].some((k) => /^u\d+$/.test(k)));
+  const hiddenNow = () => { const g = set('dismissed'); if (!g.has(DONE)) for (const [a, k] of named(data())) { if (g.has(a.key)) g.add(k[0]); if (g.has(a.key + '~late~' + a.date)) g.add(lateOf(k[0], a)); } return g; };
+  const keep = (g) => { if (old(g) && able(g)) g.add(DONE); ST.set('dismissed', [...g]); };
+  /* a hidden payment without a date is forgotten once it is gone, so that the next one of that name shows */
+  const settleOld = () => { if (ST.ready) ST.ready.then(() => { const g = hiddenNow(), n = g.size, on = new Set([...named(data()).values()].flat()); if (!able(g)) return; if (paid()) for (const k of [...g]) if (k.startsWith('u:') && !/^u:\w+@\d{4}-\d\d-\d\d/.test(k) && !on.has(k.split('~late~')[0])) g.delete(k); if (g.size < n || (old(g) && !g.has(DONE))) keep(g); }); };
+  const list = () => { const g = hiddenNow(), l = data(), k = named(l); return l.filter((a) => !gone(g, a, k.get(a))); };
   const unread = () => { const s = set(SEEN); return list().filter((a) => !s.has(sig(a))); };
   const hidden = () => data().length - list().length, late = () => list().filter((a) => a.kind === 'due').length;
   const read = (some) => { const s = set(SEEN), n = s.size; some.forEach((a) => s.add(sig(a))); if (s.size === n) return; ST.set(SEEN, [...s].slice(-200)); changed(); };
-  const hide = (a) => { const g = set('dismissed'); g.add(a.key); if (a.kind === 'due') g.add(lateKey(a)); ST.set('dismissed', [...g]); changed(); };
-  const restore = () => { const g = set('dismissed'); data().forEach((a) => { g.delete(a.key); g.delete(lateKey(a)); }); ST.set('dismissed', [...g]); changed(); };
+  const hide = (a) => { const g = hiddenNow(), l = data(), m = named(l), k = (m.get(a) || m.get(l.find((x) => x.key === a.key && base(x) === base(a))) || [base(a)])[0]; g.add(k); if (a.kind === 'due') g.add(lateOf(k, a)); keep(g); changed(); };
+  const restore = () => { const g = hiddenNow(); for (const [a, k] of named(data())) for (const x of [...k, a.key]) { g.delete(x); g.delete(lateOf(x, a)); } keep(g); changed(); };
   const changed = () => { dash.draw('alerts'); dash.draw('alert_count'); subs.forEach((f) => f()); };
   const hap = () => { if (window.mnHaptic) window.mnHaptic(); };
   const day = (s) => String(s || '').replace(/\d{4}-\d{2}-\d{2}/g, (d) => M.dayShort(d).replace(/ /g, '\u00a0'));
@@ -39,7 +52,9 @@
     const r = el('div', 'mn-al'), hit = el('button', 'hit'), x = el('button', 'rm', '×'), tx = el('span', 'tx', a.title), say = el('span', 'al-sr');
     r.setAttribute('role', 'listitem'); hit.type = x.type = 'button'; tx.append(el('small', null, day(a.sub))); x.setAttribute('aria-label', $t('alerts.hideAlert', { name: a.title }));
     hit.append(el('i', 'dot'), say, el('span', 'ic ' + a.kind, a.kind === 'due' ? '!' : a.kind === 'warn' ? '?' : 'i'), tx, el('span', 'am n', a.amount == null ? '' : M.ils(a.amount)));
-    hit.onclick = () => { if (!r.classList.contains('new')) return; hap(); read([a]); };
+    /* one that can be settled in the app opens the place where that is done */
+    const to = a.go === 'rates' && window.ArnakSettingsUI && window.ArnakSettingsUI.rates;
+    hit.onclick = () => { if (to) { hap(); read([a]); to(); return; } if (!r.classList.contains('new')) return; hap(); read([a]); };
     x.onclick = () => { hap(); const next = r.nextElementSibling || r.previousElementSibling, f = document.activeElement === x; hide(a); if (f) { const n = next && next.isConnected && next.querySelector('.rm'); if (n) n.focus({ preventScroll: true }); else focusBox(root); } };
     r.append(hit, x); return r;
   }
@@ -52,7 +67,7 @@
       const k = sig(a), is = !seen.has(k); let r = v.map.get(k); const born = !r; if (born) v.map.set(k, r = make(a, root));
       const should = at ? at.nextElementSibling : v.rows.firstElementChild; if (r !== should && (born || !follows(at, r))) { if (at) at.after(r); else v.rows.prepend(r); }
       if (born && live && move) move.fold(r, true);
-      r.classList.toggle('new', is); const h = r.firstChild; h.setAttribute('aria-disabled', String(!is)); h.querySelector('.al-sr').textContent = is ? $t('alerts.unread') : ''; at = r;
+      r.classList.toggle('new', is); const h = r.firstChild; h.setAttribute('aria-disabled', String(!is && !a.go)); h.querySelector('.al-sr').textContent = is ? $t('alerts.unread') : ''; at = r;
     }
     if (v.note) v.note.remove(); v.note = null;
     if (note === null) { v.note = el('div', 'al-e'); M.failed(v.note, $t('alerts.yourAlerts')); } else if (note) { v.note = el('div', 'al-e'); if (d.status !== 'loading') v.note.append(bellIcon()); v.note.append(el('p', null, note)); }
@@ -93,7 +108,7 @@
   box.addEventListener('focusout', (e) => { const t = e.relatedTarget; if (on && t && !box.contains(t) && !from.contains(t)) close(true); });
   addEventListener('resize', place); matchMedia('(max-width:640px)').addEventListener('change', () => close(true));
 
-  dash.draw('alerts', () => { for (const r of views) if (r === mine || r.isConnected) paint(r); else views.delete(r); });
+  dash.draw('alerts', () => { settleOld(); for (const r of views) if (r === mine || r.isConnected) paint(r); else views.delete(r); });
   dash.draw('alert_count', (e) => { const n = unread().length, l = late(); e.textContent = n ? String(n) : ''; bell.classList.toggle('late', !n && !!l); bell.setAttribute('aria-label', $t('alerts.alerts', { n: (n ? $t('alerts.unread2', { n }) : ''), x: (l ? $t('alerts.overdue', { x: l }) : '') })); });
   ST.onChange(changed);
   window.ArnakAlerts = { list, unread, hidden, late, read, hide, restore, view, toggle, onChange: (f) => subs.push(f) };

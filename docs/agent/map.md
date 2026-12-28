@@ -4,8 +4,8 @@ Load order is the order in `app/index.html`. Files share global names, so keep t
 
 | Page (id) | Computer | Its numbers (`core/calculations.js`, or as noted) |
 |---|---|---|
-| Summary (`summary`) | `ui/pages/summary.js`, `summary-money.js` | `worth`, `cash`, `spend_now`, `income_now`, `recent` |
-| Bank and cards (`bank`) | `ui/pages/bank.js`, `purchases.js`, `summary-money.js` | `bank_now`, `bank_moves`, `buy_months` |
+| Summary (`summary`) | `ui/pages/summary.js`, `summary-money.js` | `worth`, `cash`, `spend_now`, `income_now`, `recent`, `due` |
+| Bank and cards (`bank`) | `ui/pages/bank.js`, `purchases.js`, `summary-money.js` | `bank_head`, `bank_now`, `bank_moves`, `buy_months` |
 | Investments (`stocks`) | `ui/pages/investments.js`, `performance.js`, `watchlist.js` | `portfolio`, `holdings`, `pf_line`; `core/holdings.js`, `invest.js`, `perf-model.js` |
 | One holding (window) | `ui/pages/holding.js` | `portfolio` |
 | This year (`year`) | `ui/pages/year.js` | `year_summary`, `year_cats`, `top_merchants` |
@@ -22,6 +22,7 @@ Load order is the order in `app/index.html`. Files share global names, so keep t
 | Investment book, currencies, debts ([guide](../book.md)) | `core/money.js` (rates), `core/records.js` (tabs to rows), `core/book.js` (maths), `core/returns.js`, `core/funds.js` (returns, comparison funds), `core/book-data.js` (the page) |
 | Import of files ([guide](import.md)) | `import/*.js`, `ui/settings/import.js`, words in `rules/import-words.js` |
 | Imported bank and card rows in the spending, income and bank lists | `core/cash.js` |
+| Paid card bills whose purchases are missing | `core/bills.js` |
 | Account kinds, cards, card bills | `core/accounts.js`, words in `rules/israel.js` |
 | The owner's own logos | `core/pictures.js`, from `personal/pictures.js`; drawn in `ui/helpers.js` |
 | List of pages, menu | `core/modules.js`, `ui/navigation.js`, `ui/settings/menu-editor.js` |

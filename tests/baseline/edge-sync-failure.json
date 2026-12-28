@@ -83,11 +83,65 @@
    }
   ]
  },
+ "due": {
+  "status": "ok",
+  "data": [
+   {
+    "what": "Spotify",
+    "date": "2026-12-28",
+    "amount": 23.9,
+    "sub": {
+     "service": "Spotify",
+     "price": 23.9,
+     "billing": "Monthly",
+     "next_renewal": "2026-12-28",
+     "per_month": 23.9,
+     "status": "Active"
+    }
+   },
+   {
+    "what": "חידוש ביטוח רכב",
+    "date": "2026-12-30",
+    "amount": 2350,
+    "sub": null
+   },
+   {
+    "what": "Netflix",
+    "date": "2027-01-03",
+    "amount": 64.9,
+    "sub": {
+     "service": "Netflix",
+     "price": 64.9,
+     "billing": "Monthly",
+     "next_renewal": "2027-01-03",
+     "per_month": 64.9,
+     "status": "Active"
+    }
+   },
+   {
+    "what": "Photo editor",
+    "date": "2027-05-02",
+    "amount": 420,
+    "sub": {
+     "service": "Photo editor",
+     "price": 420,
+     "billing": "Yearly",
+     "next_renewal": "2027-05-02",
+     "per_month": 35,
+     "status": "Active"
+    }
+   }
+  ]
+ },
  "recent": {
   "status": "error",
   "data": null
  },
  "bank_now": {
+  "status": "error",
+  "data": null
+ },
+ "bank_head": {
   "status": "error",
   "data": null
  },
@@ -267,6 +321,10 @@
   "data": null
  },
  "year_months": {
+  "status": "error",
+  "data": null
+ },
+ "spent_rows": {
   "status": "error",
   "data": null
  },

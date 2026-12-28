@@ -210,6 +210,56 @@
    }
   ]
  },
+ "due": {
+  "status": "ok",
+  "data": [
+   {
+    "what": "Spotify",
+    "date": "2026-12-28",
+    "amount": 23.9,
+    "sub": {
+     "service": "Spotify",
+     "price": 23.9,
+     "billing": "Monthly",
+     "next_renewal": "2026-12-28",
+     "per_month": 23.9,
+     "status": "Active"
+    }
+   },
+   {
+    "what": "חידוש ביטוח רכב",
+    "date": "2026-12-30",
+    "amount": 2350,
+    "sub": null
+   },
+   {
+    "what": "Netflix",
+    "date": "2027-01-03",
+    "amount": 64.9,
+    "sub": {
+     "service": "Netflix",
+     "price": 64.9,
+     "billing": "Monthly",
+     "next_renewal": "2027-01-03",
+     "per_month": 64.9,
+     "status": "Active"
+    }
+   },
+   {
+    "what": "Photo editor",
+    "date": "2027-05-02",
+    "amount": 420,
+    "sub": {
+     "service": "Photo editor",
+     "price": 420,
+     "billing": "Yearly",
+     "next_renewal": "2027-05-02",
+     "per_month": 35,
+     "status": "Active"
+    }
+   }
+  ]
+ },
  "recent": {
   "status": "ok",
   "data": [
@@ -292,6 +342,21 @@
     "balance": 12480,
     "at": "2026-12-19 11:42",
     "note": "hapoalim ✓ · isracard ✓"
+   }
+  ]
+ },
+ "bank_head": {
+  "status": "ok",
+  "data": [
+   {
+    "balance": 12480,
+    "at": "2026-12-19 11:42",
+    "note": "hapoalim ✓ · isracard ✓",
+    "name": "בנק הפועלים",
+    "accounts": 1,
+    "partial": false,
+    "own": true,
+    "only": ""
    }
   ]
  },
@@ -6079,13 +6144,13 @@
   "data": [
    {
     "month": "2026-12",
-    "count": 32,
-    "total": 3288.13
+    "count": 33,
+    "total": 3470.13
    },
    {
     "month": "2026-11",
-    "count": 27,
-    "total": 2473.45
+    "count": 28,
+    "total": 2655.45
    },
    {
     "month": "2026-10",
@@ -6180,6 +6245,3303 @@
    }
   ]
  },
+ "spent_rows": {
+  "status": "ok",
+  "data": [
+   {
+    "row": 2,
+    "date": "2026-01-02",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 143.89,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 3,
+    "date": "2026-01-03",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 119.76,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 4,
+    "date": "2026-01-03",
+    "merchant": "Zara",
+    "what": "Clothes",
+    "amount": 230.75,
+    "category": "Shopping",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 5,
+    "date": "2026-01-03",
+    "merchant": "Netflix",
+    "what": "Monthly plan",
+    "amount": 54.9,
+    "category": "Subscriptions",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 6,
+    "date": "2026-01-05",
+    "merchant": "Partner",
+    "what": "Phone bill",
+    "amount": 89,
+    "category": "Bills",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 7,
+    "date": "2026-01-06",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 170.15,
+    "category": "Food & Drinks",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 8,
+    "date": "2026-01-08",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 144.52,
+    "category": "Food & Drinks",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 9,
+    "date": "2026-01-08",
+    "merchant": "Spotify",
+    "what": "Monthly plan",
+    "amount": 23.9,
+    "category": "Subscriptions",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 10,
+    "date": "2026-01-11",
+    "merchant": "AliExpress",
+    "what": "Online order",
+    "amount": 132.74,
+    "category": "Shopping",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 11,
+    "date": "2026-01-13",
+    "merchant": "Yes Planet",
+    "what": "Cinema",
+    "amount": 74.55,
+    "category": "Going out",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 12,
+    "date": "2026-01-14",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 97.96,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 13,
+    "date": "2026-01-18",
+    "merchant": "Steam",
+    "what": "Game purchase",
+    "amount": 127.06,
+    "category": "Hobbies",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 14,
+    "date": "2026-01-19",
+    "merchant": "Aroma",
+    "what": "Cafe",
+    "amount": 52.18,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 15,
+    "date": "2026-01-19",
+    "merchant": "Aroma",
+    "what": "Cafe",
+    "amount": 57.83,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 16,
+    "date": "2026-01-20",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 65.19,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 17,
+    "date": "2026-01-20",
+    "merchant": "AliExpress",
+    "what": "Online order",
+    "amount": 113.97,
+    "category": "Shopping",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 18,
+    "date": "2026-01-20",
+    "merchant": "Pango",
+    "what": "Parking",
+    "amount": 32.37,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 19,
+    "date": "2026-01-21",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 203.38,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 20,
+    "date": "2026-01-21",
+    "merchant": "Paz Yellow",
+    "what": "Fuel",
+    "amount": 177.2,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 21,
+    "date": "2026-01-22",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 102.82,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 22,
+    "date": "2026-01-22",
+    "merchant": "Super-Pharm",
+    "what": "Pharmacy",
+    "amount": 101.29,
+    "category": "Health",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 23,
+    "date": "2026-01-23",
+    "merchant": "Aroma",
+    "what": "Cafe",
+    "amount": 29.64,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 24,
+    "date": "2026-01-24",
+    "merchant": "Paz Yellow",
+    "what": "Fuel",
+    "amount": 138.41,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 25,
+    "date": "2026-01-24",
+    "merchant": "Pango",
+    "what": "Parking",
+    "amount": 17.3,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 26,
+    "date": "2026-01-24",
+    "merchant": "Bit",
+    "what": "Transfer",
+    "amount": 76.49,
+    "category": "Other",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 27,
+    "date": "2026-01-29",
+    "merchant": "Pango",
+    "what": "Parking",
+    "amount": 20.54,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 28,
+    "date": "2026-01-31",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 148.63,
+    "category": "Food & Drinks",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 29,
+    "date": "2026-02-02",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 79.41,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 30,
+    "date": "2026-02-03",
+    "merchant": "Aroma",
+    "what": "Cafe",
+    "amount": 38.38,
+    "category": "Food & Drinks",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 31,
+    "date": "2026-02-03",
+    "merchant": "Netflix",
+    "what": "Monthly plan",
+    "amount": 54.9,
+    "category": "Subscriptions",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 32,
+    "date": "2026-02-04",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 182.48,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 33,
+    "date": "2026-02-05",
+    "merchant": "Aroma",
+    "what": "Cafe",
+    "amount": 43.39,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 34,
+    "date": "2026-02-05",
+    "merchant": "Pango",
+    "what": "Parking",
+    "amount": 10.47,
+    "category": "Transport",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 35,
+    "date": "2026-02-05",
+    "merchant": "Partner",
+    "what": "Phone bill",
+    "amount": 89,
+    "category": "Bills",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 36,
+    "date": "2026-02-07",
+    "merchant": "AliExpress",
+    "what": "Online order",
+    "amount": 137.08,
+    "category": "Shopping",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 37,
+    "date": "2026-02-08",
+    "merchant": "Spotify",
+    "what": "Monthly plan",
+    "amount": 23.9,
+    "category": "Subscriptions",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 38,
+    "date": "2026-02-09",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 141.92,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 39,
+    "date": "2026-02-09",
+    "merchant": "Paz Yellow",
+    "what": "Fuel",
+    "amount": 184.91,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 40,
+    "date": "2026-02-10",
+    "merchant": "Pango",
+    "what": "Parking",
+    "amount": 36.67,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 41,
+    "date": "2026-02-16",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 77.77,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 42,
+    "date": "2026-02-17",
+    "merchant": "Zara",
+    "what": "Clothes",
+    "amount": 168.72,
+    "category": "Shopping",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 43,
+    "date": "2026-02-19",
+    "merchant": "Aroma",
+    "what": "Cafe",
+    "amount": 26.16,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 44,
+    "date": "2026-02-20",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 158.09,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 45,
+    "date": "2026-02-20",
+    "merchant": "Bit",
+    "what": "Transfer",
+    "amount": 81.54,
+    "category": "Other",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 46,
+    "date": "2026-02-21",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 199.97,
+    "category": "Food & Drinks",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 47,
+    "date": "2026-02-21",
+    "merchant": "AliExpress",
+    "what": "Online order",
+    "amount": 133.12,
+    "category": "Shopping",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 48,
+    "date": "2026-02-24",
+    "merchant": "Yes Planet",
+    "what": "Cinema",
+    "amount": 70.37,
+    "category": "Going out",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 49,
+    "date": "2026-02-25",
+    "merchant": "Paz Yellow",
+    "what": "Fuel",
+    "amount": 145.68,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 50,
+    "date": "2026-02-25",
+    "merchant": "Pango",
+    "what": "Parking",
+    "amount": 9.59,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 51,
+    "date": "2026-02-26",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 72.39,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 52,
+    "date": "2026-02-28",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 76.19,
+    "category": "Food & Drinks",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 53,
+    "date": "2026-02-28",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 148.52,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 54,
+    "date": "2026-02-28",
+    "merchant": "Super-Pharm",
+    "what": "Pharmacy",
+    "amount": 102.58,
+    "category": "Health",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 55,
+    "date": "2026-02-28",
+    "merchant": "Steam",
+    "what": "Game purchase",
+    "amount": 30.51,
+    "category": "Hobbies",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 56,
+    "date": "2026-03-01",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 70.75,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 57,
+    "date": "2026-03-02",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 133.47,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 58,
+    "date": "2026-03-03",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 113.98,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 59,
+    "date": "2026-03-03",
+    "merchant": "Netflix",
+    "what": "Monthly plan",
+    "amount": 54.9,
+    "category": "Subscriptions",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 60,
+    "date": "2026-03-04",
+    "merchant": "Paz Yellow",
+    "what": "Fuel",
+    "amount": 163.67,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 61,
+    "date": "2026-03-04",
+    "merchant": "Pango",
+    "what": "Parking",
+    "amount": 14.96,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 62,
+    "date": "2026-03-05",
+    "merchant": "Partner",
+    "what": "Phone bill",
+    "amount": 89,
+    "category": "Bills",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 63,
+    "date": "2026-03-06",
+    "merchant": "Aroma",
+    "what": "Cafe",
+    "amount": 37.87,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 64,
+    "date": "2026-03-07",
+    "merchant": "Pango",
+    "what": "Parking",
+    "amount": 21.88,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 65,
+    "date": "2026-03-08",
+    "merchant": "Spotify",
+    "what": "Monthly plan",
+    "amount": 23.9,
+    "category": "Subscriptions",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 66,
+    "date": "2026-03-11",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 120,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 67,
+    "date": "2026-03-11",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 200.7,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 68,
+    "date": "2026-03-11",
+    "merchant": "Bit",
+    "what": "Transfer",
+    "amount": 111.06,
+    "category": "Other",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 69,
+    "date": "2026-03-14",
+    "merchant": "Aroma",
+    "what": "Cafe",
+    "amount": 47.45,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 70,
+    "date": "2026-03-16",
+    "merchant": "Yes Planet",
+    "what": "Cinema",
+    "amount": 66.07,
+    "category": "Going out",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 71,
+    "date": "2026-03-17",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 78.37,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 72,
+    "date": "2026-03-17",
+    "merchant": "Zara",
+    "what": "Clothes",
+    "amount": 173.43,
+    "category": "Shopping",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 73,
+    "date": "2026-03-19",
+    "merchant": "Paz Yellow",
+    "what": "Fuel",
+    "amount": 161.22,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 74,
+    "date": "2026-03-19",
+    "merchant": "Steam",
+    "what": "Game purchase",
+    "amount": 25.2,
+    "category": "Hobbies",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 75,
+    "date": "2026-03-20",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 92.9,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 76,
+    "date": "2026-03-20",
+    "merchant": "Super-Pharm",
+    "what": "Pharmacy",
+    "amount": 98.54,
+    "category": "Health",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 77,
+    "date": "2026-03-21",
+    "merchant": "AliExpress",
+    "what": "Online order",
+    "amount": 159.52,
+    "category": "Shopping",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 78,
+    "date": "2026-03-24",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 216.5,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 79,
+    "date": "2026-03-24",
+    "merchant": "Aroma",
+    "what": "Cafe",
+    "amount": 35.42,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 80,
+    "date": "2026-03-26",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 83.13,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 81,
+    "date": "2026-03-26",
+    "merchant": "AliExpress",
+    "what": "Online order",
+    "amount": 152.81,
+    "category": "Shopping",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 82,
+    "date": "2026-03-28",
+    "merchant": "Pango",
+    "what": "Parking",
+    "amount": 11.72,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 83,
+    "date": "2026-04-01",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 133.18,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 84,
+    "date": "2026-04-03",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 119.02,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 85,
+    "date": "2026-04-03",
+    "merchant": "Netflix",
+    "what": "Monthly plan",
+    "amount": 54.9,
+    "category": "Subscriptions",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 86,
+    "date": "2026-04-05",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 86.43,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 87,
+    "date": "2026-04-05",
+    "merchant": "Partner",
+    "what": "Phone bill",
+    "amount": 89,
+    "category": "Bills",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 88,
+    "date": "2026-04-06",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 194.23,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 89,
+    "date": "2026-04-06",
+    "merchant": "Steam",
+    "what": "Game purchase",
+    "amount": 108.22,
+    "category": "Hobbies",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 90,
+    "date": "2026-04-07",
+    "merchant": "Aroma",
+    "what": "Cafe",
+    "amount": 32.11,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 91,
+    "date": "2026-04-08",
+    "merchant": "Spotify",
+    "what": "Monthly plan",
+    "amount": 23.9,
+    "category": "Subscriptions",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 92,
+    "date": "2026-04-16",
+    "merchant": "Aroma",
+    "what": "Cafe",
+    "amount": 56.26,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 93,
+    "date": "2026-04-16",
+    "merchant": "Paz Yellow",
+    "what": "Fuel",
+    "amount": 169.61,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 94,
+    "date": "2026-04-17",
+    "merchant": "Pango",
+    "what": "Parking",
+    "amount": 16.82,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 95,
+    "date": "2026-04-19",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 108.55,
+    "category": "Food & Drinks",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 96,
+    "date": "2026-04-19",
+    "merchant": "Bit",
+    "what": "Transfer",
+    "amount": 97.66,
+    "category": "Other",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 97,
+    "date": "2026-04-20",
+    "merchant": "Aroma",
+    "what": "Cafe",
+    "amount": 38.13,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 98,
+    "date": "2026-04-23",
+    "merchant": "Zara",
+    "what": "Clothes",
+    "amount": 201.04,
+    "category": "Shopping",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 99,
+    "date": "2026-04-23",
+    "merchant": "Paz Yellow",
+    "what": "Fuel",
+    "amount": 155.64,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 100,
+    "date": "2026-04-24",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 92.43,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 101,
+    "date": "2026-04-25",
+    "merchant": "Super-Pharm",
+    "what": "Pharmacy",
+    "amount": 98.92,
+    "category": "Health",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 102,
+    "date": "2026-04-26",
+    "merchant": "AliExpress",
+    "what": "Online order",
+    "amount": 25.71,
+    "category": "Shopping",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 103,
+    "date": "2026-04-26",
+    "merchant": "Pango",
+    "what": "Parking",
+    "amount": 28.18,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 104,
+    "date": "2026-04-27",
+    "merchant": "AliExpress",
+    "what": "Online order",
+    "amount": 72.65,
+    "category": "Shopping",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 105,
+    "date": "2026-04-28",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 99.6,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 106,
+    "date": "2026-04-28",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 120,
+    "category": "Food & Drinks",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 107,
+    "date": "2026-04-28",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 107.33,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 108,
+    "date": "2026-04-29",
+    "merchant": "Pango",
+    "what": "Parking",
+    "amount": 14.59,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 109,
+    "date": "2026-04-29",
+    "merchant": "Yes Planet",
+    "what": "Cinema",
+    "amount": 79.67,
+    "category": "Going out",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 110,
+    "date": "2026-05-01",
+    "merchant": "Pango",
+    "what": "Parking",
+    "amount": 32.07,
+    "category": "Transport",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 111,
+    "date": "2026-05-03",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 134.94,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 112,
+    "date": "2026-05-03",
+    "merchant": "Netflix",
+    "what": "Monthly plan",
+    "amount": 54.9,
+    "category": "Subscriptions",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 113,
+    "date": "2026-05-04",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 212.51,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 114,
+    "date": "2026-05-05",
+    "merchant": "Partner",
+    "what": "Phone bill",
+    "amount": 89,
+    "category": "Bills",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 115,
+    "date": "2026-05-06",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 103.57,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 116,
+    "date": "2026-05-07",
+    "merchant": "Aroma",
+    "what": "Cafe",
+    "amount": 27.58,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 117,
+    "date": "2026-05-08",
+    "merchant": "Spotify",
+    "what": "Monthly plan",
+    "amount": 23.9,
+    "category": "Subscriptions",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 118,
+    "date": "2026-05-09",
+    "merchant": "AliExpress",
+    "what": "Online order",
+    "amount": 88.77,
+    "category": "Shopping",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 119,
+    "date": "2026-05-11",
+    "merchant": "Paz Yellow",
+    "what": "Fuel",
+    "amount": 184.25,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 120,
+    "date": "2026-05-12",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 122.35,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 121,
+    "date": "2026-05-12",
+    "merchant": "Steam",
+    "what": "Game purchase",
+    "amount": 127.37,
+    "category": "Hobbies",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 122,
+    "date": "2026-05-19",
+    "merchant": "Yes Planet",
+    "what": "Cinema",
+    "amount": 95.81,
+    "category": "Going out",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 123,
+    "date": "2026-05-20",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 118.8,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 124,
+    "date": "2026-05-20",
+    "merchant": "Bit",
+    "what": "Transfer",
+    "amount": 55.42,
+    "category": "Other",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 125,
+    "date": "2026-05-21",
+    "merchant": "Aroma",
+    "what": "Cafe",
+    "amount": 52.69,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 126,
+    "date": "2026-05-21",
+    "merchant": "Paz Yellow",
+    "what": "Fuel",
+    "amount": 176.15,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 127,
+    "date": "2026-05-22",
+    "merchant": "AliExpress",
+    "what": "Online order",
+    "amount": 151.54,
+    "category": "Shopping",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 128,
+    "date": "2026-05-23",
+    "merchant": "Aroma",
+    "what": "Cafe",
+    "amount": 25.66,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 129,
+    "date": "2026-05-23",
+    "merchant": "Pango",
+    "what": "Parking",
+    "amount": 11.58,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 130,
+    "date": "2026-05-23",
+    "merchant": "Super-Pharm",
+    "what": "Pharmacy",
+    "amount": 33.68,
+    "category": "Health",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 131,
+    "date": "2026-05-24",
+    "merchant": "Pango",
+    "what": "Parking",
+    "amount": 23.2,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 132,
+    "date": "2026-05-25",
+    "merchant": "Zara",
+    "what": "Clothes",
+    "amount": 180.51,
+    "category": "Shopping",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 133,
+    "date": "2026-05-26",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 98.48,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 134,
+    "date": "2026-05-26",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 84.94,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 135,
+    "date": "2026-05-30",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 63.94,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 136,
+    "date": "2026-05-31",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 100,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 137,
+    "date": "2026-06-03",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 168.68,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 138,
+    "date": "2026-06-03",
+    "merchant": "Netflix",
+    "what": "Monthly plan",
+    "amount": 54.9,
+    "category": "Subscriptions",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 139,
+    "date": "2026-06-04",
+    "merchant": "Super-Pharm",
+    "what": "Pharmacy",
+    "amount": 117.08,
+    "category": "Health",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 140,
+    "date": "2026-06-05",
+    "merchant": "Pango",
+    "what": "Parking",
+    "amount": 24.48,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 141,
+    "date": "2026-06-05",
+    "merchant": "Partner",
+    "what": "Phone bill",
+    "amount": 89,
+    "category": "Bills",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 142,
+    "date": "2026-06-07",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 97.91,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 143,
+    "date": "2026-06-07",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 126.48,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 144,
+    "date": "2026-06-07",
+    "merchant": "Aroma",
+    "what": "Cafe",
+    "amount": 29.74,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 145,
+    "date": "2026-06-08",
+    "merchant": "Spotify",
+    "what": "Monthly plan",
+    "amount": 23.9,
+    "category": "Subscriptions",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 146,
+    "date": "2026-06-14",
+    "merchant": "Aroma",
+    "what": "Cafe",
+    "amount": 34.56,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 147,
+    "date": "2026-06-15",
+    "merchant": "Paz Yellow",
+    "what": "Fuel",
+    "amount": 132.18,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 148,
+    "date": "2026-06-16",
+    "merchant": "Pango",
+    "what": "Parking",
+    "amount": 14.33,
+    "category": "Transport",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 149,
+    "date": "2026-06-17",
+    "merchant": "AliExpress",
+    "what": "Online order",
+    "amount": 138.23,
+    "category": "Shopping",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 150,
+    "date": "2026-06-20",
+    "merchant": "Aroma",
+    "what": "Cafe",
+    "amount": 55.02,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 151,
+    "date": "2026-06-21",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 61.51,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 152,
+    "date": "2026-06-22",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 106.35,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 153,
+    "date": "2026-06-23",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 119.21,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 154,
+    "date": "2026-06-23",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 186.7,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 155,
+    "date": "2026-06-23",
+    "merchant": "Yes Planet",
+    "what": "Cinema",
+    "amount": 94.63,
+    "category": "Going out",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 156,
+    "date": "2026-06-23",
+    "merchant": "Bit",
+    "what": "Transfer",
+    "amount": 167.3,
+    "category": "Other",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 157,
+    "date": "2026-06-25",
+    "merchant": "Paz Yellow",
+    "what": "Fuel",
+    "amount": 164.29,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 158,
+    "date": "2026-06-25",
+    "merchant": "Pango",
+    "what": "Parking",
+    "amount": 35.65,
+    "category": "Transport",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 159,
+    "date": "2026-06-27",
+    "merchant": "Steam",
+    "what": "Game purchase",
+    "amount": 70.8,
+    "category": "Hobbies",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 160,
+    "date": "2026-06-28",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 113.21,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 161,
+    "date": "2026-06-29",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 85.17,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 162,
+    "date": "2026-06-29",
+    "merchant": "AliExpress",
+    "what": "Online order",
+    "amount": 134.59,
+    "category": "Shopping",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 163,
+    "date": "2026-07-01",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 82.28,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 164,
+    "date": "2026-07-03",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 181.6,
+    "category": "Food & Drinks",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 165,
+    "date": "2026-07-03",
+    "merchant": "Aroma",
+    "what": "Cafe",
+    "amount": 53.14,
+    "category": "Food & Drinks",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 166,
+    "date": "2026-07-03",
+    "merchant": "AliExpress",
+    "what": "Online order",
+    "amount": 75.83,
+    "category": "Shopping",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 167,
+    "date": "2026-07-03",
+    "merchant": "Netflix",
+    "what": "Monthly plan",
+    "amount": 54.9,
+    "category": "Subscriptions",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 168,
+    "date": "2026-07-04",
+    "merchant": "Yes Planet",
+    "what": "Cinema",
+    "amount": 74.71,
+    "category": "Going out",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 169,
+    "date": "2026-07-05",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 98.97,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 170,
+    "date": "2026-07-05",
+    "merchant": "Aroma",
+    "what": "Cafe",
+    "amount": 24.02,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 171,
+    "date": "2026-07-05",
+    "merchant": "Pango",
+    "what": "Parking",
+    "amount": 30.33,
+    "category": "Transport",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 172,
+    "date": "2026-07-05",
+    "merchant": "Partner",
+    "what": "Phone bill",
+    "amount": 89,
+    "category": "Bills",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 173,
+    "date": "2026-07-07",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 138.54,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 174,
+    "date": "2026-07-07",
+    "merchant": "AliExpress",
+    "what": "Online order",
+    "amount": 119.04,
+    "category": "Shopping",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 175,
+    "date": "2026-07-07",
+    "merchant": "Paz Yellow",
+    "what": "Fuel",
+    "amount": 188.83,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 176,
+    "date": "2026-07-08",
+    "merchant": "Spotify",
+    "what": "Monthly plan",
+    "amount": 23.9,
+    "category": "Subscriptions",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 177,
+    "date": "2026-07-10",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 121.04,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 178,
+    "date": "2026-07-11",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 168.61,
+    "category": "Food & Drinks",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 179,
+    "date": "2026-07-13",
+    "merchant": "Steam",
+    "what": "Game purchase",
+    "amount": 47.42,
+    "category": "Hobbies",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 180,
+    "date": "2026-07-17",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 78.52,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 181,
+    "date": "2026-07-22",
+    "merchant": "Bit",
+    "what": "Transfer",
+    "amount": 130.58,
+    "category": "Other",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 182,
+    "date": "2026-07-24",
+    "merchant": "Aroma",
+    "what": "Cafe",
+    "amount": 53.51,
+    "category": "Food & Drinks",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 183,
+    "date": "2026-07-24",
+    "merchant": "Paz Yellow",
+    "what": "Fuel",
+    "amount": 120.06,
+    "category": "Transport",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 184,
+    "date": "2026-07-26",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 128.68,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 185,
+    "date": "2026-07-26",
+    "merchant": "Pango",
+    "what": "Parking",
+    "amount": 20.16,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 186,
+    "date": "2026-07-28",
+    "merchant": "Pango",
+    "what": "Parking",
+    "amount": 26.47,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 187,
+    "date": "2026-07-28",
+    "merchant": "Super-Pharm",
+    "what": "Pharmacy",
+    "amount": 115.53,
+    "category": "Health",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 188,
+    "date": "2026-07-30",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 127.81,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 189,
+    "date": "2026-08-01",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 86.54,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 190,
+    "date": "2026-08-01",
+    "merchant": "Super-Pharm",
+    "what": "Pharmacy",
+    "amount": 128.08,
+    "category": "Health",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 191,
+    "date": "2026-08-03",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 55.69,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 192,
+    "date": "2026-08-03",
+    "merchant": "Netflix",
+    "what": "Monthly plan",
+    "amount": 54.9,
+    "category": "Subscriptions",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 193,
+    "date": "2026-08-04",
+    "merchant": "Aroma",
+    "what": "Cafe",
+    "amount": 30.51,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 194,
+    "date": "2026-08-04",
+    "merchant": "Bit",
+    "what": "Transfer",
+    "amount": 71.24,
+    "category": "Other",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 195,
+    "date": "2026-08-04",
+    "merchant": "Hotel Plaka",
+    "what": "310 €",
+    "amount": 1215.4,
+    "category": "Travel",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 196,
+    "date": "2026-08-05",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 88.9,
+    "category": "Food & Drinks",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 197,
+    "date": "2026-08-05",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 110.58,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 198,
+    "date": "2026-08-05",
+    "merchant": "Pango",
+    "what": "Parking",
+    "amount": 28.58,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 199,
+    "date": "2026-08-05",
+    "merchant": "Partner",
+    "what": "Phone bill",
+    "amount": 89,
+    "category": "Bills",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 200,
+    "date": "2026-08-06",
+    "merchant": "Paz Yellow",
+    "what": "Fuel",
+    "amount": 132.66,
+    "category": "Transport",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 201,
+    "date": "2026-08-07",
+    "merchant": "Yes Planet",
+    "what": "Cinema",
+    "amount": 61.26,
+    "category": "Going out",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 202,
+    "date": "2026-08-08",
+    "merchant": "Spotify",
+    "what": "Monthly plan",
+    "amount": 23.9,
+    "category": "Subscriptions",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 203,
+    "date": "2026-08-09",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 171.79,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 204,
+    "date": "2026-08-14",
+    "merchant": "Aroma",
+    "what": "Cafe",
+    "amount": 25.76,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 205,
+    "date": "2026-08-14",
+    "merchant": "Pango",
+    "what": "Parking",
+    "amount": 15.94,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 206,
+    "date": "2026-08-15",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 123.47,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 207,
+    "date": "2026-08-15",
+    "merchant": "Aroma",
+    "what": "Cafe",
+    "amount": 27.41,
+    "category": "Food & Drinks",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 208,
+    "date": "2026-08-16",
+    "merchant": "Steam",
+    "what": "Game purchase",
+    "amount": 79.22,
+    "category": "Hobbies",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 209,
+    "date": "2026-08-21",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 153.25,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 210,
+    "date": "2026-08-23",
+    "merchant": "AliExpress",
+    "what": "Online order",
+    "amount": 151.96,
+    "category": "Shopping",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 211,
+    "date": "2026-08-23",
+    "merchant": "Paz Yellow",
+    "what": "Fuel",
+    "amount": 170.19,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 212,
+    "date": "2026-08-23",
+    "merchant": "Pango",
+    "what": "Parking",
+    "amount": 17.72,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 213,
+    "date": "2026-08-25",
+    "merchant": "Zara",
+    "what": "Clothes",
+    "amount": 216.14,
+    "category": "Shopping",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 214,
+    "date": "2026-08-26",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 163.41,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 215,
+    "date": "2026-08-28",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 190.83,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 216,
+    "date": "2026-08-28",
+    "merchant": "AliExpress",
+    "what": "Online order",
+    "amount": 155.07,
+    "category": "Shopping",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 217,
+    "date": "2026-09-01",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 130.91,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 218,
+    "date": "2026-09-01",
+    "merchant": "Aroma",
+    "what": "Cafe",
+    "amount": 56.87,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 219,
+    "date": "2026-09-01",
+    "merchant": "AliExpress",
+    "what": "Online order",
+    "amount": 141.77,
+    "category": "Shopping",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 220,
+    "date": "2026-09-02",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 167.33,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 221,
+    "date": "2026-09-03",
+    "merchant": "Netflix",
+    "what": "Monthly plan",
+    "amount": 54.9,
+    "category": "Subscriptions",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 222,
+    "date": "2026-09-05",
+    "merchant": "Partner",
+    "what": "Phone bill",
+    "amount": 89,
+    "category": "Bills",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 223,
+    "date": "2026-09-06",
+    "merchant": "Paz Yellow",
+    "what": "Fuel",
+    "amount": 163.85,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 224,
+    "date": "2026-09-06",
+    "merchant": "Paz Yellow",
+    "what": "Fuel",
+    "amount": 138.58,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 225,
+    "date": "2026-09-07",
+    "merchant": "Aroma",
+    "what": "Cafe",
+    "amount": 34.87,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 226,
+    "date": "2026-09-07",
+    "merchant": "Pango",
+    "what": "Parking",
+    "amount": 14.05,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 227,
+    "date": "2026-09-08",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 75.06,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 228,
+    "date": "2026-09-08",
+    "merchant": "Aroma",
+    "what": "Cafe",
+    "amount": 56.3,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 229,
+    "date": "2026-09-08",
+    "merchant": "Spotify",
+    "what": "Monthly plan",
+    "amount": 23.9,
+    "category": "Subscriptions",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 230,
+    "date": "2026-09-11",
+    "merchant": "Yes Planet",
+    "what": "Cinema",
+    "amount": 78.8,
+    "category": "Going out",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 231,
+    "date": "2026-09-12",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 114.35,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 232,
+    "date": "2026-09-12",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 217.65,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 233,
+    "date": "2026-09-14",
+    "merchant": "Steam",
+    "what": "Game purchase",
+    "amount": 62.68,
+    "category": "Hobbies",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 234,
+    "date": "2026-09-16",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 126.36,
+    "category": "Food & Drinks",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 235,
+    "date": "2026-09-17",
+    "merchant": "Pango",
+    "what": "Parking",
+    "amount": 24.19,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 236,
+    "date": "2026-09-26",
+    "merchant": "Pango",
+    "what": "Parking",
+    "amount": 31.95,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 237,
+    "date": "2026-09-26",
+    "merchant": "Super-Pharm",
+    "what": "Pharmacy",
+    "amount": 100.14,
+    "category": "Health",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 238,
+    "date": "2026-09-26",
+    "merchant": "Bit",
+    "what": "Transfer",
+    "amount": 76.09,
+    "category": "Other",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 239,
+    "date": "2026-09-28",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 82.46,
+    "category": "Food & Drinks",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 240,
+    "date": "2026-09-28",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 198,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 241,
+    "date": "2026-09-28",
+    "merchant": "AliExpress",
+    "what": "Online order",
+    "amount": 131.86,
+    "category": "Shopping",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 242,
+    "date": "2026-09-28",
+    "merchant": "Zara",
+    "what": "Clothes",
+    "amount": 179.46,
+    "category": "Shopping",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 243,
+    "date": "2026-09-29",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 162.46,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 244,
+    "date": "2026-10-02",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 90.25,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 245,
+    "date": "2026-10-03",
+    "merchant": "Netflix",
+    "what": "Monthly plan",
+    "amount": 54.9,
+    "category": "Subscriptions",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 246,
+    "date": "2026-10-04",
+    "merchant": "Bit",
+    "what": "Transfer",
+    "amount": 163.92,
+    "category": "Other",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 247,
+    "date": "2026-10-05",
+    "merchant": "AliExpress",
+    "what": "Online order",
+    "amount": 120.42,
+    "category": "Shopping",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 248,
+    "date": "2026-10-05",
+    "merchant": "Partner",
+    "what": "Phone bill",
+    "amount": 89,
+    "category": "Bills",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 249,
+    "date": "2026-10-07",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 190.69,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 250,
+    "date": "2026-10-08",
+    "merchant": "Spotify",
+    "what": "Monthly plan",
+    "amount": 23.9,
+    "category": "Subscriptions",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 251,
+    "date": "2026-10-09",
+    "merchant": "Pango",
+    "what": "Parking",
+    "amount": 24.82,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 252,
+    "date": "2026-10-09",
+    "merchant": "Pango",
+    "what": "Parking",
+    "amount": 11.07,
+    "category": "Transport",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 253,
+    "date": "2026-10-10",
+    "merchant": "Paz Yellow",
+    "what": "Fuel",
+    "amount": 182.22,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 254,
+    "date": "2026-10-11",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 105.49,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 255,
+    "date": "2026-10-13",
+    "merchant": "Aroma",
+    "what": "Cafe",
+    "amount": 47.05,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 256,
+    "date": "2026-10-16",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 86.84,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 257,
+    "date": "2026-10-16",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 216.24,
+    "category": "Food & Drinks",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 258,
+    "date": "2026-10-18",
+    "merchant": "Paz Yellow",
+    "what": "Fuel",
+    "amount": 189.73,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 259,
+    "date": "2026-10-20",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 129.96,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 261,
+    "date": "2026-10-22",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 88.03,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 262,
+    "date": "2026-10-22",
+    "merchant": "Aroma",
+    "what": "Cafe",
+    "amount": 54.01,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 263,
+    "date": "2026-10-23",
+    "merchant": "AliExpress",
+    "what": "Online order",
+    "amount": 120.63,
+    "category": "Shopping",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 264,
+    "date": "2026-10-23",
+    "merchant": "Pango",
+    "what": "Parking",
+    "amount": 24.34,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 265,
+    "date": "2026-10-23",
+    "merchant": "Super-Pharm",
+    "what": "Pharmacy",
+    "amount": 30.69,
+    "category": "Health",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 266,
+    "date": "2026-10-24",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 81.14,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 267,
+    "date": "2026-10-24",
+    "merchant": "Aroma",
+    "what": "Cafe",
+    "amount": 32.31,
+    "category": "Food & Drinks",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 268,
+    "date": "2026-10-25",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 153.24,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 269,
+    "date": "2026-10-25",
+    "merchant": "Steam",
+    "what": "Game purchase",
+    "amount": 115.93,
+    "category": "Hobbies",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 270,
+    "date": "2026-10-27",
+    "merchant": "Yes Planet",
+    "what": "Cinema",
+    "amount": 77.9,
+    "category": "Going out",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 271,
+    "date": "2026-11-02",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 68.54,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 272,
+    "date": "2026-11-03",
+    "merchant": "Netflix",
+    "what": "Monthly plan",
+    "amount": 54.9,
+    "category": "Subscriptions",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 273,
+    "date": "2026-11-03",
+    "merchant": "Netflix",
+    "what": "Monthly plan (new price)",
+    "amount": 64.9,
+    "category": "Subscriptions",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 274,
+    "date": "2026-11-05",
+    "merchant": "AliExpress",
+    "what": "Online order",
+    "amount": 93.63,
+    "category": "Shopping",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 275,
+    "date": "2026-11-05",
+    "merchant": "Pango",
+    "what": "Parking",
+    "amount": 23.17,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 276,
+    "date": "2026-11-05",
+    "merchant": "Bit",
+    "what": "Transfer",
+    "amount": 141.44,
+    "category": "Other",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 277,
+    "date": "2026-11-05",
+    "merchant": "Partner",
+    "what": "Phone bill",
+    "amount": 89,
+    "category": "Bills",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 278,
+    "date": "2026-11-06",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 116.02,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 279,
+    "date": "2026-11-06",
+    "merchant": "Pango",
+    "what": "Parking",
+    "amount": 19.32,
+    "category": "Transport",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 280,
+    "date": "2026-11-08",
+    "merchant": "Spotify",
+    "what": "Monthly plan",
+    "amount": 23.9,
+    "category": "Subscriptions",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 281,
+    "date": "2026-11-09",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 125.99,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 282,
+    "date": "2026-11-10",
+    "merchant": "Aroma",
+    "what": "Cafe",
+    "amount": 42.01,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 283,
+    "date": "2026-11-16",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 71.55,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 284,
+    "date": "2026-11-16",
+    "merchant": "Pango",
+    "what": "Parking",
+    "amount": 34.27,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 285,
+    "date": "2026-11-18",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 116.13,
+    "category": "Food & Drinks",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 286,
+    "date": "2026-11-19",
+    "merchant": "Super-Pharm",
+    "what": "Pharmacy",
+    "amount": 114.02,
+    "category": "Health",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 287,
+    "date": "2026-11-19",
+    "merchant": "Steam",
+    "what": "Game purchase",
+    "amount": 21.4,
+    "category": "Hobbies",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 288,
+    "date": "2026-11-20",
+    "merchant": "Paz Yellow",
+    "what": "Fuel",
+    "amount": 159.74,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 289,
+    "date": "2026-11-21",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 214.01,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 290,
+    "date": "2026-11-22",
+    "merchant": "Aroma",
+    "what": "Cafe",
+    "amount": 42.53,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 291,
+    "date": "2026-11-23",
+    "merchant": "Paz Yellow",
+    "what": "Fuel",
+    "amount": 148.42,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 292,
+    "date": "2026-11-24",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 188.64,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 293,
+    "date": "2026-11-25",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 133.7,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 294,
+    "date": "2026-11-25",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 137.32,
+    "category": "Food & Drinks",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 295,
+    "date": "2026-11-28",
+    "merchant": "AliExpress",
+    "what": "Online order",
+    "amount": 143.53,
+    "category": "Shopping",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 296,
+    "date": "2026-11-28",
+    "merchant": "Yes Planet",
+    "what": "Cinema",
+    "amount": 58.52,
+    "category": "Going out",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 297,
+    "date": "2026-11-30",
+    "merchant": "Aroma",
+    "what": "Cafe",
+    "amount": 26.85,
+    "category": "Food & Drinks",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 298,
+    "date": "2026-12-02",
+    "merchant": "Pango",
+    "what": "Parking",
+    "amount": 34.35,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 299,
+    "date": "2026-12-03",
+    "merchant": "Netflix",
+    "what": "Monthly plan",
+    "amount": 54.9,
+    "category": "Subscriptions",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 300,
+    "date": "2026-12-04",
+    "merchant": "Paz Yellow",
+    "what": "Fuel",
+    "amount": 183.84,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 301,
+    "date": "2026-12-05",
+    "merchant": "Partner",
+    "what": "Phone bill",
+    "amount": 89,
+    "category": "Bills",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 302,
+    "date": "2026-12-06",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 108.11,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 303,
+    "date": "2026-12-08",
+    "merchant": "Spotify",
+    "what": "Monthly plan",
+    "amount": 23.9,
+    "category": "Subscriptions",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 304,
+    "date": "2026-12-09",
+    "merchant": "AliExpress",
+    "what": "Online order",
+    "amount": 54.21,
+    "category": "Shopping",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 305,
+    "date": "2026-12-09",
+    "merchant": "Steam",
+    "what": "Game purchase",
+    "amount": 64,
+    "category": "Hobbies",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 306,
+    "date": "2026-12-10",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 92,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 307,
+    "date": "2026-12-10",
+    "merchant": "Aroma",
+    "what": "Cafe",
+    "amount": 30.19,
+    "category": "Food & Drinks",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 308,
+    "date": "2026-12-10",
+    "merchant": "Pango",
+    "what": "Parking",
+    "amount": 21.19,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 309,
+    "date": "2026-12-10",
+    "merchant": "Steam",
+    "what": "Game purchase",
+    "amount": 64,
+    "category": "Hobbies",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 310,
+    "date": "2026-12-11",
+    "merchant": "Super-Pharm",
+    "what": "Pharmacy",
+    "amount": 107.65,
+    "category": "Health",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 311,
+    "date": "2026-12-12",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 192.27,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 312,
+    "date": "2026-12-12",
+    "merchant": "Zara",
+    "what": "Return",
+    "amount": -180,
+    "category": "Shopping",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 313,
+    "date": "2026-12-13",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 75.82,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 314,
+    "date": "2026-12-13",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 118.01,
+    "category": "Food & Drinks",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 315,
+    "date": "2026-12-14",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 113.68,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 316,
+    "date": "2026-12-14",
+    "merchant": "Steam",
+    "what": "Game purchase",
+    "amount": 24.07,
+    "category": "Hobbies",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 318,
+    "date": "2026-12-15",
+    "merchant": "Shufersal",
+    "what": "Big shop (checked)",
+    "amount": 640,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": "OK"
+   },
+   {
+    "row": 319,
+    "date": "2026-12-17",
+    "merchant": "Aroma",
+    "what": "Cafe",
+    "amount": 27.74,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 320,
+    "date": "2026-12-17",
+    "merchant": "Zara",
+    "what": "Clothes",
+    "amount": 189.75,
+    "category": "Shopping",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 321,
+    "date": "2026-12-17",
+    "merchant": "Pango",
+    "what": "Parking",
+    "amount": 25.27,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 322,
+    "date": "2026-12-17",
+    "merchant": "Wolt",
+    "what": "Food delivery (group order)",
+    "amount": 412,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 323,
+    "date": "2026-12-18",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 101.24,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 324,
+    "date": "2026-12-19",
+    "merchant": "Shufersal",
+    "what": "Supermarket",
+    "amount": 83.04,
+    "category": "Food & Drinks",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 325,
+    "date": "2026-12-19",
+    "merchant": "AliExpress",
+    "what": "Online order",
+    "amount": 40.28,
+    "category": "Shopping",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 326,
+    "date": "2026-12-19",
+    "merchant": "Paz Yellow",
+    "what": "Fuel",
+    "amount": 160.45,
+    "category": "Transport",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 327,
+    "date": "2026-12-19",
+    "merchant": "Yes Planet",
+    "what": "Cinema",
+    "amount": 86.27,
+    "category": "Going out",
+    "card": "1111",
+    "flag": ""
+   },
+   {
+    "row": 328,
+    "date": "2026-12-19",
+    "merchant": "Bit",
+    "what": "Transfer",
+    "amount": 122.73,
+    "category": "Other",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 329,
+    "date": "2026-12-20",
+    "merchant": "Wolt",
+    "what": "Food delivery",
+    "amount": 76.76,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": 330,
+    "date": "2026-12-20",
+    "merchant": "Aroma",
+    "what": "Cafe",
+    "amount": 51.41,
+    "category": "Food & Drinks",
+    "card": "0000",
+    "flag": ""
+   },
+   {
+    "row": -6,
+    "date": "2026-12-15",
+    "merchant": "הוראת קבע – ביטוח רכב",
+    "what": "standing order",
+    "amount": 182,
+    "category": "Other",
+    "card": "",
+    "flag": "",
+    "direct": true
+   },
+   {
+    "row": -9,
+    "date": "2026-11-15",
+    "merchant": "הוראת קבע – ביטוח רכב",
+    "what": "standing order",
+    "amount": 182,
+    "category": "Other",
+    "card": "",
+    "flag": "",
+    "direct": true
+   }
+  ]
+ },
  "year_cats": {
   "status": "ok",
   "data": [
@@ -6197,7 +9559,7 @@
    },
    {
     "category": "Other",
-    "total": 1295.47
+    "total": 1659.47
    },
    {
     "category": "Travel",
@@ -6229,11 +9591,11 @@
   "status": "ok",
   "data": [
    {
-    "total": 32384.86,
+    "total": 32748.86,
     "travel": 1215.4,
     "hobbies": 967.88,
-    "travel_share": 0.03753,
-    "avg_everyday": 2449.966364
+    "travel_share": 0.037113,
+    "avg_everyday": 2466.511818
    }
   ]
  },
@@ -6323,6 +9685,12 @@
     "total": 723.7,
     "count": 13,
     "category": "Subscriptions"
+   },
+   {
+    "merchant": "הוראת קבע – ביטוח רכב",
+    "total": 364,
+    "count": 2,
+    "category": "Other"
    },
    {
     "merchant": "Spotify",

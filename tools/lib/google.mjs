@@ -4,11 +4,13 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const D3 = '<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>', TYPE = { svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif', woff2: 'font/woff2', woff: 'font/woff' };
 const esc = (s) => s.replace(/<\/script/gi, '<\\/script'), once = (s, a, b) => { if (s.split(a).length !== 2) throw new Error('index.html isn\'t as expected: ' + a); return s.split(a).join(b); };
 
+/* an app file without the explanations that stand on lines of their own: they are for people who read the source, and Google's stores hold 1000 KB. Licenses stay, and so does every word of the owner's own files */
+const lean = (s) => s.replace(/^[ \t]*\/\*(?!!)(?:(?!\*\/)[\s\S])*\*\/[ \t]*\n/gm, (c) => (/licen[sc]e|copyright|\bMIT\b/i.test(c) ? c : ''));
 function files(app) {
   const mine = fs.existsSync(path.join(app, 'personal')) ? 'personal' : 'personal.example', at = (f) => path.join(app, ...f.replace(/^personal\//, mine + '/').split('/'));
   /* the owner's pictures and fonts travel inside the file that names them. A card's picture may also lie beside index.html, as in older versions */
   const pictures = (s) => s.replace(/(["'(])(?:\.\/)?(?:personal\/)?([\w-]+\.(svg|png|jpe?g|webp|gif|woff2?))(?=["')])/g, (all, q, f, e) => { const from = [at('personal/' + f), path.join(app, f)].find((x) => fs.existsSync(x)); return from ? q + 'data:' + TYPE[e] + ';base64,' + fs.readFileSync(from).toString('base64') : all; });
-  return { mine, read: (f) => { const s = fs.readFileSync(at(f), 'utf8'); return f.startsWith('personal/') ? pictures(s) : s; } };
+  return { mine, read: (f) => { const s = fs.readFileSync(at(f), 'utf8'); return f.startsWith('personal/') ? pictures(s) : lean(s); } };
 }
 export function page(app) {
   const { read } = files(app); let h = once(read('index.html'), D3, '\u0002');

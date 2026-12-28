@@ -11,7 +11,7 @@
 
   /* once the Sheet holds amounts, the currency stays: they would mean something else in another one */
   const book = (id, f) => { const d = window.dash.data(id); return d.status === 'ok' && d.data.length > 0 && f(d.data, { decimal: T.read.decimal, order: T.read.order }).rows.length > 0; };
-  const amounts = () => D.on() || F.waiting('transactions', 'income', 'bank', 'investments') || ['transactions', 'income', 'bank', 'investments', 'subscriptions', 'insurance'].some((id) => F.rows(id).length) || book('b_accounts', R.accounts) || book('b_debts', R.debts);
+  const amounts = () => D.on() || ['goal', 'trip', 'loan'].some((id) => { const x = ST.get('x.' + id, null); return x && Object.keys(x).length && !(Array.isArray(x.parts) && !x.parts.length); }) || F.waiting('transactions', 'income', 'bank', 'investments') || ['transactions', 'income', 'bank', 'investments', 'subscriptions', 'insurance'].some((id) => F.rows(id).length) || book('b_accounts', R.accounts) || book('b_debts', R.debts);
   const kept = async () => { for (let i = 0; i < 60 && !ST.saved(); i++) { await new Promise((r) => setTimeout(r, 150)); if (ST.status() === 'failed') throw new Error('not saved'); } if (!ST.saved()) throw new Error('not saved'); };
   const redraw = () => window.dash.setParams({}), stay = () => { if (K.at() === 'setup' || K.at() === 'track') K.stay(); };
   /* a field that saves when it is left, inside a settings page (.st-num: nothing is drawn again while someone types) */

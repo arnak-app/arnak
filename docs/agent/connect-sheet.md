@@ -3,7 +3,7 @@
 New data comes into Arnak through the owner's AI. For that, you must be able to **edit** the Google Sheet their Arnak lives in. Reading isn't enough.
 
 ## Can you already?
-Ask for the link to the Sheet: they open it in Google Drive and copy the address. The link of the app itself, ending in `/exec`, isn't it. Read the headings of the tab `Imports`. Works, and you have a tool that writes to a Sheet? You are ready: [read the document](import-pdf.md).
+Ask for the link to the Sheet: they open it in Google Drive and copy the address. The link of the app itself, ending in `/exec`, isn't it. Read the headings of the tab `Imports` (it is hidden, but there). Works, and you have a tool that writes to a Sheet? You are ready: [read the document](import-pdf.md).
 
 ## Tell them first
 > To add your data I need access to Google Sheets in your Google account. That access isn't only for this one Sheet: I could open others that you can open. I will use only your Arnak Sheet. You can switch it off afterwards.

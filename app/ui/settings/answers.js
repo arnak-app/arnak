@@ -15,7 +15,7 @@
     try {
       const w = f.contentWindow, d = f.contentDocument, run = (text) => { const s = d.createElement('script'); s.textContent = text; d.head.append(s); }, none = async () => null;
       w.ArnakPlatform = { name: 'answers', has: [], sheets: none, choices: none, record: none, assistant: none, web: none, dictation: none, desktop: none, restart() {} };
-      w.ArnakFirst = { on: () => window.ArnakFirst.on() };                                      // a new owner's Arnak doesn't call what was never set up missing. Neither may the answers
+      w.ArnakFirst = { on: () => window.ArnakFirst.on(), twice: (a) => window.ArnakFirst.twice(a) };                                      // a new owner's Arnak doesn't call what was never set up missing. Neither may the answers
       run(document.getElementById('my-settings').textContent); for (const s of document.querySelectorAll('script[data-f]')) if (CALC.test(s.dataset.f)) run(s.textContent);
       const a = w.arnakAnswers_(w.JSON.parse(JSON.stringify(rows)), []), z = window.ArnakText.timeZone, at = new Intl.DateTimeFormat('sv-SE', { timeZone: z, dateStyle: 'short', timeStyle: 'short' }).format(new Date());
       return JSON.parse(JSON.stringify({ ...a.tabs, Ask: w.arnakFront_(a, at, z, 'looks when Arnak opens and when records change while it is open') }));

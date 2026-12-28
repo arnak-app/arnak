@@ -48,6 +48,8 @@ h1{font-size:clamp(34px,4vw,52px);line-height:1.08;letter-spacing:-.03em;font-we
  .ways{grid-template-columns:1fr;gap:10px;margin-top:18px}.way{min-height:88px;padding:12px 18px;border-radius:18px}.way b{font-size:17px}
  .poc{border-radius:24px}.emb{inset-inline-start:28px;top:28px}.emb svg{width:52px}#who{top:28px;font-size:22px;inset-inline-end:30px}.s0 .emb{top:44px}.s0 .emb svg{width:120px}.s0 #who{top:150px}
 }
+@media(max-width:411px){.cd{padding:0 9px;gap:6px}.cd em{width:16px;height:16px}.cd em svg{width:13px;height:13px}}
+@media(max-width:380px){.cd{font-size:14px}.cd>svg{width:18px;height:18px;flex:none}}
 @media(max-width:640px) and (max-height:700px){#flow{--pk:52px}.s0 #flow{--pv:14vh;--pk:44px}.s2 #flow{--pv:7vh;--pk:60px}.s3 #flow{--pv:0vh;--pk:20px}.s4 #flow{--pv:3vh;--pk:32px}.cd{height:50px;padding:0 8px;gap:6px;font-size:14px}.ready p{display:none}.ready{margin-top:10px;padding:8px 16px 4px}.soon{margin-top:10px}.bl{min-height:0;padding-top:10px}.acts{margin-top:12px}.s0 .emb{top:26px}.s0 .emb svg{width:84px}}
 @media(min-width:641px) and (max-height:700px){.s0 #flow{--pv:20vh;--pk:70px}.s2 #flow{--pv:9vh;--pk:80px}#flow{--pv:14vh}}
 

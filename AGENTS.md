@@ -16,7 +16,7 @@ Arnak is a private money dashboard that one person owns: plain JavaScript and d3
 | Holdings, returns, currencies | [investments](docs/agent/investments.md) |
 | Language, dates, currency sign | [language](docs/agent/language.md) |
 | The phone screens | [phone](docs/agent/phone.md) |
-| A new installation | [install](docs/agent/install.md); with files of their own: [install-files](docs/agent/install-files.md) |
+| A new installation | [install](docs/agent/install.md); stuck: [install-help](docs/agent/install-help.md); own files: [install-files](docs/agent/install-files.md) |
 | An Arnak that already runs, not known to the setup tool | [reconnect](docs/agent/reconnect.md) |
 | A newer version of Arnak | [upgrade](docs/agent/upgrade.md) |
 | Alerts in Telegram, Apple Pay purchases | [extras](docs/agent/extras.md) |

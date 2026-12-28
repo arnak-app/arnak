@@ -101,7 +101,7 @@
 </section>
 <section class="mn-card" id="s-bills">
 <div class="mn-ct" style="color:var(--fg)">{{common.upcomingPayments}}</div>
-<div data-draw="bills" data-source="bills" style="margin-top:6px"></div>
+<div data-draw="bills" data-source="due" style="margin-top:6px"></div>
 </section>
 </div>
 </section>
@@ -112,8 +112,8 @@
 <div class="mn-g">
 <div class="bk-col bk-r">
 <section class="mn-card c3" id="balance">
-<div class="mn-ct">{{common.accountBalance}}<span class="mn-tag" data-draw="bank_name" data-source="bank_now">{{common.bankHapoalim}}</span></div>
-<div class="mn-v" style="font-size:38px"><span class="n dash-skeleton" data-draw="bal_value" data-source="bank_now" data-field="balance" data-row="0">—</span></div>
+<div class="mn-ct">{{common.accountBalance}}<span class="mn-tag" data-draw="bank_name" data-source="bank_head" style="display:none"></span></div>
+<div class="mn-v" style="font-size:38px"><span class="n dash-skeleton" data-draw="bal_value" data-source="bank_head" data-field="balance" data-row="0">—</span></div>
 <div class="bk-oth" data-draw="bal_more" data-source="holdings"></div>
 <p class="mn-sub" style="margin:8px 0 0">{{common.updated}} <span data-draw="bal_at" data-source="bank_now" data-field="at" data-row="0">—</span></p>
 <div class="bk-in">
@@ -299,6 +299,7 @@
 <script src="import/plan.js"></script>
 <script src="import/after.js"></script>
 <script src="core/cash.js"></script>
+<script src="core/bills.js"></script>
 <script src="import/run.js"></script>
 <script src="core/price-check.js"></script>
 <script src="import/prices.js"></script>

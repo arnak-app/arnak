@@ -18,7 +18,7 @@
   const cfg = () => {
     const d = dash.data('alert_cfg'); const m = {};
     if (d.status === 'ok') d.data.forEach((r) => { if (r && r.Setting) m[String(r.Setting)] = r.Value; });
-    const n = (v, f) => { const x = Number(String(v == null ? '' : v).replace(/,/g, '')); return isFinite(x) && x > 0 ? x : f; };
+    const n = (v, f) => { const x = window.mnNum(v); return x > 0 ? x : f; };
     const lists = String(m.Lists == null ? 'all' : m.Lists).trim();
     return { near: n(m['Near SMA %'], 3), atr: n(m['Stop ATR multiple'], 1.5), paused: /^true$/i.test(String(m.Paused)), lists: !lists || /^all$/i.test(lists) ? 'all' : lists.split('|').map((x) => x.trim()).filter(Boolean) };
   };
@@ -26,7 +26,7 @@
   const near = (r) => r.dist != null && r.sma && ((r.dist < 0 && r.dist >= -cfg().near) || (r.price >= r.sma && r.prev != null && r.prev < r.sma));
   const COLS = ['#3B4252', '#2D6CDF', '#1E8E5A', '#8C6D1F', '#3B7A2E', '#4A4C52', '#C0392B', '#2F6FED', '#7A4FD6', '#E1702B', '#0E7C86', '#9C3D7A'];
   const hue = (s) => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return COLS[h % COLS.length]; };
-  const num = (v) => { if (v == null || v === '') return null; const n = Number(String(v).replace(/,/g, '')); return isFinite(n) ? n : null; };
+  const num = (v) => { if (v == null || v === '') return null; return window.mnNum(v); };
   const dec = (r) => (r.label === 'USDILS' ? 4 : 2);
   const fx = (n, d) => (n == null ? '—' : n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }));
   const sg = (n, d) => (n == null ? '—' : (n >= 0 ? '+' : '−') + fx(Math.abs(n), d));
@@ -122,7 +122,8 @@
 
   function hist(raw) {
     const vals = [], dates = [];
-    String(raw || '').split(',').forEach((p) => { const i = p.indexOf(':'); const v = Number(i >= 0 ? p.slice(i + 1) : p); if (isFinite(v) && v > 0) { vals.push(v); dates.push(i >= 0 ? p.slice(0, i) : ''); } });
+    /* with dates, a comma inside a price isn't the end of it */
+    String(raw || '').split(/\d{4}-\d{2}-\d{2}:/.test(raw) ? /,(?=\s*\d{4}-\d{2}-\d{2}:)/ : ',').forEach((p) => { const i = p.indexOf(':'), s = i >= 0 ? p.slice(i + 1).trim() : p; const v = i >= 0 && /^\d+[.,]\d+$/.test(s) ? Number(s.replace(',', '.')) : window.mnNum(s) ?? NaN; if (isFinite(v) && v > 0) { vals.push(v); dates.push(i >= 0 ? p.slice(0, i) : ''); } });
     return { hist: vals, dates };
   }
   const dfmt = (d) => { if (!d) return ''; const [y, m, dd] = d.split('-').map(Number); return dd + '.' + m + '.' + String(y).slice(2); };

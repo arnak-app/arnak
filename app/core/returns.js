@@ -25,7 +25,7 @@
 
   /* D: as for ArnakBook.build; marks: days that will be asked for, so that each has a value of its own. → the value of every account on every day with a figure, and the money put in */
   function prepare(D) {
-    const book = B.build({ ...D, trace: true }), { line, pair, prices, priceOf, curOf } = book.trace, today = D.today || D.day, end = book.day, base = D.base, rates = D.rates || {}, memo = new Map();
+    const book = B.build({ ...D, trace: true }), { line, pair, prices, priceOf, curOf, per } = book.trace, today = D.today || D.day, end = book.day, base = D.base, rates = D.rates || {}, memo = new Map();
     const rate = (c, d) => { if (c === base) return 1; const k = c + d; let r = memo.get(k); if (r === undefined) memo.set(k, r = (M.rate(rates, c, base, d) || { rate: null }).rate); return r; };
     const list = book.accounts.filter((a) => a.detail === 'movements' || a.detail === 'ledger'), S = new Map(list.map((a) => [a.id, { a, cash: {}, qty: new Map(), rows: [], days: [], first: '', bad: null }]));
     const splits = {}, marks = new Set([end]), held = {}, used = new Set(), cut = new Set();
@@ -34,14 +34,14 @@
       if (r.type === 'split') cut.add(r.symbol); if (r.type === 'split' && n > TINY) (splits[r.symbol] ??= new Map()).set(d, (n + r.quantity) / n); held[k] = n + (r.type === 'cash_in_lieu' ? 0 : r.quantity || 0);
     }
     /* what isn't certain in the book has no return */
-    for (const a of list) { const s = S.get(a.id), i = book.issues.find((x) => x.account === a.id && x.partial); if (!s.first) s.bad = { why: 'empty', what: a.name }; else if ((D.half || []).includes(a.id)) s.bad = { why: 'doubt', what: a.name, issue: 'import_part' }; else if (i) s.bad = { why: 'doubt', what: String(i.about || i.what || ''), issue: i.why }; }
+    for (const a of list) { const s = S.get(a.id), i = book.issues.find((x) => x.account === a.id && x.partial && x.why !== 'cash_below'), below = book.issues.find((x) => x.account === a.id && x.why === 'cash_below'); if (!s.first) s.bad = { why: 'empty', what: a.name }; else if ((D.half || []).includes(a.id)) s.bad = { why: 'doubt', what: a.name, issue: 'import_part' }; else if (i) s.bad = { why: 'doubt', what: String(i.about || i.what || ''), issue: i.why }; else if (below) s.bad = { why: 'cash_below_zero', what: below.about }; }
     const first = [...S.values()].map((s) => s.first).filter(Boolean).sort()[0] || end;
     for (const s of used) for (const [d] of prices[s] || []) if (d >= first && d <= end) marks.add(d); for (const q of D.positions || []) if (used.has(q.symbol) && q.price > 0 && q.date >= first && q.date <= end) marks.add(q.date); if (!used.size) for (const a in rates) for (const b in rates[a]) for (const [d] of rates[a][b]) if (d >= first && d <= end) marks.add(d);
     for (const d of D.marks || []) if (d && d >= first && d <= end) marks.add(d);
     const grid = [...marks].sort(), fix = {}; for (const s of used) fix[s] = splits[s] && prices[s] ? rewritten(prices[s], [...splits[s]].sort((x, y) => (x[0] < y[0] ? -1 : 1))) : () => 1;
     const old = new Map(grid.map((d) => [d, new Date(Date.parse(d + 'T00:00:00Z') - FRESH * 864e5).toISOString().slice(0, 10)])), seen = {}, quote = (s, a, d) => { const at = (seen[cut.has(s) ? a + '|' + s : s] ??= new Map()); let o = at.get(d); if (o !== undefined) return o; const q = priceOf(s, '', a, d, d), f = q.from === 'history' ? fix[s](q.at) : 1, fresh = q.price == null || f == null || q.at < old.get(d) ? null : { price: q.price * f, currency: q.currency }; at.set(d, o = fresh); return o; };
     /* what shares that came from elsewhere were worth that day; when it has no price, on the first day within a week that has */
-    const worthOn = (s, a, d) => { const q = quote(s, a, d); if (q) return q; for (const [x, p] of prices[s] || []) if (x > d && days(d, x) <= FRESH) { const f = fix[s](x); return f == null ? null : { price: p * f, currency: curOf(s, '') }; } return null; };
+    const worthOn = (s, a, d) => { const q = quote(s, a, d); if (q) return q; for (const [x, p] of prices[s] || []) if (x > d && days(d, x) <= FRESH) { const f = fix[s](x); return f == null ? null : { price: per(s, p) * f, currency: curOf(s, '') }; } return null; };
 
     for (const s of S.values()) {
       let i = 0, low = ''; s.flows = []; s.sums = [];
@@ -51,6 +51,8 @@
           const { r, d: on } = s.rows[i], p = pair.get(r), put = (amount, currency) => { const k = rate(currency, on); s.flows.push({ date: on, currency, own: amount, amount: amount == null || k == null ? null : amount * k, with: p && S.has(p.account) ? p.account : '', what: r.symbol || r.currency }); };
           if (r.amount) s.cash[r.currency] = (s.cash[r.currency] || 0) + r.amount;
           if (KINDS[r.type]) { const k = rate(r.currency, on); s.sums.push([on, KINDS[r.type], k == null ? null : r.amount * k]); }
+          /* a fee or tax in its own column, beside a purchase, a sale or a dividend. The amount already has it in it, so here it is only named */
+          if (r.type !== 'fee' && r.type !== 'tax' && r.amount) for (const [v, kind] of [[r.fee, 'fees'], [r.tax, 'taxes']]) if (v) { const k = rate(r.currency, on); s.sums.push([on, kind, k == null ? null : -Math.abs(v) * k]); }
           if (PUT.has(r.type) || (/^transfer/.test(r.type) && !r.symbol)) put(r.amount, r.currency);
           if (!r.symbol || !r.quantity) continue; const n = s.qty.get(r.symbol) || 0;
           if (r.type === 'cash_in_lieu') { const q = -r.quantity; if (q > 0 && Math.abs(n - Math.floor(n + TINY) - q) < 1e-3) s.qty.set(r.symbol, n - q); continue; }
@@ -65,7 +67,9 @@
         s.days.push({ date: d, value: none.length ? null : value, by, none });
       }
     }
-    return { D, base, end, today, book, accounts: S, grid, rate, without: book.accounts.filter((a) => !S.has(a.id)).map((a) => ({ id: a.id, name: a.name, why: 'no_history' })) };
+    /* a price list for a drawing: every price in shares as they are now. Days whose place before or after a split can't be told are left out */
+    const onOneScale = (s) => (prices[s] || []).map(([d, p]) => { const f = fix[s] ? fix[s](d) : 1, q = per(s, p); return f == null || q == null ? null : [d, q * f / [...(splits[s] || [])].reduce((k, [at, n]) => (at > d ? k * n : k), 1)]; }).filter(Boolean);
+    return { D, base, end, today, book, onOneScale, accounts: S, grid, rate, without: book.accounts.filter((a) => !S.has(a.id)).map((a) => ({ id: a.id, name: a.name, why: 'no_history' })) };
   }
 
   /* one account or several as one. o: { from, to } */

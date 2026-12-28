@@ -9,7 +9,7 @@ export function recount(T, month) {
   const tx = T.Transactions.slice(1), y0 = (Number(month.slice(0, 4)) - (month.slice(5) === '12' ? 0 : 1)) + '-' + String(Number(month.slice(5)) % 12 + 1).padStart(2, '0');
   let spend = 0, year = 0; const cats = {}, cards = {};
   for (const r of tx) { const m = r[0].slice(0, 7), a = num(r[3]); if (m === month) { spend += a; cards[r[6]] = (cards[r[6]] || 0) + a; } if (m >= y0 && m <= month) { year += a; cats[r[4]] = (cats[r[4]] || 0) + a; } }
-  for (const r of T.Bank.slice(1)) if (r[0].slice(0, 7) === month && r[4] === 'Out' && LEFT.includes(r[2])) spend += num(r[3]);
+  for (const r of T.Bank.slice(1)) { const m = r[0].slice(0, 7), a = num(r[3]); if (r[4] !== 'Out' || !LEFT.includes(r[2])) continue; if (m === month) spend += a; if (m >= y0 && m <= month) { year += a; cats.Other = (cats.Other || 0) + a; } }
   const units = {}; for (const r of T.Ledger.slice(1)) if (r[3]) units[r[3]] = (units[r[3]] || 0) + num(r[5]);
   const quote = {}; for (const r of T['Market data'].slice(1)) if (r[15]) quote[r[15]] = num(r[17]);
   const usd = num(T['Live prices'].find((r) => r[0] === 'USD/ILS now')[1]), held = Object.entries(units).reduce((s, [k, u]) => s + r2(u * quote[k] * usd), 0);

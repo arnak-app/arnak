@@ -4,8 +4,9 @@
   const skel = (e) => e.classList.remove('dash-skeleton');
   const num1 = (e, id, f, fmt) => { const d = dash.data(id); if (d.status === 'loading') return; skel(e); e.textContent = d.status === 'ok' && d.data[0] ? fmt(d.data[0][f]) : '—'; };
 
-  dash.draw('i_pm', (e) => num1(e, 'ins_summary', 'per_month', (v) => M.ils(v)));
-  dash.draw('i_py', (e) => num1(e, 'ins_summary', 'per_year', (v) => M.ils(v)));
+  const part = (e) => { const d = dash.data('ins_summary'); M.lost(e, 0, d.status === 'ok' && d.data[0] ? M.unknown(d.data[0]) : ''); };
+  dash.draw('i_pm', (e) => { num1(e, 'ins_summary', 'per_month', (v) => M.ils(v)); part(e); });
+  dash.draw('i_py', (e) => { num1(e, 'ins_summary', 'per_year', (v) => M.ils(v)); part(e); });
   dash.draw('i_n', (e) => num1(e, 'ins_summary', 'policies', (v) => String(v)));
   dash.draw('i_rows', (tb) => {
     const d = dash.data('insurance'); if (d.status === 'loading') return;

@@ -1,6 +1,6 @@
 # Extras: what works in your copy
 
-Checked in the code of 2026.12.8. **The copied Sheet** is the [normal setup](../README.md#set-it-up). **The older setup** is a page inside Claude, with scripts and Claude tasks that were added to the Sheet by hand.
+Checked in the code of 2026.12.9. **The copied Sheet** is the [normal setup](../README.md#set-it-up). **The older setup** is a page inside Claude, with scripts and Claude tasks that were added to the Sheet by hand.
 
 ## Works in the copied Sheet
 | What | How |

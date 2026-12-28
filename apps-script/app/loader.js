@@ -18,8 +18,10 @@
      The choices go first and the owner's settings last: until those are there, the next opening continues the setup */
   let setup = null, line = Promise.resolve();
   const saved = window.__SETUP = async (a, start) => {
-    await line; const W = window.ArnakSetup, patch = B.used ? { setup: null } : { setup: { v: 1, done: true, step: null, name: null, country: null, currency: null, language: null, hide: null, track: a.track, ideas: a.ideas, start }, ...W.menus(a.track), privacy: a.hide, 'privacy.phone': a.hide };
-    const prefs = await call('apiPrefs', patch, false), text = await call('apiSetup', a); B.prefs = prefs; mem.set('arnak.state', JSON.stringify(prefs)); return text;
+    await line; const W = window.ArnakSetup, told = { step: null, name: null, country: null, currency: null, language: null, hide: null }, patch = B.used ? { setup: { v: 1, name: a.name, country: a.country, currency: a.currency, language: a.language } } : { setup: { v: 1, done: true, track: a.track, ideas: a.ideas, start }, ...W.menus(a.track), privacy: a.hide, 'privacy.phone': a.hide };
+    const prefs = await call('apiPrefs', patch, false), text = await call('apiSetup', a);
+    /* the answers are now in the owner's settings. Only then does their copy among the choices go: a connection lost before that costs nothing */
+    if (B.used) prefs.setup = null; else Object.assign(prefs.setup, told); await call('apiPrefs', { setup: B.used ? null : told }, false).catch(() => {}); B.prefs = prefs; mem.set('arnak.state', JSON.stringify(prefs)); return text;
   };
   const ask = () => new Promise((ok) => {
     const s = document.createElement('script'), f = document.createElement('link'); f.rel = 'stylesheet'; f.href = 'https://fonts.googleapis.com/css2?family=Heebo:wght@400..700&display=swap'; s.textContent = B.setup; document.head.append(f, s); B.setup = '';

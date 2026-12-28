@@ -316,7 +316,7 @@
     const d = dash.data('pf_line'); if (d.status === 'loading') return;
     box.replaceChildren();
     if (d.status === 'error') { M.failed(box, $t('investments.yourPortfolioHistory')); return; }
-    if (d.status === 'ok' && !window.ArnakText.home) { box.append(M.el('div', 'pf-none', $t('investments.notInThisCurrency'))); return; }
+    if (d.status === 'ok' && !window.ArnakText.home) { box.append(M.el('div', 'pf-none', $t(d.data.length || ((dash.data('holdings').data || []).some((h) => h.kind === 'invest' && h.value != null)) ? 'investments.notInThisCurrency' : 'investments.addFirst'))); return; }
     if (d.status !== 'ok' || d.data.length < 2) return;
     const mode = window.MN_VIEW && window.MN_VIEW.pfMode, rg0 = mode || (window.MN_VIEW && window.MN_VIEW.range) || '1y', rg = rg0;
     if (rg0 === 'cmp' && window.ArnakPerf) { window.ArnakPerf.chart(box); return; }

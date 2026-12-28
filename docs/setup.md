@@ -14,23 +14,25 @@ Two ways to start: copy the ready-made Sheet, below, or let an AI that can run p
 
 Once, on a computer. An AI can [guide you](agent/install.md) through the same steps.
 
-More than one Google account signed in can stop the page from opening. Use a browser window with only the one you want.
+More than one Google account signed in can stop the page from opening. Use a browser window with only the one you want: [how](agent/install-help.md#more-than-one-google-account).
 
-1. Open the link to the Sheet and press **Make a copy**. The copy is yours, and only you can open it.
-2. In the copy, open **Extensions → Apps Script**. A new browser tab opens.
-3. Press **Deploy → New deployment**, then **Deploy**. Everything is already filled in; "Only myself" means that nobody else can open your Arnak.
+First open the link to the Sheet and press **Make a copy**. The copy is yours, and only you can open it. Then seven steps, with the same numbers as in its first tab:
+
+1. In the copy, open **Extensions → Apps Script**. A new browser tab opens.
+2. Press **Deploy → New deployment**. The page is full of code; change nothing.
+3. Press **Deploy**. Everything is already filled in; "Only myself" means that nobody else can open your Arnak.
 4. Press **Authorize access** and choose your Google account. No small window? Allow pop-ups for the page.
 5. Google warns that it hasn't reviewed the app. Continue only if you trust where you got the Sheet: **Advanced → Go to Arnak**.
 6. Press **Allow**. If there are boxes, tick them all first. Arnak can use this Sheet and see your email address.
 7. Open the link under **Web app**. This is your Arnak; bookmark it.
 
-On your phone, open the same link with the same Google account, then **Share → Add to Home Screen**. Lost the link? In the Sheet's menu: **Arnak → Open Arnak**. The same steps, with pictures, are in the Sheet's first tab.
+On your phone, open the same link with the same Google account, then **Share → Add to Home Screen**. Lost the link? In the Sheet's menu: **Arnak → Open Arnak** shows it, or **Extensions → Apps Script → Deploy → Manage deployments**. The same steps, with pictures, are in the Sheet's first tab. [Something doesn't open?](agent/install-help.md)
 
 ## From the files
 
 For people who want to change how Arnak looks or works. It needs an AI that can run programs and write files on your computer. Two things are installed, one after the other: the **skill** (what your AI needs to know, and the clean app), then **your Arnak** in a folder of its own.
 
-1. Install the skill, in a terminal with Node.js 22.20 or newer: `npx skills add arnak-app/arnak`
+1. Install the skill, in a terminal with Node.js 22.20 or newer. For Claude Code: `npx -y skills add arnak-app/arnak -g -a claude-code -y`. Another AI: `codex`, `cursor` or `gemini-cli` in place of `claude-code`
 2. Say: **Set up Arnak for me.** It asks your name, country and language, shows you the app with invented purchases, and then connects a Sheet of your own.
 
 You sign in and approve permissions yourself.
@@ -56,7 +58,7 @@ What each tab holds. Row 1 is the header; the app reads by column position, exce
 | Income | Date \| From \| Amount (₪) \| Type (Reserve duty / Salary / Scholarship / Refund / Other) \| Note |
 | Bank | Date \| Time \| What \| Amount (₪) \| In/Out \| Balance after (₪) \| Source \| Note |
 | Upcoming | Date \| What \| Amount (₪) \| In/Out \| Source \| Status (Open/Paid/Received) \| Note |
-| Subscriptions | Service \| Price (₪) \| Billing (Monthly/Yearly) \| Next renewal \| Per month (₪) (formula) \| Status (Active, Family plan, Included, Free, Ended) \| Note |
+| Subscriptions | Service \| Price (₪) \| Billing (Weekly, Monthly, Quarterly, Yearly, or words such as Every 6 months) \| Next renewal \| Per month (₪) (formula) \| Status (Active, Family plan, Included, Free, Ended) \| Note |
 | Insurance | Policy \| Per month \| Source \| Updated \| Note |
 | Investments | Account \| Type \| Holding \| Value (₪) \| Updated \| Note \| Cost (₪). One row per account. Type decides the part it counts in: `Bank account` or `Deposit`, `Brokerage account`, `Pension fund`, `Kupat gemel`, `Keren hishtalmut` (Hebrew works too). Only one bank account may use the Bank tab; the others go here |
 | Live prices | holdings with units and prices (GOOGLEFINANCE), plus settings rows (USD/ILS, last report date and so on) |
@@ -143,6 +145,8 @@ Skip this section and the app simply doesn't offer that fund. How prices are che
 
 The file names in these older steps are those of their release. [Where each file is now](../tools/moved-files.json). For a customized copy use [the upgrade guide](agent/upgrade.md).
 Use [the upgrade guide](upgrading.md) first. The checklist below assumes a verified Stage C baseline, completed staging, backups and deployment approval. For customized copies publish only the reviewed private merge.
+
+**To 2026.12.9 (from 2026.12.8):** app files, and for the copied Sheet a new script: replace it, then **Deploy → Manage deployments → Edit → New version**. No new tab or permission. Totals can change: [what to compare](upgrading.md#3-plan-dependencies-in-order).
 
 **To 2026.12.8 (from 2026.12.7):** app files only, no new tab or permission. The older setup: choosing files in the app is off unless `fileImport: true` is in `personal/settings.js`.
 

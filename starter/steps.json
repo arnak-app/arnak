@@ -7,16 +7,16 @@
     "steps": [
       ["Open Extensions, then Apps Script", "It's in the menu at the top of this Sheet. A new browser tab opens. Keep this one open too, and come back to it for each next step."],
       ["Press Deploy, then New deployment", "The page is full of code. You don't need to read or change any of it."],
-      ["Press Deploy", "Everything is already filled in. \"Only myself\" means that nobody else can open your Arnak."],
+      ["Press Deploy", "Everything is already filled in, and Description can stay empty. \"Only myself\" means that nobody else can open your Arnak."],
       ["Press Authorize access", "A small window opens. Choose your Google account there."],
       ["On Google's warning: Advanced, then Go to Arnak", "Google shows this because it hasn't reviewed Arnak. Continue only if you trust the person who gave you this Sheet."],
       ["Press Allow", "If Google shows boxes, tick all of them and press Continue. Arnak can use this Sheet and see your email address, nothing else in your account."],
-      ["Open the link under Web app", "This is your Arnak. Bookmark it, and open it from there from now on."]
+      ["Open the link under Web app", "This is your Arnak. Bookmark it now: this is how you open Arnak from now on."]
     ],
     "after": [
       ["Add your data", "Give your AI a statement (PDF, photo, Excel or CSV) and say: \"Add this data to my Arnak dashboard in Google Sheets\". It must be able to edit this Sheet, and it will see the document. Arnak has the whole sentence ready to copy."],
       ["On your phone", "Send yourself the link and open it with the same Google account. Then: Share → Add to Home Screen."],
-      ["Lost the link?", "In the menu at the top of this Sheet: Arnak → Open Arnak."]
+      ["Lost the link?", "In the menu at the top of this Sheet: Arnak → Open Arnak. Or: Extensions → Apps Script → Deploy → Manage deployments. The link is under Web app."]
     ]
   },
   "he": {
@@ -27,16 +27,16 @@
     "steps": [
       ["פותחים את התפריט \"תוספים\" ובוחרים Apps Script", "התפריט נמצא למעלה, בגיליון הזה (Extensions). תיפתח לשונית חדשה. משאירים גם את הלשונית הזאת פתוחה, וחוזרים אליה לפני כל צעד."],
       ["לוחצים על \"לפריסה\" ואז על \"פריסה חדשה\"", "הכפתור הכחול למעלה (Deploy, ואז New deployment). הדף מלא בקוד, ולא צריך לקרוא או לשנות בו כלום."],
-      ["לוחצים על \"לפריסה\"", "הכול כבר מוגדר (Deploy). \"רק לי\" פירושו שאף אחד אחר לא יכול לפתוח את הארנק שלך."],
+      ["לוחצים על \"לפריסה\"", "הכול כבר מוגדר (Deploy), ואפשר להשאיר את התיאור ריק. \"רק לי\" פירושו שאף אחד אחר לא יכול לפתוח את הארנק שלך."],
       ["לוחצים על \"הרשאת גישה\"", "נפתח חלון קטן, ובו בוחרים את חשבון Google שלך (Authorize access)."],
       ["באזהרה של Google: לוחצים על \"מתקדם\" ואז על \"מעבר אל Arnak\"", "האזהרה מופיעה כי Google לא בדקה את ארנק (Advanced, ואז Go to Arnak). ממשיכים רק אם סומכים על מי ששלח לך את הגיליון."],
       ["לוחצים על \"אישור\"", "אם מופיעות תיבות סימון, מסמנים את כולן ולוחצים על \"המשך\" (Allow או Continue). ארנק יכול להשתמש בגיליון הזה ולראות את כתובת המייל שלך, ושום דבר אחר בחשבון."],
-      ["פותחים את הקישור שמתחת ל\"אפליקציית אינטרנט\"", "זה הארנק שלך (Web app). כדאי לשמור את הקישור במועדפים, ומעכשיו נכנסים דרכו."]
+      ["פותחים את הקישור שמתחת ל\"אפליקציית אינטרנט\"", "זה הארנק שלך (Web app). שומרים את הקישור במועדפים כבר עכשיו, ומעכשיו נכנסים דרכו."]
     ],
     "after": [
       ["מוסיפים את הנתונים שלך", "נותנים ל-AI שלך דף חשבון (PDF, צילום, אקסל או CSV) וכותבים: \"תוסיף את הנתונים האלה לדשבורד של ארנק ב-Google Sheets\". צריכה להיות לו גישת עריכה לגיליון הזה, והוא יראה את המסמך. בארנק יש משפט מלא, מוכן להעתקה."],
       ["בטלפון", "שולחים לעצמך את הקישור ופותחים אותו עם אותו חשבון Google. אחר כך: שיתוף ← הוספה למסך הבית."],
-      ["הקישור הלך לאיבוד?", "בתפריט שלמעלה, בגיליון הזה: ארנק ← פתיחת ארנק. אם Google באנגלית: Arnak, ואז Open Arnak."]
+      ["הקישור הלך לאיבוד?", "בתפריט שלמעלה, בגיליון הזה: ארנק ← פתיחת ארנק. אפשר גם דרך תוספים ← Apps Script ← לפריסה ← ניהול הפריסות: הקישור מתחת ל\"אפליקציית אינטרנט\". אם Google באנגלית: Arnak, ואז Open Arnak."]
     ]
   }
 }

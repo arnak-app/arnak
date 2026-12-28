@@ -157,6 +157,7 @@ Apply only missing steps. Read historical guides as references. Merge script cha
 7. **2026.12.6.** The app's files moved into folders and private choices into `personal/`. Read [coming from 2026.12.5 or earlier](#coming-from-2026125-or-earlier) and let the [upgrade tools](agent/upgrade.md) carry them over.
 8. **2026.12.7.** App files only. The map leaves the menu when `places` in the settings has no place.
 9. **2026.12.8.** App files only. Add your data takes the place of Import: the owner's AI adds documents. Does the owner choose files in the app today? Tell them, and set `fileImport: true` in `personal/settings.js` if they want to keep it. Earlier imports and their undo stay either way.
+10. **2026.12.9.** App files, and a new script in the copied Sheet. Many figures were corrected, so net worth, returns, dividends and monthly totals can change on purpose: bonds and options, card bills without their purchases, subscriptions by how often they are paid, cash and lists of a broker. Write the totals down before, and compare them with the 2026.12.9 rows of the [release guide](../CHANGELOG.md).
 
 Present a proposed file and schema change list, custom decisions, required permissions, expected numeric differences, verification and rollback. Obtain explicit approval for staging and backup. Keep deployment separately gated.
 

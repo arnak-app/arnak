@@ -2,21 +2,22 @@
 dash.calc('month_cmp', {
   inputs: ['cash', 'transactions', 'income', 'bank'],
   title: 'Picked month vs the month before',
-  description: 'Income (null when it was not recorded; 0 = recorded, and there was none), spending (without investing; null when the Sheet has no purchase and no bank line at all) and what was left (income − spending, null when income was not recorded; with from or until it was recorded only from or until that day, and both are partial) for the month picked on the summary page, next to the month before it. While the picked month is still running, the month before is counted only up to the same day (through_day). A change is null when either month is partial (missing_out, missing_in: rows without an exchange rate).',
+  description: 'Income (null when it was not recorded; 0 = recorded, and there was none), spending (without investing; null when the Sheet has no purchase and no bank line at all) and what was left (income − spending, null when income was not recorded; with from or until it was recorded only from or until that day, and both are partial) for the month picked on the summary page, next to the month before it. While the picked month is still running, the month before is counted only up to the same day (through_day). covered: the statements of an account with spending end before that; then the change compares the two months only up to the last day that every such account reaches. covered_in, and through_in when it is another day: the same for income. behind_in, behind_out: an account has no statement of this month at all, or its records begin inside the month before. A change is null when either month is partial or an account is behind (missing_out, missing_in: rows without an exchange rate, and card bills without their purchases, missing_bills, and rows that cannot be read, unread_in and unread_out).',
   fn: (cash, transactions, income, bank) => {
     const a = cash[cash.length - 1], b = cash[cash.length - 2] || null, now = $today(), d = Number(now.slice(8));
-    const end = new Date(Date.UTC(Number(a.month.slice(0, 4)), Number(a.month.slice(5)), 0)).getUTCDate(), day = a.month === now.slice(0, 7) && d < end ? d : null;
-    const F = window.mnFlows(transactions, income, bank), upto = (rows) => window.mnSumMonth(rows, b.month, day), ch = (x, y) => (y > 0 ? (x - y) / y : null);
-    const pi = !b ? null : day ? upto(income) : b.income, pe = !b ? null : day ? Math.round((upto(F.cards) + upto(F.direct)) * 100) / 100 : b.expense;
-    const lost = (kind) => (!b ? 0 : day ? upto(window.mnLost(kind)) : b[kind === 'income' ? 'missing_in' : 'missing_out'] || 0), inNow = a.missing_in || 0, outNow = a.missing_out || 0, { from, until } = F.income(a.month), part = !!(from || until), some = transactions.length + bank.length + outNow > 0, noIn = inNow + lost('income'), noOut = outNow + lost('spending');
-    return [{ month: a.month, prev_month: b ? b.month : null, through_day: day, income: a.known || part || a.income ? a.income : null, prev_income: pi, income_change: a.known && b && b.known && !noIn ? ch(a.income, pi) : null,
-      expense: some ? a.expense : null, prev_expense: pe, expense_change: noOut ? null : ch(a.expense, pe), net: !some ? null : part ? Math.round((a.income - a.expense) * 100) / 100 : a.saving, ...(part ? { from, until } : {}), ...(noIn || noOut ? { missing_in: inNow, missing_out: outNow, unlike_in: !!noIn, unlike_out: !!noOut } : {}) }];
+    const end = new Date(Date.UTC(Number(a.month.slice(0, 4)), Number(a.month.slice(5)), 0)).getUTCDate(), cover = window.mnCovered(a.month), run = a.month === now.slice(0, 7) && d < end ? d : null, cut = (d) => (d && d < (run || end) ? d : null), short = cut(cover.day.spending), shortIn = cut(cover.day.income), day = short || run, dayIn = shortIn || run;
+    const F = window.mnFlows(transactions, income, bank), upto = (rows, d = day) => window.mnSumMonth(rows, b.month, d), ch = (x, y) => (y > 0 ? (x - y) / y : null), mine = (rows, d) => window.mnSumMonth(rows, a.month, d), own = { income: shortIn ? mine(income, dayIn) : a.income, expense: short ? Math.round((mine(F.cards, day) + mine(F.direct, day)) * 100) / 100 : a.expense };
+    const pi = !b ? null : dayIn ? upto(income, dayIn) : b.income, pe = !b ? null : day ? Math.round((upto(F.cards) + upto(F.direct)) * 100) / 100 : b.expense;
+    const lost = (kind) => (!b ? 0 : (kind === 'income' ? dayIn : day) ? upto(window.mnLost(kind), kind === 'income' ? dayIn : day) : b[kind === 'income' ? 'missing_in' : 'missing_out'] || 0), inNow = a.missing_in || 0, outNow = a.missing_out || 0, { from, until } = F.income(a.month), part = !!(from || until), some = transactions.length + bank.length + outNow > 0 && !a.unspent, late = a.spent_until || (b && b.spent_until), noIn = inNow + lost('income'), noOut = outNow + lost('spending');
+    const none = (rows) => !rows.some((r) => String(r.date).slice(0, 7) === a.month), noExp = outNow > 0 && none(F.cards) && none(F.direct), noInc = inNow > 0 && none(income);          // everything of the month had to stay out: unknown, never 0
+    return [{ month: a.month, prev_month: b ? b.month : null, through_day: day, ...(short ? { covered: true } : {}), ...(dayIn !== day ? { through_in: dayIn } : {}), ...(shortIn ? { covered_in: true } : {}), income: !noInc && (a.known || part || a.income) ? a.income : null, prev_income: pi, income_change: a.known && b && b.known && !noIn && !cover.income ? ch(own.income, pi) : null,
+      expense: some && !noExp ? a.expense : null, prev_expense: pe, expense_change: noOut || late || a.unspent || cover.spending ? null : ch(own.expense, pe), net: !some || noExp || noInc ? null : part ? Math.round((a.income - a.expense) * 100) / 100 : a.saving, ...(part ? { from, until } : {}), ...(b && cover.income ? { behind_in: true } : {}), ...(b && cover.spending ? { behind_out: true } : {}), ...(a.unspent ? { unspent: true } : {}), ...(a.spent_until ? { spent_until: a.spent_until } : {}), ...(noIn || noOut ? { missing_in: inNow, missing_out: outNow, unlike_in: !!noIn, unlike_out: !!noOut, ...(a.missing_bills ? { missing_bills: a.missing_bills } : {}), ...(a.unread_in ? { unread_in: a.unread_in } : {}), ...(a.unread_out ? { unread_out: a.unread_out } : {}) } : {}) }];
   },
 });
 dash.calc('worth_mix', {
   inputs: ['holdings', 'debts', 'portfolio'],
   title: 'What the total worth is made of',
-  description: 'Holdings grouped into investments (the Excellence account and accounts at other brokers), pension and savings funds, and bank accounts, and what is owed as a negative amount. Investments are null when nothing is known about them: no account, or none with a value. 0 only when everything was sold or an account is really empty.',
+  description: 'Holdings grouped into investments (the Excellence account and accounts at other brokers), pension and savings funds, and bank accounts, and what is owed as a negative amount. Investments are null when nothing is known about them: no account, or none with a value. The other two are null when there are accounts and none has a value. 0 only when everything was sold or an account is really empty.',
   fn: (holdings, debts, portfolio) => {
     const g = { [$t('summary.investments')]: 0, [$t('summary.pensionSavings')]: 0, [$t('common.bank2')]: 0 };
     for (const h of holdings) {
@@ -25,7 +26,8 @@ dash.calc('worth_mix', {
     }
     const owed = debts.reduce((s, d) => s + (d.base || 0), 0); if (owed) g[$t('summary.debts')] = -owed;
     const inv = $t('summary.investments'), known = holdings.some((h) => h.kind !== 'pension' && h.kind !== 'bank' && h.value != null) || ((portfolio[0] || {}).closed || []).length > 0;
-    return Object.entries(g).map(([part, value]) => ({ part, value: part === inv && !known ? null : Math.round(value) }));
+    const kinds = { [$t('summary.pensionSavings')]: 'pension', [$t('common.bank2')]: 'bank' }, unknown = (part) => { const l = holdings.filter((h) => h.kind === kinds[part]); return l.length > 0 && l.every((h) => h.value == null); };          // accounts without a single value: unknown, never 0
+    return Object.entries(g).map(([part, value]) => ({ part, value: (part === inv && !known) || unknown(part) ? null : Math.round(value) }));
   },
 });
 dash.calc('invested_now', {
@@ -64,31 +66,45 @@ dash.calc('invested_now', {
     });
     if (rows.length) box.append(bar, lg);
   });
-  dash.draw('s_inc', (e) => { val(e, 'month_cmp', 'income', (v) => M.ils(v, true)); const r = one('month_cmp'); M.lost(e, r && r.income != null ? r.missing_in : 0, M.span(r)); });
-  dash.draw('s_exp', (e) => { val(e, 'month_cmp', 'expense', (v) => M.ils(v, true)); M.lost(e, (one('month_cmp') || {}).missing_out); });
+  /* a large amount in a narrow card gets smaller, never cut */
+  const FIT = new Map(), sizes = window.ResizeObserver ? new ResizeObserver((l) => l.forEach((x) => { const e = FIT.get(x.target); if (e) fit(e); })) : null;
+  const fit = (e) => { const b = e.closest('.sv-v'); if (!b) return; if (sizes && !FIT.has(b.parentElement)) { FIT.set(b.parentElement, e); sizes.observe(b.parentElement); } b.style.fontSize = ''; b.classList.remove('wrap', 'under');
+    /* its mark goes under it first. An amount that is still too wide at 12 px goes on to a second line */
+    for (let i = 0; i < 5; i++) { const w = e.getBoundingClientRect().width, room = b.clientWidth, now = parseFloat(getComputedStyle(b).fontSize); if (!room || w <= room) return; if (e.classList.contains('mn-part') && !b.classList.contains('under')) { b.classList.add('under'); continue; } if (now <= 12) { b.classList.add('wrap'); return; } b.style.fontSize = Math.max(12, Math.floor(now * room / w * 10) / 10 - 0.3) + 'px'; } };
+  dash.draw('s_inc', (e) => { val(e, 'month_cmp', 'income', (v) => M.ils(v, true)); const r = one('month_cmp'); M.lost(e, r ? r.missing_in : 0, M.span(r), 0, r ? r.unread_in : 0); fit(e); });
+  dash.draw('s_exp', (e) => { val(e, 'month_cmp', 'expense', (v) => M.ils(v, true)); const r = one('month_cmp') || {}; M.lost(e, r.missing_out, r.expense == null ? '' : M.spentSpan(r), r.missing_bills, r.unread_out); fit(e); });
   /* a running month is compared with the same days: '1–21 ב' before the month's name */
-  window.mnSpan = (r) => (r.through_day ? $t('summary.text2', { x: (r.through_day > 1 ? '1–' : ''), x2: r.through_day }) : '');
-  const vsText = (e) => { const r = one('month_cmp'); const w = r && r.prev_month ? window.mnSpan(r) : ''; e.textContent = !r || !r.prev_month ? '—' : $t('summary.vs', { x: w, month: monShortName(r.prev_month) }); for (const t of w ? [$t('summary.vs2'), ''] : []) if (e.scrollWidth > e.clientWidth) e.textContent = t + w + M.monShort(r.prev_month); };
-  dash.draw('s_vs1', vsText);
-  dash.draw('s_vs2', vsText);
+  /* never beyond the last day of that month: on 30 March February has its whole month */
+  window.mnSpan = (r) => { const p = r.prev_month, end = p ? new Date(Date.UTC(+p.slice(0, 4), +p.slice(5), 0)).getUTCDate() : 31, d = r.through_day; return d && d < end ? $t('summary.text2', { x: (d > 1 ? '1–' : ''), x2: d }) : ''; };
+  /* a row of month_cmp as its income is compared */
+  window.mnIncomeCmp = (r) => (r ? { ...r, through_day: 'through_in' in r ? r.through_in : r.through_day, covered: !!r.covered_in } : r);
+  /* the longest of these that fits: "1–13 Dec vs. 1–13 Nov", "1–13 Dec vs. Nov", "vs. 1–13 Nov", "1–13 Nov" */
+  const vsText = (e, r) => {
+    const w = r && r.prev_month ? window.mnSpan(r) : '', prev = w && M.monShort(r.prev_month);
+    const texts = !r || !r.prev_month ? ['—'] : [...(w && r.covered ? [w + prev, prev].map((b) => $t('summary.vsSame', { a: w + M.monShort(r.month), b })) : [$t('summary.vs', { x: w, month: monShortName(r.prev_month) })]), ...(w ? [$t('summary.vs2') + w + prev, w + prev] : [])];
+    for (const t of texts) { e.textContent = t; if (e.scrollWidth <= e.clientWidth) break; }
+  };
+  dash.draw('s_vs1', (e) => vsText(e, window.mnIncomeCmp(one('month_cmp'))));
+  dash.draw('s_vs2', (e) => vsText(e, one('month_cmp')));
   dash.draw('s_inc_chip', (e) => {
     e.replaceChildren(); const r = one('month_cmp'); if (!r) return;
-    if (r.income_change == null) { e.append(M.el('span', 'mn-chip flat', $t(r.income == null ? (M.netOf(r).why === 'none' ? 'common.noIncomeRecorded' : 'common.noIncomeData') : r.income === 0 ? 'phone.noIncome' : r.unlike_in || r.from || r.until ? 'summary.cantCompare' : 'summary.noEarlierData'))); return; }
+    if (r.income_change == null) { e.append(M.el('span', 'mn-chip flat', $t(r.income == null && r.missing_in ? 'summary.cantCompare' : r.income == null ? (M.netOf(r).why === 'none' ? 'common.noIncomeRecorded' : 'common.noIncomeData') : r.income === 0 ? 'phone.noIncome' : r.unlike_in || r.behind_in || r.from || r.until ? 'summary.cantCompare' : 'summary.noEarlierData'))); return; }
     const c = M.chip(r.income_change); if (c) e.append(c);
   });
   dash.draw('s_exp_chip', (e) => {
     e.replaceChildren(); const r = one('month_cmp'); if (!r) return;
-    if (r.expense_change == null) { e.append(M.el('span', 'mn-chip flat', $t(r.expense == null ? 'common.noSpendingData' : r.unlike_out ? 'summary.cantCompare' : 'summary.noEarlierData'))); return; }
+    if (r.expense_change == null) { e.append(M.el('span', 'mn-chip flat', $t(r.unspent && dash.data('transactions').data.length ? 'common.noStatementYet' : r.expense == null && !r.missing_out ? 'common.noSpendingData' : r.unlike_out || r.behind_out || r.spent_until ? 'summary.cantCompare' : 'summary.noEarlierData'))); return; }
     const c = M.chip(r.expense_change, true); if (c) e.append(c);
   });
   dash.draw('s_net', (e) => {
-    const r = one('month_cmp'), v = r ? M.netOf(r).v : null; M.lost(e, v != null ? r.missing_in + r.missing_out : 0, M.span(r)); e.classList.remove('sv-pos', 'sv-neg'); if (v == null) { e.textContent = '—'; return; }
+    const r = one('month_cmp'), v = r ? M.netOf(r).v : null; M.lost(e, r ? r.missing_in + r.missing_out : 0, [M.span(r), v == null ? '' : M.spentSpan(r)].filter(Boolean).join(' · '), r && r.missing_bills, r && (r.unread_in || 0) + (r.unread_out || 0)); e.classList.remove('sv-pos', 'sv-neg'); if (v == null) { e.textContent = '—'; return; }
     e.textContent = (v > 0 ? '+' : v < 0 ? '−' : '') + M.ils(Math.abs(v));
     e.classList.toggle('sv-pos', v > 0); e.classList.toggle('sv-neg', v < 0);
   });
   dash.draw('s_flow_cap', (e) => {
     const r = one('month_cmp'); if (!r) { e.textContent = '—'; return; }
     const none = M.netOf(r).why === 'none'; e.classList.toggle('no-inc', none); if (none || M.span(r)) { e.textContent = none ? $t('common.noIncomeRecorded') : M.span(r); return; }
+    if (r.net == null && ((r.expense == null && r.missing_out) || (r.income == null && r.missing_in))) { e.textContent = M.lostWords(r.missing_in + r.missing_out, r.missing_bills, (r.unread_in || 0) + (r.unread_out || 0)); return; }
     e.textContent = $t('summary.12MonthsTo2', { month: (r.net == null ? $t(r.expense == null && r.income != null ? 'summary.noSpendingDataFor' : 'summary.noIncomeDataFor') : r.net >= 0 ? $t('summary.leftOverIn') : $t('summary.shortIn')) + monShortName(r.month), month2: H.monthName(r.month) });
   });
   dash.draw('s_recent', (box) => {
@@ -109,7 +125,7 @@ dash.calc('invested_now', {
   /* ---- bank: income and categories for the month picked above the purchases ---- */
   const bankMonth = () => {
     if (window.MN_VIEW && window.MN_VIEW.buyMonth) return window.MN_VIEW.buyMonth;
-    const d = dash.data('buy_months'); return d.status === 'ok' && d.data.length ? d.data[0].month : H.thisMonth();
+    const d = dash.data('buy_months'); return d.status === 'ok' && d.data.length ? window.mnLatest(d.data) : H.thisMonth();
   };
   const incRows = () => { const d = dash.data('income'); return d.status === 'ok' ? d.data.filter((t) => t.date.slice(0, 7) === bankMonth()).sort((a, b) => a.date.localeCompare(b.date)) : null; };
   dash.draw('bank_month_pick', (sel) => {
@@ -121,10 +137,10 @@ dash.calc('invested_now', {
   dash.draw('bk_in_month', (e) => { e.textContent = $t('common.incomeIn', { month: H.monthName(bankMonth()) }); });
   dash.draw('bk_cat_month', (e) => { e.textContent = H.monthName(bankMonth()); });
   dash.draw('bk_cat_total', (e) => {
-    const d = dash.data('transactions'); if (d.status !== 'ok') { e.textContent = '—'; return; }
-    const m = bankMonth(); e.textContent = !d.data.length ? '—' : M.ils(d.data.filter((t) => t.date.slice(0, 7) === m && t.category !== 'Investing' && window.mnCardOk(t)).reduce((s, t) => s + t.amount, 0)); M.lost(e, window.mnLost('spending', (t) => t.date.slice(0, 7) === m && window.mnCardOk(t)).length);
+    const d = dash.data('spent_rows'); if (d.status !== 'ok') { e.textContent = '—'; return; }
+    const m = bankMonth(), gone = window.mnLost('spending', (t) => t.date.slice(0, 7) === m && window.mnCardOk(t)); const S = M.spentOf(m); e.textContent = !d.data.length || S.unspent ? '—' : M.ils(window.mnTotal(d.data.filter((t) => t.date.slice(0, 7) === m && t.category !== 'Investing' && window.mnCardOk(t)), gone)); M.lost(e, gone, S.words);
   });
-  dash.draw('bk_in_total', (e) => { const r = incRows(), c = M.incomeOf(bankMonth()); e.textContent = r && (r.length || c.known || c.from || c.until) ? M.ils(r.reduce((s, t) => s + t.amount, 0), true) : '—'; M.lost(e, r ? window.mnLost('income', (t) => t.date.slice(0, 7) === bankMonth()).length : 0, r ? M.span(c) : ''); });
+  dash.draw('bk_in_total', (e) => { const r = incRows(), c = M.incomeOf(bankMonth()), gone = window.mnLost('income', (t) => t.date.slice(0, 7) === bankMonth()); e.textContent = r && (r.length || c.known || c.from || c.until) ? M.ils(window.mnTotal(r, gone), true) : '—'; M.lost(e, r ? gone : 0, r ? M.span(c) : ''); });
   { const tog = document.querySelector('.bk-in-tog'), lst = document.getElementById('bk-in-list');
     if (tog && lst) tog.onclick = () => { const o = tog.getAttribute('aria-expanded') !== 'true'; tog.setAttribute('aria-expanded', String(o)); if (o) { window.mnMove.stop(lst); lst.hidden = false; dash.draw('bk_in_list'); window.mnMove.fold(lst, true); } else window.mnMove.fold(lst, false, () => { lst.hidden = true; }); }; }
   dash.draw('bk_in_list', (box) => {
@@ -156,12 +172,13 @@ dash.calc('invested_now', {
     if (d.status !== 'ok') { if (d.status === 'error') M.failed(box, $t('summary.yourCards')); return; }
     const m = bankMonth(), V = window.MN_VIEW, cards = {}, all = { n: 0, sum: 0 };
     for (const t of d.data) {
-      if (t.date.slice(0, 7) === m && t.category !== 'Investing') { all.n++; all.sum += t.amount; }
+      if (t.date.slice(0, 7) === m && t.category !== 'Investing' && !t.direct) { all.n++; all.sum += t.amount; }          // all cards: rent that left the bank is on none of them
       const c = window.mnCardOf(t); if (c.length !== 4) continue;
       const k = cards[c] || (cards[c] = { n: 0, sum: 0, last: '' });
       if (t.date > k.last) k.last = t.date;
       if (t.date.slice(0, 7) === m && t.category !== 'Investing') { k.n++; k.sum += t.amount; }
     }
+    for (const t of window.mnLost('spending')) { const c = window.mnCardOf(t); if (c.length === 4 && t.why !== 'bill') { const k = cards[c] || (cards[c] = { n: 0, sum: 0, last: '' }); if (t.date > k.last) k.last = t.date; } }          // a card whose purchases all wait for a rate is still a card
     /* one or two cards: as they were used. More: the owner's order */
     const known = window.ArnakAccounts.cards(window.ARNAK_ME, Object.fromEntries(Object.entries(cards).map(([c, k]) => [c, k.last]))).map((c) => c.id); for (const c of known) cards[c] = cards[c] || { n: 0, sum: 0, last: '' };
     const list = known.length > 2 ? known : known.sort((a, b) => (CARD_IMG[b] ? 1 : 0) - (CARD_IMG[a] ? 1 : 0) || cards[b].last.localeCompare(cards[a].last));
@@ -204,7 +221,7 @@ dash.calc('invested_now', {
       if (N <= 2) t = Math.max(0, Math.min(N - 1, t));
       const changed = wrapI(t) !== wrapI(active); active = t; const i = wrapI(t);
       const it = items[i]; els.forEach((e, j) => { e.b.setAttribute('aria-current', String(j === i)); e.b.tabIndex = j === i ? 0 : -1; });
-      nm.textContent = it.name; amt.textContent = d.data.length ? M.ils(it.k.sum) : '—'; M.lost(amt, window.mnLost('spending', (t) => t.date.slice(0, 7) === m && (!it.key || window.mnCardOf(t) === it.key)).length); sub.textContent = it.k.n + (it.k.n === 1 ? $t('summary.purchaseIn') : $t('summary.purchasesIn')) + H.monthName(m);
+      nm.textContent = it.name; const gone = window.mnLost('spending', (t) => t.date.slice(0, 7) === m && t.tab !== 'Bank' && (!it.key || window.mnCardOf(t) === it.key)); const S = M.spentOf(m); amt.textContent = d.data.length && !S.unspent && (it.k.n || !gone.length) ? M.ils(it.k.sum) : '—'; M.lost(amt, gone, it.key ? '' : S.words); sub.textContent = it.k.n + (it.k.n === 1 ? $t('summary.purchaseIn') : $t('summary.purchasesIn')) + H.monthName(m);
       count.textContent = (i + 1) + ' / ' + items.length; prev.disabled = N <= 2 && i === 0; next.disabled = N <= 2 && i === N - 1;
       if (!raf) raf = requestAnimationFrame(loop);
       if (changed) { V.card = it.key; otherBank(); }
@@ -221,19 +238,19 @@ dash.calc('invested_now', {
     go(active); paint();
   });
   dash.draw('bank_cats', (box) => {
-    const d = dash.data('transactions'); if (d.status === 'loading') return;
+    const d = dash.data('spent_rows'); if (d.status === 'loading') return;
     box.replaceChildren();
     if (d.status !== 'ok') { if (d.status === 'error') M.failed(box, $t('common.yourCategories')); return; }
     const m = bankMonth(), by = {};
     for (const t of d.data) if (t.date.slice(0, 7) === m && t.category !== 'Investing' && window.mnCardOk(t)) by[t.category || 'Other'] = (by[t.category || 'Other'] || 0) + t.amount;
     const all = Object.entries(by).sort((a, b) => b[1] - a[1]);
-    if (!all.length) { box.append(M.el('div', 'mn-empty', $t('summary.noPurchasesThisMonth'))); return; }
+    if (!all.length) { const gone = window.mnLost('spending', (t) => t.date.slice(0, 7) === m && window.mnCardOk(t)); box.append(M.el('div', 'mn-empty', gone.length ? M.lostWords(gone) : $t(M.spentOf(m).unspent && d.data.length ? 'common.noStatementYet' : 'summary.noPurchasesThisMonth'))); return; }
     const total = all.reduce((s, x) => s + x[1], 0), top = all[0][1];
     for (const [c, v] of all) {
       const b = M.el('button', 'bk-cat' + (window.MN_VIEW.bankCat === c ? ' on' : '')); b.type = 'button';
       b.setAttribute('aria-pressed', String(window.MN_VIEW.bankCat === c));
       const r = M.el('div', 'r'); const sw = M.el('span', 'sv-sw'); sw.style.background = CAT_COL[c] || M.catColor(c);
-      r.append(sw, M.el('span', null, HE_CAT[c] || c), M.el('span', 'n', M.ils(v)), M.el('small', 'n', Math.round((v / total) * 100) + '%'));
+      r.append(sw, M.el('span', null, HE_CAT[c] || c), M.el('span', 'n', M.ils(v)), M.el('small', 'n', M.part(v, total, top)));
       const trk = M.el('div', 'bk-trk'); const fill = M.el('b'); fill.style.width = Math.max(3, (v / top) * 100) + '%'; fill.style.background = CAT_COL[c] || M.catColor(c); trk.append(fill);
       b.append(r, trk);
       b.addEventListener('click', () => { window.MN_VIEW.bankCat = window.MN_VIEW.bankCat === c ? null : c; redrawBank(); });

@@ -5,7 +5,7 @@
   const skel = (e) => e.classList.remove('dash-skeleton');
   const num1 = (e, id, f, fmt) => { const d = dash.data(id); if (d.status === 'loading') return; skel(e); e.textContent = d.status === 'ok' && d.data[0] ? fmt(d.data[0][f]) : '—'; };
 
-  dash.draw('p_total', (e) => num1(e, 'pension_sum', 'total', (v) => { const r = dash.data('pension_rows'); return r.status === 'ok' && !r.data.length ? '—' : M.ils(v); }));          // no account is no data, not ₪0
+  dash.draw('p_total', (e) => { num1(e, 'pension_sum', 'total', (v) => { const r = dash.data('pension_rows'); return r.status === 'ok' && !r.data.length ? '—' : M.ils(v); }); const d = dash.data('pension_sum'), gone = d.status === 'ok' && d.data[0] && d.data[0].missing; M.lost(e, 0, gone ? $t('phone.partialMissing', { x: gone.join(', ') }) : ''); });          // no account is no data, not ₪0
   dash.draw('p_upd', (e) => num1(e, 'pension_sum', 'updated', (v) => (v ? M.dayHe(v) : '—')));
   dash.draw('ph_gain', (el) => {
     const d = dash.data('pension_history'); if (d.status !== 'ok' || !d.data.length) { el.textContent = '—'; return; }
@@ -62,7 +62,7 @@
       const c = M.el('section', 'mn-card');
       c.dataset.k = ['harel', 'menora', 'study'].includes(r.key) ? r.key : String(r.account || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 30) || 'fund'; for (let n = 2, k = c.dataset.k; [...box.children].some((x) => x.dataset.k === c.dataset.k); n++) c.dataset.k = k + '-' + n;
       const name = r.name;
-      const th = M.el('div', 'mn-th'); const nm = M.el('div'); nm.append(M.el('div', 'mn-t1', name), M.el('div', 'mn-t2', r.inactive ? $t('pension.inactiveNoContributions') : $t('pension.active')));
+      const th = M.el('div', 'mn-th'); const nm = M.el('div'); nm.append(M.el('div', 'mn-t1', name), M.el('div', 'mn-t2', r.own ? M.typeName(r.type) : r.inactive ? $t('pension.inactiveNoContributions') : $t('pension.active')));
       nm.title = name; th.append(M.brand(r.account), nm);
       c.append(th, M.el('div', 'mn-px n', M.ils(r.value)));
       const row = (k, v) => { const x = M.el('div', 'row'); x.append(M.el('span', null, k), M.el('b', 'n', v)); return x; };

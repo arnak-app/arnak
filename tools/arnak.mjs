@@ -62,16 +62,19 @@ export function region(o) {
   if (!zone) throw STOP(country + ' has more than one time zone. Which one? --timezone' + (many.length ? ', one of: ' + [...new Map([...many].sort((a, b) => BIG.includes(a) - BIG.includes(b)).map((t) => [clock(t), t])).values()].join(', ') : ' America/New_York')); try { new Intl.DateTimeFormat('en', { timeZone: zone }); } catch { throw STOP('Not a time zone: ' + zone); }
   return { language, currency, country, timeZone: zone };
 }
+/* the bank and the broker on the screens, until the owner names theirs. As in a copied Sheet (apps-script/app/Code.gs) */
+const NAMES = (language) => (language === 'he' ? ['הבנק שלי', 'הברוקר שלי'] : ['My bank', 'My broker']), OURS = "/* Arnak · this owner's settings.";
 function writeSettings(o) {
   const name = String(o.name || '').trim(); if (!name) throw STOP('What should the app call them? --name "Dana"'); const r = region(o);
   const without = String(o.without || '').split(',').map((x) => x.trim()).filter(Boolean), odd = without.filter((x) => !PAGES.includes(x)); if (odd.length) throw STOP('No page called ' + odd.join(', ') + '. Pages that can be left out: ' + PAGES.join(', '));
-  return `/* Arnak · this owner's settings. Only this folder (app/personal/) is theirs: an upgrade never changes it. Every other setting, with examples: ../personal.example/settings.js */
+  return `${OURS} Only this folder (app/personal/) is theirs: an upgrade never changes it. Every other setting, with examples: ../personal.example/settings.js */
 window.ARNAK_ME = {
   name: ${q(name)}, firstName: ${q(name.split(/\s+/)[0])}, nameEn: ${q(name.split(/\s+/)[0])}, email: ${q(o.email || '')}, photo: '',
   sheetId: 'YOUR_GOOGLE_SHEET_ID',
   region: { ${Object.entries(r).map(([k, v]) => `${k}: ${q(v)}`).join(', ')} },
   book: true,                    // accounts in several currencies, debts and file imports: docs/book.md${without.length ? `\n  removedPages: [${without.map(q).join(', ')}],` : ''}
-${r.country === 'IL' ? '' : `  bankName: ${q(o.bank || 'My bank')}, brokerName: ${q(o.broker || 'My broker')},          // names on the screens\n`}  cardOrder: [], cards: {}, alerts: [],
+  bankName: ${q(o.bank || NAMES(r.language)[0])}, brokerName: ${q(o.broker || NAMES(r.language)[1])},          // names on the screens
+  cardOrder: [], cards: {}, alerts: [],
   ai: { owner: "the owner's" },
 };
 `;
@@ -204,9 +207,14 @@ export function upgrade(folder) {
   /* the skill may be a working copy with somebody's own settings in it: they must not come along */
   const clean = fs.mkdtempSync(path.join(os.tmpdir(), 'arnak-release-')); try { fs.cpSync(path.join(ROOT, 'app'), path.join(clean, 'app'), { recursive: true, filter: (x) => !SKIP.test(path.relative(ROOT, x).replaceAll('\\', '/')) });
     if (JSON.stringify(prints(path.join(clean, 'app'))) === JSON.stringify(prints(O))) return { same: true, version: r.version };
-    fs.rmSync(path.join(folder, 'upgrade'), { recursive: true, force: true }); const R = stage(path.join(clean, 'app'), path.join(folder, 'app'), O, S), open = [...R.byHand.map(([n, w]) => `EDIT BY HAND ${n}: ${w}`), ...R.decide.filter(([n]) => !R.pages.includes(pageOf(n))).map(([n, w]) => `ASK THE OWNER ${n}: ${w}`)];
-    fs.writeFileSync(LIST(folder), JSON.stringify({ from: r.version, to: versionOf(S), release: prints(path.join(clean, 'app')), open, pages: R.pages }, null, 1) + '\n'); return { from: r.version, to: versionOf(S), kept: R.personal.length + R.added.length, merged: R.merged.map((x) => x[1]), open, pages: R.pages, pictures: R.pictures.length, inCode: R.inCode, gone: R.gone };
+    fs.rmSync(path.join(folder, 'upgrade'), { recursive: true, force: true }); const R = stage(path.join(clean, 'app'), path.join(folder, 'app'), O, S); const named = nameThem(folder, S), open = [...R.byHand.map(([n, w]) => `EDIT BY HAND ${n}: ${w}`), ...R.decide.filter(([n]) => !R.pages.includes(pageOf(n))).map(([n, w]) => `ASK THE OWNER ${n}: ${w}`)];
+    fs.writeFileSync(LIST(folder), JSON.stringify({ from: r.version, to: versionOf(S), release: prints(path.join(clean, 'app')), open, pages: R.pages }, null, 1) + '\n'); return { named, from: r.version, to: versionOf(S), kept: R.personal.length + R.added.length, merged: R.merged.map((x) => x[1]), open, pages: R.pages, pictures: R.pictures.length, inCode: R.inCode, gone: R.gone };
   } finally { fs.rmSync(clean, { recursive: true, force: true }); }
+}
+/* settings that new() wrote for an owner in Israel had no names of a bank and a broker until 2026.12.9, and the screens showed the example owner's. An Arnak made in another way keeps what it shows */
+function nameThem(folder, S) {
+  const f = path.join(S, 'personal', 'settings.js'); if (!fs.existsSync(f) || !fs.readFileSync(f, 'utf8').startsWith(OURS)) return; const me = settings(path.join(folder, 'upgrade')), k = ['bankName', 'brokerName'], l = NAMES((me.region || {}).language), add = k.map((n, i) => (me[n] ? '' : `window.ARNAK_ME.${n} = ${q(l[i])};`)).filter(Boolean);
+  if (add.length) fs.appendFileSync(f, '\n/* names on the screens */\n' + add.join(' ') + '\n'); return add.length > 0;
 }
 /* the owner's answer about pages they had taken out of the code: without = still unwanted, keep = welcome back. Written in the prepared copy only */
 export function pages(folder, { without = '', keep = '' }) {
@@ -269,7 +277,7 @@ export function run(argv) {
     if (o.back) { const b = back(folder); return say('Back on version ' + b.version + '. The page itself changes only with its next update.'); }
     if (o.without || o.keep) { const l = pages(folder, o); return say(l.length ? 'Noted. Still to ask: ' + l.join(', ') : 'Noted in the prepared copy.'); }
     if (o.apply) { const b = apply(folder, o); return say('Now version ' + b.version + '. The one before is in ' + b.backup + '. The page itself changes only with its next update: google FOLDER, or inside Claude page FOLDER'); }
-    const u = upgrade(folder); if (u.same) return say('Already this version: ' + u.version); say(`Prepared in upgrade/app: ${u.from} to ${u.to}. Nothing of theirs has changed yet.\n  their own files kept: ${u.kept}\n  their edits carried over: ${u.merged.join(', ') || 'none'}`); if (u.pictures) say('  their logos, pictures and fonts, moved from the code to app/personal: ' + u.pictures); if (u.inCode.length) say('  still inside a stock file, better in personal/pictures.js: ' + u.inCode.join(', ')); u.pages.forEach((p) => say(`  ASK THE OWNER they had taken out the page ${p}. Still unwanted? upgrade FOLDER --without ${p}. Welcome back? --keep ${p}`)); u.open.forEach((x) => say('  ' + x)); if (u.open.length || u.pages.length) process.exitCode = 2; return say('After testing and their yes: upgrade FOLDER --apply' + (u.open.length ? ' --resolved' : ''));
+    const u = upgrade(folder); if (u.same) return say('Already this version: ' + u.version); say(`Prepared in upgrade/app: ${u.from} to ${u.to}. Nothing of theirs has changed yet.\n  their own files kept: ${u.kept}\n  their edits carried over: ${u.merged.join(', ') || 'none'}`); if (u.named) say('  added to app/personal/settings.js: names for the bank and the broker on the screens (bankName, brokerName). Until now they showed the example owner\'s. Ask the owner how theirs are called'); if (u.pictures) say('  their logos, pictures and fonts, moved from the code to app/personal: ' + u.pictures); if (u.inCode.length) say('  still inside a stock file, better in personal/pictures.js: ' + u.inCode.join(', ')); u.pages.forEach((p) => say(`  ASK THE OWNER they had taken out the page ${p}. Still unwanted? upgrade FOLDER --without ${p}. Welcome back? --keep ${p}`)); u.open.forEach((x) => say('  ' + x)); if (u.open.length || u.pages.length) process.exitCode = 2; return say('After testing and their yes: upgrade FOLDER --apply' + (u.open.length ? ' --resolved' : ''));
   }
   throw STOP('No command ' + cmd + '\n' + HELP);
 }

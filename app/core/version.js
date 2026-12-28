@@ -1,5 +1,6 @@
 /* the app's version and what changed, newest first. One entry per release */
-window.ARNAK_VERSION = { v: '2026.12.8', log: [
+window.ARNAK_VERSION = { v: '2026.12.9', log: [
+  { d: '2026-12-28', v: '2026.12.9', t: [$t('news.figuresChange'), $t('news.ratesInOnePlace'), $t('news.openBillsOnSummary'), $t('news.choicesKept')] },
   { d: '2026-12-24', v: '2026.12.8', t: [$t('news.aiAddsYourData'), $t('news.exploreScreens'), $t('news.moneyAssistant')] },
   { d: '2026-12-24', v: '2026.12.7', t: [$t('news.alertsSayNotConnected'), $t('news.onlyWhatYouHave'), $t('news.watchlistWithoutAGap')] },
   { d: '2026-12-24', v: '2026.12.6', t: [$t('news.importBankCardBroker'), $t('news.investmentsAllAccounts'), $t('news.monthWithoutIncome'), $t('news.runsInYourSheet'), $t('news.makeItYours')] },

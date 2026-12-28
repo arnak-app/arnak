@@ -45,6 +45,7 @@ def run(ids, base, start, stop):
             elif t == 'transfer_in': f += q * on(d, s) * rate(cur_of[s], base, d); won -= q * on(d, s) * rate(cur_of[s], base, d)
             else: won += amt * k
             if t in INC and counting: out[INC[t]] += amt * k
+            if t not in ('fee', 'tax') and counting: out['fees'] -= abs(num(r['fee'])) * k; out['taxes'] -= abs(num(r.get('tax'))) * k          # written beside a trade or a dividend, and already in its amount
         for s, q in qty.items(): won += q * on(d, s) * rate(cur_of[s], base, d)
         v = sum(q * on(d, s) * rate(cur_of[s], base, d) for s, q in qty.items()) + sum(m * rate(c, base, d) for c, m in cash.items())
         if counting:

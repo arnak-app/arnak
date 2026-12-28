@@ -11,7 +11,7 @@
 
   /* everything that needs a history, with what is there. from, to: the days it is needed for: from the first movement until it was sold, or today */
   function needs() {
-    const V = window.mnBookView && window.mnBookView(T.currency); if (!V) return []; const today = V.day, out = [], by = new Map(), left = {}, splits = {}, ids = new Set(V.listed.filter((a) => a.detail === 'movements').map((a) => a.id)), held = new Map(window.ArnakPrices.list().map((o) => [o.symbol, o])), sec = new Map(V.securities.map((s) => [s.symbol, s]));
+    const V = window.mnBookView && window.mnBookView(T.currency); if (!V) return rates([]); const today = V.day, out = [], by = new Map(), left = {}, splits = {}, ids = new Set(V.listed.filter((a) => a.detail === 'movements').map((a) => a.id)), held = new Map(window.ArnakPrices.list().map((o) => [o.symbol, o])), sec = new Map(V.securities.map((s) => [s.symbol, s]));
     for (const r of [...V.moves].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0))) {
       if (!r.symbol || !r.quantity || !ids.has(r.account)) continue; const o = by.get(r.symbol) || { symbol: r.symbol, from: r.date, to: '', trades: [], cur: r.currency }, k = r.account + '|' + r.symbol, n = left[k] || 0; if (r.type === 'split' && n > 1e-6 && !(splits[r.symbol] ??= new Map()).has(r.date)) splits[r.symbol].set(r.date, (n + r.quantity) / n);
       left[k] = n + r.quantity; o.to = r.date; if (/^(buy|sell|reinvest)$/.test(r.type) && r.price > 0) o.trades.push({ row: r.row, date: r.date, price: r.price, currency: r.currency }); by.set(r.symbol, o);
@@ -20,13 +20,19 @@
       const h = held.get(o.symbol), s = sec.get(o.symbol) || {}, currency = (h && h.currency) || s.currency || o.cur; if (o.from < first) first = o.from; const to = h ? today : o.to;
       out.push({ kind: 'security', symbol: o.symbol, name: s.name || o.symbol, currency, from: o.from, to, trades: o.trades.filter((t) => t.currency === currency), splits: [...(splits[o.symbol] || [])], google: guesses({ google: s.google, ticker: s.ticker || o.symbol.split('@')[0], exchange: s.exchange, currency, same: window.ArnakFunds.SAME[(s.ticker || o.symbol.split('@')[0]).toUpperCase() + '|' + currency] }) });
     }
-    if (!by.size) return []; const P = window.ArnakPortfolio, w = window.ArnakSettings.get('inv.funds'), funds = P ? P.fundList() : [];
+    if (!by.size) return rates([]); const P = window.ArnakPortfolio, w = window.ArnakSettings.get('inv.funds'), funds = P ? P.fundList() : [];
     for (const f of w ? funds.filter((x) => w.includes(x.symbol)) : funds.slice(0, 1)) if (!by.has(f.symbol)) out.push({ kind: 'fund', symbol: f.symbol, name: f.name, currency: f.currency || '', from: before(first, 7), to: today, trades: [], splits: [], google: f.google ? [f.google] : guesses({ ticker: f.symbol, currency: f.currency }) });
-    const need = new Set([...out.map((o) => o.currency), ...V.listed.filter((a) => ids.has(a.id)).map((a) => a.currency)]), home = T.currency, asked = new Set(); need.delete(home); need.delete('');
-    /* every missing currency is asked against the dollar, and the home currency too: two currencies meet through it (core/money.js). Google's other pairs are worse: euros to shekels stood 5% too low from 17 August to 30 September 2025. The usual way round first */
-    const rate = (a, ready, google) => out.push({ kind: 'rate', symbol: a, name: a, currency: '', from: first, to: today, trades: [], splits: [], google, ready });
-    for (const c of need) { if (V.rateOn(c, first) != null && V.rateOn(c, today) != null) { rate(c + '/' + home, true, []); continue; } for (const x of [c, home]) if (x !== 'USD' && !asked.has(x)) { asked.add(x); const l = [x + 'USD', 'USD' + x]; if (!/^(EUR|GBP|AUD|NZD)$/.test(x)) l.reverse(); rate(l[0].slice(0, 3) + '/' + l[0].slice(3), false, l.map((p) => 'CURRENCY:' + p)); } }
-    return out.map((o) => { if (o.kind === 'rate') return { ...o, state: o.ready ? 'all' : 'none' }; const s = V.prices[o.symbol] || []; const cover = C.cover(s, o.from, o.to); return { ...o, state: cover.state, cover }; });
+    const need = [...new Set([...out.map((o) => o.currency), ...V.listed.filter((a) => ids.has(a.id)).map((a) => a.currency)])].filter((c) => c && c !== T.currency).map((c) => ({ currency: c, days: [first, today] }));
+    return [...out.map((o) => { const cover = C.cover(V.prices[o.symbol] || [], o.from, o.to); return { ...o, state: cover.state, cover }; }), ...rates(need, (a, b, d) => { const x = V.rateOn(a, d), y = V.rateOn(b, d); return x != null && y != null; })];
+  }
+  /* the exchange rates: of what was bought (list), and of every other account, card and debt in another currency (mnForeign). A person without a single security needs them too */
+  function rates(list, seen) {
+    const others = window.mnForeign ? window.mnForeign() : [], known = others.known || seen, home = T.currency, today = window.$today(), by = new Map(), ask = new Map(), out = []; for (const x of [...list, ...others]) by.set(x.currency, new Set([...(by.get(x.currency) || []), ...x.days]));
+    /* every missing currency is asked against the dollar, and the home currency too: two currencies meet through it (core/money.js). Google's other pairs are worse: euros to shekels stood 5% too low from 17 August to 30 September 2025. What is there already for those days isn't asked again */
+    for (const [c, days] of by) { const miss = [...days].filter((d) => !known(c, home, d)); if (!miss.length) out.push({ symbol: c + '/' + home, google: [], state: 'all' }); /* a dollar rate that itself goes by way of a third currency can't be used for a further step, so that one is asked too */ for (const x of [c, home]) if (x !== 'USD') for (const d of miss) { const r = known(x, 'USD', d); if (!r || r.via) ask.set(x, (ask.get(x) || new Set()).add(d)); } }
+    /* the usual way round first. All from the earliest day, because the dollar serves several currencies */
+    const first = [...by.values()].reduce((m, s) => [...s].reduce((a, d) => (d < a ? d : a), m), today); for (const [x, days] of ask) { const l = [x + 'USD', 'USD' + x]; if (!/^(EUR|GBP|AUD|NZD)$/.test(x)) l.reverse(); out.push({ symbol: l[0].slice(0, 3) + '/' + l[0].slice(3), google: l.map((p) => 'CURRENCY:' + p), state: 'none', days: [...days] }); }
+    return out.map((o) => ({ kind: 'rate', name: o.symbol, currency: '', from: first, to: today, trades: [], splits: [], ...o }));
   }
   /* what to ask Google, best first. Every answer is held against the currency and the prices paid, so a wrong one is refused */
   const PLACE = { LSE: ['LON:'], TASE: ['TLV:'], XETRA: ['ETR:', 'AMS:', ''], PARIS: ['EPA:'], AMSTERDAM: ['AMS:'], MADRID: ['BME:'], MILAN: ['BIT:', 'AMS:', ''], SWISS: ['SWX:'], TORONTO: ['TSE:'], HONGKONG: ['HKG:'], ASX: ['ASX:'], TOKYO: ['TYO:'], US: ['', 'NYSEARCA:', 'NASDAQ:', 'NYSE:'] }, MONEY = { GBP: ['LON:'], ILS: ['TLV:'], USD: ['', 'LON:'], EUR: ['', 'ETR:', 'AMS:', 'EPA:'], CAD: ['TSE:'], CHF: ['SWX:'], AUD: ['ASX:'], HKD: ['HKG:'] };
@@ -41,7 +47,7 @@
   const cell = (o, g, k, ask) => { const q = '"' + g + '"', f = (n) => `SUBSTITUTE(IFERROR(GOOGLEFINANCE(${q};"${n}");"");"'";"")`, c = k === 1 ? 'Col2' : 'Col2/' + k; return `=QUERY(GOOGLEFINANCE(${q};"price";${date(before(o.from, 10))};TODAY();"DAILY");"select Col1, ${c} label Col1 'Date', ${c} '${ask ? '?' + o.symbol : title(o, g)}${ask ? `|"&${f('currency')}&"|"&${f('name')}&"` : ''}' format Col1 'yyyy-mm-dd'";1)`; };
   const get = async (range, tab) => { try { return await A.read(range); } catch (e) { throw e.code === 'no_tab' ? problem('tab', { tab }) : problem('read'); } };
   /* writes only into the given columns of row 1. The cells before them are skipped (null), which also lets Google add columns to a narrow tab */
-  async function put(tab, cells) { if (!cells.length) return; const last = Math.max(...cells.map(([c]) => c)) + 1, line = Array(last + 1).fill(null); for (const [c, v] of cells) { line[c] = v; if (v) line[c + 1] = ''; } try { await A.write(`${tab}!A1:${letter(last)}1`, [line]); } catch (e) { throw problem(e.code === 'permission' ? 'permission' : 'write'); } }
+  async function put(tab, cells) { if (!cells.length) return; const last = Math.max(...cells.map(([c]) => c)) + 1, line = Array(last + 1).fill(null); for (const [c, v] of cells) { line[c] = v; line[c + 1] = ''; /* both cells of each, so that everything goes out in one piece: a window closed right after Cancel leaves no question behind */ } try { await A.write(`${tab}!A1:${letter(last)}1`, [line]); } catch (e) { throw problem(e.code === 'permission' ? 'permission' : 'write'); } }
   let run = 0;
   async function start() {
     if (S.phase === 'busy') return; if (S.phase === 'review') await cancel(); const me = ++run, items = needs().filter((o) => o.state === 'none' && NAME.test(o.symbol)); Object.assign(S, { phase: 'busy', items, done: 0, error: null });
@@ -62,10 +68,12 @@
       }
     }
   }
-  const rank = (g) => (g.ok ? 9 - (g.odd || 0) / 1e5 : ({ unknown: 0, currency: 1, other: 2, unit: 3, split: 4 }[g.why] || 0));
+  const rank = (g) => (g.ok ? 9 - (g.odd || 0) / 1e5 : ({ unknown: 0, days: 1, currency: 1, other: 2, unit: 3, split: 4 }[g.why] || 0));
   function weigh(o, head, block) {
     const google = o.google[o.try], [, cur = '', name = ''] = head.split('|'), said = cur || FUNDS[google.split(':')[0]] || '', rate = o.kind === 'rate'; if (!rate && (!said || (o.currency && M.code(said) !== o.currency))) { o.got = { why: 'currency', google, name, said: said || '?' }; return; }
     const k = rate ? 1 : Math.round(1 / M.major(1, said)), heads = [['Date', 'X'], ...block.slice(1)], jumps = {}, raw = (B.prices(heads, read(), { securities: [], activity: [], positions: [], issues: [], odd: jumps }).X || []).map(([d, p]) => [d, p / k]), rateOdd = rate ? B.steady(raw) : null, series = rateOdd ? rateOdd.rows : raw, odd = (jumps.X || 0) + (rateOdd ? rateOdd.odd.length : 0); if (!series.length) { o.got = { why: 'unknown', google }; return; }
+    /* rates that don't help with a single day that is missing: another column would change nothing */
+    if (rate && !o.days.some((d) => series.some(([x]) => x <= d && x >= before(d, 7)))) { o.got = { why: 'days', google }; return; }
     const c = C.check(series, o.trades, o.splits), got = { google, name: rate ? pair(google) : name, k, odd, shaky: rate && odd > 2, currency: M.code(said), check: c, cover: C.cover(series, o.from, o.to), last: series[series.length - 1] }; o.got = c.fit === 'bad' ? { ...got, why: c.why } : { ...got, ok: true };
   }
   async function clear(items) { for (const tab of ['Prices', 'Rates']) await put(tab, items.filter((o) => o.col != null && TAB[o.kind] === tab).map((o) => [o.col, ''])); for (const o of items) o.col = null; }

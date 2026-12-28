@@ -1,6 +1,6 @@
 # Roadmap
 
-**Now: 2026.12.8, the second public release, is out.** Faults, reliability and clearer steps come before new features.
+**Now: 2026.12.9.** Faults, reliability and clearer steps come before new features.
 
 ## In the first public release
 - A ready-made Google Sheet to copy, in seven steps, alone or guided by your own AI.
@@ -11,8 +11,8 @@
 - Optional, off until switched on: asking an AI about the figures.
 
 ## Not done yet
-- Someone who has never used Arnak installs it.
-- An AI that has never seen Arnak guides a whole setup from the address alone, and another makes one change.
+- More people who have never used Arnak install it. One has so far.
+- An AI other than Claude guides a whole setup, and one that has never seen Arnak makes a change.
 - A real file from a bank, a card company or a broker is checked.
 - A review of the security by someone who didn't build it.
 
@@ -35,3 +35,4 @@
 | 2026.12.6 (2026-12-24) | importing bank, card and broker files, investments in many accounts and currencies, running in the owner's own Google Sheet, a first setup, own pages | `../CHANGELOG.md` |
 | 2026.12.7 (2026-12-24) | a new copy shows only what it has: alerts, data lines and the map | `../CHANGELOG.md` |
 | 2026.12.8 (2026-12-24) | the owner's AI adds the documents, the Explore page, the profile in Settings, the money assistant's own page, Hebrew setup steps | `../CHANGELOG.md` |
+| 2026.12.9 (2026-12-28) | 51 faults of the public version fixed, exchange rates in one place, clearer setup | `../CHANGELOG.md` |

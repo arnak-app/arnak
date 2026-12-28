@@ -8,7 +8,8 @@
     "income": 0,
     "expense": 0,
     "saving": null,
-    "known": false
+    "known": false,
+    "unspent": true
    },
    {
     "month": "2026-02",
@@ -16,7 +17,8 @@
     "income": 0,
     "expense": 0,
     "saving": null,
-    "known": false
+    "known": false,
+    "unspent": true
    },
    {
     "month": "2026-03",
@@ -24,7 +26,8 @@
     "income": 0,
     "expense": 0,
     "saving": null,
-    "known": false
+    "known": false,
+    "unspent": true
    },
    {
     "month": "2026-04",
@@ -32,7 +35,8 @@
     "income": 0,
     "expense": 0,
     "saving": null,
-    "known": false
+    "known": false,
+    "unspent": true
    },
    {
     "month": "2026-05",
@@ -40,7 +44,8 @@
     "income": 0,
     "expense": 0,
     "saving": null,
-    "known": false
+    "known": false,
+    "unspent": true
    },
    {
     "month": "2026-06",
@@ -48,7 +53,8 @@
     "income": 0,
     "expense": 0,
     "saving": null,
-    "known": false
+    "known": false,
+    "unspent": true
    },
    {
     "month": "2026-07",
@@ -56,7 +62,8 @@
     "income": 0,
     "expense": 0,
     "saving": null,
-    "known": false
+    "known": false,
+    "unspent": true
    },
    {
     "month": "2026-08",
@@ -64,7 +71,8 @@
     "income": 0,
     "expense": 0,
     "saving": null,
-    "known": false
+    "known": false,
+    "unspent": true
    },
    {
     "month": "2026-09",
@@ -72,7 +80,8 @@
     "income": 0,
     "expense": 0,
     "saving": null,
-    "known": false
+    "known": false,
+    "unspent": true
    },
    {
     "month": "2026-10",
@@ -80,7 +89,8 @@
     "income": 0,
     "expense": 0,
     "saving": null,
-    "known": false
+    "known": false,
+    "unspent": true
    },
    {
     "month": "2026-11",
@@ -88,7 +98,8 @@
     "income": 0,
     "expense": 0,
     "saving": null,
-    "known": false
+    "known": false,
+    "unspent": true
    },
    {
     "month": "2026-12",
@@ -96,7 +107,8 @@
     "income": 0,
     "expense": 0,
     "saving": null,
-    "known": false
+    "known": false,
+    "unspent": true
    }
   ]
  },
@@ -116,7 +128,7 @@
   "data": [
    {
     "month": "2026-12",
-    "spent": 0,
+    "spent": null,
     "prev": 0,
     "change": null
    }
@@ -154,11 +166,19 @@
   "status": "ok",
   "data": []
  },
+ "due": {
+  "status": "ok",
+  "data": []
+ },
  "recent": {
   "status": "ok",
   "data": []
  },
  "bank_now": {
+  "status": "ok",
+  "data": []
+ },
+ "bank_head": {
   "status": "ok",
   "data": []
  },
@@ -260,6 +280,10 @@
    }
   ]
  },
+ "spent_rows": {
+  "status": "ok",
+  "data": []
+ },
  "year_cats": {
   "status": "ok",
   "data": []
@@ -271,8 +295,8 @@
     "total": 0,
     "travel": 0,
     "hobbies": 0,
-    "travel_share": 0,
-    "avg_everyday": 0
+    "travel_share": null,
+    "avg_everyday": null
    }
   ]
  },

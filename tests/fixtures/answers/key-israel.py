@@ -13,7 +13,7 @@ def out(d, what, amount, counts=True):
 months = ['2026-%02d' % m for m in range(1, 13)]
 for i, m in enumerate(months):
     inc.append([m + '-01', 'סטודיו ארז', 14200.0, 'משכורת']); bank.append([m + '-01', 'משכורת סטודיו ארז', 14200.0, 'In'])
-    out(m + '-02', 'שכר דירה', 5200.0 if i < 8 else 5450.0); out(m + '-10', 'חיוב כרטיס אשראי', 2500.0, False)
+    out(m + '-02', 'שכר דירה', 5200.0 if i < 8 else 5450.0); out(m + '-10', 'חיוב כרטיס אשראי', 900.0, False)          # never more than what the card bought: a bill above it means that purchases are missing
     if m != '2026-12': out(m + '-15', 'העברה לתיק השקעות', 1000.0, False)
     buy(m + '-03', 'נטפליקס', 'מנוי', 54.9 if i < 10 else 69.9, 'מנויים'); buy(m + '-05', 'ספוטיפיי', 'מנוי', 19.9, 'מנויים'); buy(m + '-07', 'שופרסל', 'מצרכים', 812.35 + 11 * i, 'אוכל'); buy(m + '-12', 'סלקום', 'טלפון', 49.9, 'חשבונות')
 buy('2026-03-09', 'אפליקציית גיבוי', 'מנוי שנתי', 120.0, 'מנויים')

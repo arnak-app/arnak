@@ -30,13 +30,19 @@ function json_(v) { return JSON.stringify(v).replace(/</g, '\\u003c'); }
 function doGet() {
   try { own_(); } catch (e) { return HtmlService.createHtmlOutput('<p style="font:16px sans-serif">This Arnak is private.</p>'); }
   var p = PropertiesService.getScriptProperties().getProperties(), t = kept_(p, 'open'), b = null; try { b = t && JSON.parse(unzip_(t)); } catch (e) { /* made again below */ }
-  if (!b) { b = packet_(SpreadsheetApp.getActive()); if (!b) return page_(FIRST.replace('__URL__', json_(url_()))); }
-  var boot = { version: b.version, previous: b.previous, sha: b.sha, groups: b.groups, setup: b.setup, used: b.used, settings: b.settings, decimal: b.decimal, prefs: b.prefs, url: b.url, last: b.settings ? kept_(p, 'last') : '', ask: !!b.ask };
+  if (!b) { b = packet_(SpreadsheetApp.getActive()); if (!b) return page_(FIRST.replace('__URL__', json_(address_(p)))); }
+  var boot = { version: b.version, previous: b.previous, sha: b.sha, groups: b.groups, setup: b.setup, used: b.used, settings: b.settings, decimal: b.decimal, prefs: b.prefs, url: address_(p) || b.url, last: b.settings ? kept_(p, 'last') : '', ask: !!b.ask };
   return page_('<!DOCTYPE html><html lang="en"><head><style>' + b.shell + '</style></head><body><div id="wait" role="status" aria-label="Opening Arnak"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><i class="d"></i><i class="n"></i></div><script>window.__BOOT=' + json_(boot) + ';</scr' + 'ipt>' + app_(b) + '<script>' + b.loader + '</scr' + 'ipt></body></html>');
 }
 /* the app's own files come with the page when this script has them at hand: an iPhone that opens the page from its icon doesn't keep them, and asking for them afterwards costs a second and a half. Not during the setup, which should appear first */
 function app_(b) { var x = b.settings ? fast_(b.version) || filed_(b.version) : ''; return x ? '<script>window.__APP=' + json_(x) + ';</scr' + 'ipt>' : ''; }
 function url_() { try { return ScriptApp.getService().getUrl() || ''; } catch (e) { return ''; } }
+/* the owner's address. Google tells it rightly only to the page itself: asked from the Sheet's menu it gave another address, which opens nothing (seen on 28 December 2026). So the page keeps it here at each opening, and the menu shows only that one */
+var MENU = false;
+function address_(kept) {
+  var was = '', now = MENU ? '' : url_(); try { was = (kept || PropertiesService.getScriptProperties().getProperties()).address || ''; } catch (e) { /* asked again at the next opening */ }
+  if (/\/exec$/.test(now) && now !== was) { try { PropertiesService.getScriptProperties().setProperty('address', now); } catch (e) { /* shown, not kept */ } } return now || was;
+}
 /* how this Sheet writes amounts, 1,234.50 or 1.234,50: from the example in the tab Arnak */
 function decimal_(ss) { var s = ss.getSheetByName('Arnak'), m = s && /1\D?234([.,])5/.exec(s.getRange(4, 2).getDisplayValue()); return m ? m[1] : '.'; }
 
@@ -50,15 +56,30 @@ function apiRead(ranges, withPrefs, keep) {
 }
 function apiWrite(range, values) {
   own_(); if (!MAY_WRITE.some(function (re) { return re.test(range); })) throw new Error('not allowed: ' + String(range).slice(0, 40)); drop_('last');
-  return locked_(function (ss) { var p = split_(range), s = tab_(ss, p.tab); s.getRange(p.a1).setValues(values); return true; });
+  return locked_(function (ss) { var p = split_(range); put2_(tab_(ss, p.tab), p.a1, values); return true; });
+}
+/* null leaves a cell as it is, like in Google's own interface, which the page is written for. setValues would empty it: on 28 December 2026 that took the headings of Prices and Rates. So only the other cells are written, in blocks. Missing rows and columns are added */
+function put2_(s, a1, values) {
+  var m = /^([A-Z]+)(\d+)(?::([A-Z]+)(\d+))?$/.exec(a1), num = function (t) { return t.split('').reduce(function (n, x) { return n * 26 + x.charCodeAt(0) - 64; }, 0); }, c = num(m[1]), r = +m[2], h = values.length, w = values.reduce(function (n, x) { return Math.max(n, x.length); }, 0);
+  if (h > (m[4] ? +m[4] - r : 0) + 1 || w > (m[3] ? num(m[3]) - c : 0) + 1) throw new Error('more values than cells');
+  var wide = s.getMaxColumns(), cols = c + w - 1 - wide, rows = r + h - 1 - s.getMaxRows(); if (rows > 0) s.insertRowsAfter(s.getMaxRows(), rows);
+  if (cols > 0) s.insertColumnsAfter(wide, cols);
+  /* a new column takes over the look of the one before it, and dates would then show as 45649.99 and not be read (clearFormat doesn't help, seen on 28 December 2026).
+     So a history of prices or rates gets its look here: the day, and the number beside it */
+  if (r === 1 && /^(Prices|Rates)$/.test(s.getName())) values[0].forEach(function (x, i) { if (/^(Date$|=QUERY\(GOOGLEFINANCE)/.test(x)) { s.getRange(1, c + i, s.getMaxRows(), 1).setNumberFormat('yyyy-mm-dd'); if (i + 1 < w) s.getRange(1, c + i + 1, s.getMaxRows(), 1).setNumberFormat('General'); } });
+  var kept = values.map(function (x) { var t = ''; for (var i = 0; i < w; i++) t += x[i] == null ? '-' : 'x'; return t; });
+  for (var i = 0, j; i < h; i = j) {
+    for (j = i + 1; j < h && kept[j] === kept[i];) j++;
+    for (var re = /x+/g, k; (k = re.exec(kept[i]));) s.getRange(r + i, c + k.index, j - i, k[0].length).setValues(values.slice(i, j).map(function (x) { return x.slice(k.index, k.index + k[0].length); }));
+  }
 }
 /* rows below the last one, for an import. Read as typed, like a person's own typing */
 function apiAppend(range, values) {
   own_(); if (!MAY_ADD.test(range)) throw new Error('not allowed: ' + String(range).slice(0, 40)); drop_('last');
   return locked_(function (ss) { var s = tab_(ss, split_(range).tab), r = s.getLastRow() + 1, more = r + values.length - 1 - s.getMaxRows(); if (more > 0) s.insertRowsAfter(s.getMaxRows(), more); s.getRange(r, 1, values.length, values[0].length).setValues(values); return true; });
 }
-/* one or more choices: merged into what is stored, so two devices don't undo each other. all: the whole set */
-function apiPrefs(patch, all) { own_(); return locked_(function (ss) { var next = all ? patch : merge_(data_(ss).prefs || {}, patch); put_(ss, 'prefs', next); packet_(ss); return next; }); }
+/* one or more choices: merged into what is stored, so two devices don't undo each other. all: the whole set. was: what the page thinks is stored for some of them. If another device was earlier, nothing is saved and the page hears what is there now */
+function apiPrefs(patch, all, was) { own_(); return locked_(function (ss) { var now = data_(ss).prefs || {}; if (was && Object.keys(was).some(function (k) { return flat_(now[k]) !== flat_(JSON.parse(was[k])); })) return { behind: true, prefs: now }; var next = all ? patch : merge_(now, patch); put_(ss, 'prefs', next); packet_(ss); return next; }); }
 /* the app's own files, still packed: the page unpacks them. Kept for a few hours in Google's fast memory, because reading them from the Sheet takes longer. plain: for a browser that can't unpack. fresh: from the Sheet, after a damaged one */
 function apiCode(version, plain, fresh) {
   own_(); var b64 = fresh ? '' : fast_(version) || filed_(version);
@@ -260,6 +281,8 @@ function tab_(ss, name) { var s = ss.getSheetByName(name); if (!s) throw new Err
 function hidden_(ss, name) { var s = ss.insertSheet(name, ss.getSheets().length); s.hideSheet(); return s; }
 function wide_(s, n) { if (n > s.getMaxColumns()) s.insertColumnsAfter(s.getMaxColumns(), n - s.getMaxColumns()); }
 function plain_(v) { return !!v && typeof v === 'object' && !Array.isArray(v); }
+/* the same choices give the same text, whatever order their names came in */
+function flat_(v) { return Array.isArray(v) ? '[' + v.map(flat_).join() + ']' : plain_(v) ? '{' + Object.keys(v).sort().map(function (k) { return JSON.stringify(k) + ':' + flat_(v[k]); }).join() + '}' : JSON.stringify(v === undefined ? null : v); }
 function merge_(a, b) { var o = {}; if (plain_(a)) Object.keys(a).forEach(function (k) { o[k] = a[k]; }); Object.keys(b).forEach(function (k) { o[k] = plain_(b[k]) ? merge_(o[k], b[k]) : b[k]; }); return o; }
 function split_(range) { var m = /^(?:'((?:[^']|'')+)'|([^'!]+))!(.+)$/.exec(range); if (!m) throw new Error('bad range'); return { tab: (m[1] || m[2]).replace(/''/g, "'"), a1: m[3] }; }
 function col_(s) { var n = 0; for (var i = 0; i < s.length; i++) n = n * 26 + s.charCodeAt(i) - 64; return n; }
@@ -305,7 +328,7 @@ function last_(ranges, values) { try { if (values.some(function (v) { return v.e
 /* what doGet needs from the Sheet, kept when it isn't the same as before. null: no app in this Sheet yet */
 function packet_(ss) {
   var d = data_(ss), b = d.boot, was = ''; if (!b) { drop_('open'); return null; } if (!d.decimal) { d.decimal = decimal_(ss); put_(ss, 'decimal', d.decimal); }
-  var x = { version: b.version, previous: b.previous || '', sha: b.sha, groups: b.groups, setup: d.settings ? '' : b.setup || '', used: !d.settings && used_(ss), settings: d.settings || '', decimal: d.decimal, prefs: d.prefs || null, ask: !!d.ask, url: url_(), shell: b.shell, loader: b.loader };
+  var x = { version: b.version, previous: b.previous || '', sha: b.sha, groups: b.groups, setup: d.settings ? '' : b.setup || '', used: !d.settings && used_(ss), settings: d.settings || '', decimal: d.decimal, prefs: d.prefs || null, ask: !!d.ask, url: address_(), shell: b.shell, loader: b.loader };
   try { was = unzip_(kept_(PropertiesService.getScriptProperties().getProperties(), 'open')); } catch (e) { /* nothing kept yet */ } if (was !== JSON.stringify(x)) { try { keep_('open', x); } catch (e) { drop_('open'); } } return x;
 }
 
@@ -339,8 +362,12 @@ function index_make_(ss, rows) {
 }
 
 /* ---------- the menu in the Sheet ---------- */
-function menuOpen() { var u = url_(), he = hebrew_(); SpreadsheetApp.getUi().alert(u ? (he ? 'הכתובת הפרטית שלך:' : 'Your private address:') + '\n\n' + u : he ? 'הארנק עוד לא פורסם. פותחים את "תוספים", בוחרים Apps Script, ושם: לפריסה, פריסה חדשה, אפליקציית אינטרנט, רק לי.' : 'Not online yet: Extensions → Apps Script → Deploy → New deployment → Web app → Only myself.'); }
-function menuBack() { var ui = SpreadsheetApp.getUi(), he = hebrew_(); if (ui.alert(he ? 'לחזור לגרסה הקודמת? הנתונים והבחירות שלך יישארו כמו שהם.' : 'Go back to the previous version? Your data and choices stay as they are.', ui.ButtonSet.OK_CANCEL) !== ui.Button.OK) return; try { ui.alert((he ? 'הגרסה עכשיו: ' : 'Now on version ') + apiBack().version); } catch (e) { ui.alert(e.message); } }
+function menuOpen() {
+  MENU = true; var he = hebrew_(), u = address_(), find = he ? 'פותחים את "תוספים", בוחרים Apps Script, ושם: לפריסה, ניהול הפריסות. הקישור נמצא מתחת ל"אפליקציית אינטרנט".' : 'Extensions → Apps Script → Deploy → Manage deployments. The link is under Web app.';
+  SpreadsheetApp.getUi().alert(u ? (he ? 'הכתובת הפרטית שלך. מעתיקים אותה לכרטיסייה חדשה בדפדפן:' : 'Your private address. Copy it into a new browser tab:') + '\n\n' + u + '\n\n' + (he ? 'לא נפתח? ' : 'Doesn\'t open? ') + find
+    : (he ? 'הכתובת תופיע כאן אחרי הפעם הראשונה שהארנק נפתח. איפה הקישור? ' : 'The address shows here after Arnak was opened once. To find the link: ') + find + '\n\n' + (he ? 'אין שם כלום? לפריסה, פריסה חדשה, אפליקציית אינטרנט, רק לי.' : 'Nothing there yet? Deploy → New deployment → Web app → Only myself.'));
+}
+function menuBack() { MENU = true; var ui = SpreadsheetApp.getUi(), he = hebrew_(); if (ui.alert(he ? 'לחזור לגרסה הקודמת? הנתונים והבחירות שלך יישארו כמו שהם.' : 'Go back to the previous version? Your data and choices stay as they are.', ui.ButtonSet.OK_CANCEL) !== ui.Button.OK) return; try { ui.alert((he ? 'הגרסה עכשיו: ' : 'Now on version ') + apiBack().version); } catch (e) { ui.alert(e.message); } }
 
 /* ---------- the page of a Sheet that has no app yet ---------- */
 var FIRST = '<!DOCTYPE html><html lang="en"><head><style>html,body{margin:0;background:#0B0B0D;color:#eee;font:17px/1.5 system-ui,sans-serif}main{max-width:420px;margin:0 auto;padding:18vh 24px}h1{font-size:28px}label,a{display:block;margin-top:24px;padding:16px;border-radius:14px;background:#fff;color:#0B0B0D;font-weight:600;text-align:center;text-decoration:none;cursor:pointer}input{position:absolute;opacity:0;width:1px}label:focus-within{outline:3px solid #7aa2ff}p{color:#a9a9b2}</style></head><body><main><h1>One file to go</h1><p id="t" role="status">Choose the file “Arnak app.txt”. It is copied into this Sheet, and tabs that are missing are added. Nothing you already have is changed.</p><label id="l">Choose the file<input id="f" type="file"></label></main><script>var U=__URL__,g=function(i){return document.getElementById(i)};g("f").onchange=function(e){var f=e.target.files[0];if(!f)return;g("l").style.display="none";g("t").textContent="Installing. This takes about a minute. Keep the page open.";f.text().then(function(x){google.script.run.withSuccessHandler(function(){g("t").textContent="Arnak is installed.";var a=document.createElement("a");a.href=U;a.target="_top";a.textContent="Open Arnak";document.querySelector("main").append(a)}).withFailureHandler(function(m){g("t").textContent=m.message;g("l").style.display="";g("f").value=""}).apiInstall(x)})};</scr' + 'ipt></body></html>';

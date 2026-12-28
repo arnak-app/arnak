@@ -27,9 +27,20 @@
       const id = text(x.get('id')), currency = M.code(x.get('currency')); if (!id) { bad(x, 'missing', 'id'); continue; } if (used.has(low(id))) { bad(x, 'repeated', id); continue; } if (!M.isCode(currency)) { bad(x, has(x.get('currency')) ? 'unreadable' : 'missing', 'currency'); continue; }
       const group = low(x.get('group')), detail = low(x.get('detail')) || 'movements', method = low(x.get('cost_method')) || 'average'; if (!GROUPS.includes(group)) { bad(x, has(group) ? 'unknown' : 'missing', 'group'); continue; } if (!DETAIL.includes(detail)) { bad(x, 'unknown', detail); continue; } if (!['average', 'fifo'].includes(method)) { bad(x, 'unknown', method); continue; }
       let value = null, date = ''; if (detail === 'value') { value = F.num(x.get('value')); date = F.day(x.get('as_of')); if (value != null && M.contradicts(x.get('value'), currency)) { bad(x, 'currency', text(x.get('value'))); value = null; } else if (value == null) bad(x, has(x.get('value')) ? 'unreadable' : 'missing', 'value'); if (!date) bad(x, has(x.get('as_of')) ? 'unreadable' : 'missing', 'date'); }
-      used.add(low(id)); out.push({ id, row: x.row, name: text(x.get('name')) || id, institution: text(x.get('institution')), type: text(x.get('type')), group, currency, tax: text(x.get('tax')), detail, open: !/^(closed|no)$/.test(low(x.get('status'))), method, value, date, note: text(x.get('note')) });
+      else if (detail === 'movements' && group === 'bank' && has(x.get('value')) && !M.contradicts(x.get('value'), currency)) { value = F.num(x.get('value')); date = F.day(x.get('as_of')); if (!date) value = null; }          // a balance the owner typed, for an account whose statements have none
+      used.add(low(id)); out.push({ id, row: x.row, name: text(x.get('name')) || id, institution: text(x.get('institution')), type: text(x.get('type')), group, currency, tax: text(x.get('tax')), detail, open: !/^(closed|no|undone)$/.test(low(x.get('status'))), method, value, date, note: text(x.get('note')) });
     }
     return { rows: out, issues };
+  }
+
+  /* Undone in Status: the app closed the account because its only import was undone (import/run.js). It is open again as soon as rows that count arrive for it, such as the corrected statement.
+     A balance that was typed and closed because it is the same account (Note: same as …, ui/first-steps.js) counts again while that account is Undone. One the owner closed says Closed and stays closed. → the tab as it counts, the same list when nothing changes */
+  function awake(accs, ...tabs) {
+    const s = column(accs[0], 'Status'), id = column(accs[0], 'Account ID'), off = (r) => key(r[s]) === 'undone'; if (s < 0 || id < 0 || !accs.some(off)) return accs; const note = column(accs[0], 'Note'), twin = (r) => (key(r[s]) === 'closed' && note >= 0 && key((/^\s*same as (.+)$/i.exec(String(r[note] ?? '')) || [])[1])) || '';
+    const live = new Set(tabs.flatMap((t) => { const h = (t || [])[0], a = column(h, 'Account'), c = column(h, 'Status'); return a < 0 ? [] : t.slice(1).filter((r) => !/^cancell?ed$/.test(key(r[c]))).map((r) => key(r[a])); }));
+    const gone = new Set(accs.filter((r) => off(r) && !live.has(key(r[id]))).map((r) => key(r[id])));
+    const last = new Map(); accs.forEach((r) => { if (gone.has(twin(r))) last.set(twin(r), r); });          // typed twice: the later one
+    return accs.map((r) => ((off(r) && live.has(key(r[id]))) || last.get(twin(r)) === r ? r.map((x, i) => (i === s ? 'Open' : x)) : r));
   }
 
   /* cancel = an earlier movement taken back, whole or in part: quantity and amount are the opposite of what it did. cash_in_lieu = money for a fraction of a share that a split or a merger left over
@@ -47,7 +58,7 @@
       const v = {}, broken = ['quantity', 'price', 'amount', 'fee', 'tax', 'balance'].find((f) => { v[f] = F.num(x.get(f)); return v[f] == null && has(x.get(f)); }); if (broken) { bad('unreadable', x.get(broken)); continue; }
       const odd = ['price', 'amount', 'fee', 'tax'].find((f) => M.contradicts(x.get(f), currency)); if (odd) { bad('currency', x.get(odd)); continue; }
       const print = text(x.get('fingerprint')); if (print) { const k = low(a.id) + '|' + print; if (prints.has(k)) { bad('repeated', 'row ' + prints.get(k)); continue; } prints.set(k, x.row); }
-      const symbol = text(x.get('symbol')).toUpperCase(), side = TYPES[type]; let { quantity, amount } = v; for (const f of ['price', 'amount', 'fee', 'tax']) v[f] = M.major(v[f], raw); amount = v.amount;
+      const symbol = text(x.get('symbol')).toUpperCase(), side = TYPES[type]; let { quantity, amount } = v; const worked = amount == null && v.price != null && ['buy', 'sell', 'reinvest'].includes(type); const pounds = amount && quantity && v.price && Math.abs(amount / (quantity * v.price)) < 0.05; for (const f of ['price', 'amount', 'fee', 'tax']) if (!pounds || f === 'price') v[f] = M.major(v[f], raw); amount = v.amount;          // a price in pence beside an amount in pounds: the two together say so
       if (['buy', 'sell', 'reinvest', 'split', 'cancel'].includes(type) && (!symbol || !quantity)) { bad('missing', symbol ? 'quantity' : 'symbol'); continue; } if (/^transfer/.test(type) && !symbol && amount == null) { bad('missing', 'amount'); continue; } if (/^transfer/.test(type) && symbol && !quantity) { bad('missing', 'quantity'); continue; }
       if (['dividend', 'interest', 'fee', 'tax', 'deposit', 'contribution', 'employer_match', 'withdrawal', 'fx', 'cash_in_lieu', ...CASH].includes(type) && amount == null) { bad('missing', 'amount'); continue; }
       if (type === 'cash_in_lieu' && !symbol) { bad('missing', 'symbol'); continue; }
@@ -56,7 +67,7 @@
       if ((type === 'buy' || type === 'reinvest') && amount == null && v.price != null) amount = -(quantity * v.price + Math.abs(v.fee || 0) + Math.abs(v.tax || 0)); else if (type === 'sell' && amount == null && v.price != null) amount = -quantity * v.price - Math.abs(v.fee || 0) - Math.abs(v.tax || 0); else if (type === 'cancel' && amount == null && v.price != null) amount = -quantity * v.price + Math.abs(v.fee || 0) + Math.abs(v.tax || 0);
       if (['buy', 'sell', 'reinvest'].includes(type) && amount == null) { bad('missing', 'amount'); continue; }
       if (type === 'buy' || type === 'reinvest' || type === 'withdrawal' || (type === 'transfer_out' && !symbol)) amount = -Math.abs(amount); else if (type === 'sell' && amount < 0 && -amount <= Math.abs(v.fee || 0) + Math.abs(v.tax || 0) + 0.005) { /* a sale worth less than its fee costs money */ } else if (type === 'cancel') amount = amount == null ? null : -Math.sign(quantity) * Math.abs(amount); else if (['sell', 'deposit', 'contribution', 'employer_match'].includes(type) || (type === 'transfer_in' && !symbol)) amount = Math.abs(amount);
-      out.push({ row: x.row, date, account: a.id, type, symbol, quantity: quantity || 0, price: v.price, amount, currency, fee: Math.abs(v.fee || 0), tax: Math.abs(v.tax || 0), link: text(x.get('link')), import: text(x.get('import')), print, sure: !!print, note: text(x.get('note')), ...(CASH.includes(type) ? { category: text(x.get('category')), balance: M.major(v.balance, raw) } : {}) });
+      out.push({ row: x.row, date, account: a.id, type, symbol, quantity: quantity || 0, price: v.price, amount, currency, fee: Math.abs(v.fee || 0), tax: Math.abs(v.tax || 0), link: text(x.get('link')), import: text(x.get('import')), print, ...(worked ? { worked } : {}), sure: !!print, note: text(x.get('note')), ...(CASH.includes(type) ? { category: text(x.get('category')), balance: M.major(v.balance, raw) } : {}) });
     }
     return { rows: out, issues };
   }
@@ -80,10 +91,14 @@
   function positions(values, accs, o) {
     const T = table(values, ['account', 'date', 'symbol', 'quantity', 'price', 'currency', 'cost', 'value', 'import', 'status']), F = reader(o), issues = [], all = [], by = new Map(accs.map((a) => [low(a.id), a])), seen = new Map();
     for (const x of T.rows) {
-      const bad = (why, what) => { issues.push({ tab: 'Positions', row: x.row, account: text(x.get('account')), why, what: text(what) }); }, a = by.get(low(x.get('account'))), date = F.day(x.get('date')); if (/^cancell?ed$/.test(low(x.get('status')))) continue; if (!a) { bad('unknown', x.get('account') || 'account'); continue; } if (!date) { bad(has(x.get('date')) ? 'unreadable' : 'missing', x.get('date') || 'date'); continue; }
+      const a = by.get(low(x.get('account'))), date = F.day(x.get('date')), bad = (why, what) => { issues.push({ tab: 'Positions', row: x.row, account: text(x.get('account')), why, what: text(what), id: a ? a.id : '', date: date || '', about: text(x.get('symbol')).toUpperCase() }); }; if (/^cancell?ed$/.test(low(x.get('status')))) continue; if (!a) { bad('unknown', x.get('account') || 'account'); continue; } if (!date) { bad(has(x.get('date')) ? 'unreadable' : 'missing', x.get('date') || 'date'); continue; }
       const raw = text(x.get('currency')) || a.currency, currency = M.code(raw), v = {}, broken = ['quantity', 'price', 'cost', 'value'].find((f) => { v[f] = F.num(x.get(f)); return v[f] == null && has(x.get(f)); }), odd = ['price', 'cost', 'value'].find((f) => M.contradicts(x.get(f), currency)); if (!M.isCode(currency)) { bad('unreadable', raw); continue; } if (broken) { bad('unreadable', x.get(broken)); continue; } if (odd) { bad('currency', x.get(odd)); continue; }
       const symbol = text(x.get('symbol')).toUpperCase(); if (symbol ? v.quantity == null : v.value == null) { bad('missing', symbol ? 'quantity' : 'value'); continue; }
       const k = [low(a.id), date, symbol, currency].join('|'); const from = text(x.get('import')); if (seen.has(k) && !(o && o.parts) && (!from || seen.get(k) !== from)) { bad('repeated', symbol || 'cash'); continue; } seen.set(k, from);          // one file may list a holding in several lines: they are parts of it, and the book adds them up
+      /* a row in pence: cash is pence, as written. Brokers write the price in pence and often the value and the cost in pounds: the price and the number of shares tell which. The cost is written like the value. Without them it isn't known, and is never taken for pounds */
+      const minor = M.major(1, raw) !== 1; if (minor) {
+        const worth = symbol && v.quantity && v.price ? Math.abs(v.quantity * M.major(v.price, raw)) : 0, tell = (n) => (n == null || !worth ? null : n / worth > 20 ? M.major(n, raw) : n / worth < 5 ? n : null); const value = symbol ? tell(v.value) : M.major(v.value, raw); v.cost = value != null && v.cost != null ? v.cost * (value / v.value) : tell(v.cost); v.value = value;
+      }
       all.push({ row: x.row, account: a.id, date, symbol, quantity: v.quantity, price: M.major(v.price, raw), currency, cost: v.cost, value: v.value, import: text(x.get('import')) });
     }
     if (o && o.all) return { rows: all, issues };
@@ -191,6 +206,6 @@
     if (s.hundredths) return hundred && !one ? 0.01 : one && !hundred ? 1 : null; return hundred > one ? null : 1;
   }
 
-  const API = { key, column, settle, which, nameFor, market, isin, accounts, activity, positions, securities, debts, rates, steady, crossed, units, prices, TYPES: Object.keys(TYPES).filter((t) => !CASH.includes(t)), CASH };
+  const API = { key, column, awake, settle, which, nameFor, market, isin, accounts, activity, positions, securities, debts, rates, steady, crossed, units, prices, TYPES: Object.keys(TYPES).filter((t) => !CASH.includes(t)), CASH };
   if (node) module.exports = API; else root.ArnakRecords = API;
 })(typeof window !== 'undefined' ? window : globalThis);

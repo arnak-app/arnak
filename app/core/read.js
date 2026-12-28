@@ -16,6 +16,7 @@
     let neg = false; const w = /^([^()<>\d]*)([(<])([^()<>]*\d[^()<>]*)([)>])([^()<>\d]*)$/.exec(s);
     if (w) { if ((w[2] === '(') !== (w[4] === ')') || /\+/.test(s) || /\p{L}{4,}/u.test(w[1] + ' ' + w[5]) || (s.match(/-/g) || []).length > 1) return null; neg = true; s = (w[1] + ' ' + w[3] + ' ' + w[5]).replace('-', ' ').trim(); }
     else { s = s.replace(/\([^()\d]*\)/g, ' ').trim(); if (/[()<>[\]{}]/.test(s)) return null; }
+    s = s.replace(/(\p{L})\.(?=\d)/gu, '$1 ').replace(/[.,]?-+$/, (m) => (/[.,]/.test(m) ? '' : m)).replace(/(\p{L})-(?=\p{L})/gu, '$1 ');          // Rs.500, CHF 50.- and bi-weekly: neither a decimal point nor a minus
     s = s.replace(/[^\d.,\-+'’ /:\u00a0\u202f\u2009]/g, ' ').trim();                        // signs and names of currencies, %
     if (/^[-+]/.test(s) || /-$/.test(s)) { if (/^-|-$/.test(s)) neg = true; s = s.replace(/^[-+]|-$/g, '').trim(); }
     if (/^-/.test(s)) return null;
